@@ -38,3 +38,14 @@ export function sheet(content: string, onMount?: (el: HTMLElement, close: () => 
 }
 
 export function pct(n: number, d: number): number { return d ? Math.round((n / d) * 100) : 0; }
+
+/** Zeitpunkt kurz und verständlich: „heute um 14:30 Uhr“, „morgen ab 4 Uhr“, „in 3 Tagen“. */
+export function whenText(iso: string): string {
+  const d = new Date(iso), now = new Date();
+  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(d) - day(now)) / 86400000);
+  const hm = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  if (diff <= 0) return `heute um ${hm} Uhr`;
+  if (diff === 1) return d.getMinutes() === 0 ? `morgen ab ${d.getHours()} Uhr` : `morgen um ${hm} Uhr`;
+  return `in ${diff} Tagen`;
+}

@@ -2,7 +2,7 @@ import { app } from '../../app';
 import { repStats, streak, accuracy, tagMastery } from '../../core/stats';
 import { coverage } from '../../core/coverage';
 import { introducedToday } from '../../core/session';
-import { esc, pct } from '../dom';
+import { esc, pct, whenText } from '../dom';
 import { icon } from '../icons';
 import { tagName } from '../coach';
 import { bandText } from './sparring';
@@ -27,6 +27,15 @@ export function home(root: HTMLElement, go: (to: string) => void) {
   const hour = new Date().getHours();
   const greet = hour < 11 ? 'Guten Morgen' : hour < 18 ? 'Hallo' : 'Guten Abend';
 
+  const upcoming = [...app.cards.values()].filter((c) => c.repId === rep.id && c.fsrs.due > new Date().toISOString()).sort((a, b) => a.fsrs.due.localeCompare(b.fsrs.due));
+  const nextDay = upcoming[0]?.fsrs.due.slice(0, 10);
+  const nextCount = upcoming.filter((c) => c.fsrs.due.slice(0, 10) === nextDay).length;
+  const todayText = due
+    ? `Heute dran: ${due} ${due === 1 ? 'Zug' : 'Züge'} wiederholen${newToday ? `, danach ${newToday} neue` : ''}.`
+    : newToday
+      ? `Heute dran: ${newToday} neue Züge lernen.`
+      : `Für heute erledigt.${upcoming.length ? ` Nächste Abfrage ${whenText(upcoming[0].fsrs.due)} (${nextCount} ${nextCount === 1 ? 'Zug' : 'Züge'}).` : ''} Sparring ist freiwillig.`;
+
   const primary = due
     ? { to: '#/review', label: `${due} ${due === 1 ? 'Zug' : 'Züge'} wiederholen`, ic: 'review' }
     : newToday
@@ -44,11 +53,13 @@ export function home(root: HTMLElement, go: (to: string) => void) {
       ${ring(st.total ? st.learned / st.total : 0, `${pct(st.learned, st.total)} %`, 'gelernt')}
     </header>
 
+    <p class="today ${due || newToday ? '' : 'done'}">${esc(todayText)}</p>
+
     <button class="btn primary xl cta" id="cta">${icon(primary.ic)}<span>${esc(primary.label)}</span>${icon('chev')}</button>
 
     <div class="tiles">
       <a class="tile ${due ? 'hot' : ''}" href="#/review"><span class="ic-wrap">${icon('review')}</span><b>${due}</b><span>fällig</span></a>
-      <a class="tile" href="#/learn"><span class="ic-wrap">${icon('learn')}</span><b>${newToday}</b><span>neu heute</span></a>
+      <a class="tile" href="#/learn"><span class="ic-wrap">${icon('learn')}</span><b>${newToday}</b><span>neue übrig heute</span></a>
       <div class="tile"><span class="ic-wrap flame">${icon('flame')}</span><b>${sk}</b><span>${sk === 1 ? 'Tag' : 'Tage'} Serie</span></div>
       <div class="tile"><span class="ic-wrap">${icon('target')}</span><b>${acc.n ? acc.pct + ' %' : '–'}</b><span>richtig (7 Tage)</span></div>
     </div>

@@ -391,3 +391,5 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .menu-h { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 10px 4px -4px; font-weight: 700; }
 .cov-stat { display: grid; gap: 8px; }
 .cov-stat b { font-size: 26px; color: var(--jade); margin-right: 4px; }
+.today { margin: -4px 2px 0; font-weight: 600; color: var(--ink); }
+.today.done { color: var(--jade); }

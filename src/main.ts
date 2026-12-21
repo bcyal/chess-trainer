@@ -11,7 +11,7 @@ import { home } from './ui/screens/home';
 import { treeScreen, linesByPrefix } from './ui/screens/tree';
 import { plansScreen, coverageScreen, settingsScreen } from './ui/screens/other';
 import { icon } from './ui/icons';
-import { esc, sheet, toast } from './ui/dom';
+import { esc, sheet, toast, whenText } from './ui/dom';
 import { unlockAudio } from './ui/sound';
 import { notationHelp } from './ui/help';
 
@@ -45,16 +45,6 @@ function emptyState(title: string, text: string, actions: { to: string; label: s
 }
 
 /** „heute um 18:30“, „morgen ab 4 Uhr“ oder „in 3 Tagen“ */
-function whenText(iso: string): string {
-  const d = new Date(iso), now = new Date();
-  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-  const diff = Math.round((day(d) - day(now)) / 86400000);
-  const hm = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  if (diff <= 0) return `heute um ${hm} Uhr`;
-  if (diff === 1) return d.getMinutes() === 0 ? `morgen ab ${d.getHours()} Uhr` : `morgen um ${hm} Uhr`;
-  return `in ${diff} Tagen`;
-}
-
 function learnItems(skip: Set<string>, prefix?: string): Item[] | null {
   const rep = app.rep;
   const repLines = prefix ? linesByPrefix(prefix) : rep.lines;
