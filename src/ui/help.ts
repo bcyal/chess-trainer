@@ -71,5 +71,5 @@ export async function testSound() {
   sound.move();
   await sleep(450); sound.capture();
   await sleep(450); sound.good();
-  toast('Die App spielt jetzt drei Klänge. Hörst du nichts, liegt es an der Lautstärke oder am Gerät, nicht an der App.', 'good');
+  toast('Die App spielt jetzt drei Klänge. Hörst du nichts, prüfe die Lautstärke und am iPhone den Lautlos-Modus.', 'good');
 }

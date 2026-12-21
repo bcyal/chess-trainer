@@ -9,7 +9,7 @@ import { applyGrowth, DEFAULT_RATING } from './core/rating';
 import type { SparringMode } from './core/opponent';
 import type { Notation } from './core/notation';
 import * as store from './storage/db';
-import { setSound } from './ui/sound';
+import { setSound, setIgnoreMute } from './ui/sound';
 
 export interface Settings {
   notation: Notation;
@@ -27,6 +27,8 @@ export interface Settings {
   coords: CoordMode;
   /** Züge zusätzlich in Worten erklären ("Bauer nach e5") */
   moveWords: boolean;
+  /** iPhone: Ton auch im Lautlos-Modus */
+  ignoreMute: boolean;
 }
 
 export type CoordMode = 'all' | 'edge' | 'off';
@@ -45,6 +47,7 @@ export const DEFAULTS: Settings = {
   sparringWindow: [],
   coords: 'all',
   moveWords: true,
+  ignoreMute: true,
 };
 
 interface RepIndexEntry { id: string; name: string; color: string; file: string }
@@ -84,6 +87,7 @@ class App {
     for (const c of await store.allCards()) this.cards.set(c.id, c);
     this.logs = await store.allLogs();
     setSound(this.settings.sound);
+    setIgnoreMute(this.settings.ignoreMute);
     store.persist();
   }
 
@@ -96,6 +100,7 @@ class App {
   async saveSettings(p: Partial<Settings>) {
     this.settings = { ...this.settings, ...p };
     setSound(this.settings.sound);
+    setIgnoreMute(this.settings.ignoreMute);
     await store.setKv('settings', this.settings);
     this.emit();
   }

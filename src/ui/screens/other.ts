@@ -1,5 +1,6 @@
 import { app, DEFAULTS, type CoordMode } from '../../app';
 import { notationHelp, testSound } from '../help';
+import { canIgnoreMute } from '../sound';
 import { STRUCTURES, exampleFen } from '../../core/structures';
 import { coverage } from '../../core/coverage';
 import { Chess } from 'chess.js';
@@ -109,6 +110,7 @@ export function settingsScreen(root: HTMLElement) {
         <div class="field"><span>Feldnamen (a1 bis h8)</span><div class="seg" id="set-coords">${([['all', 'Auf jedem Feld'], ['edge', 'Nur am Rand'], ['off', 'Aus']] as const).map(([v, l]) => `<button data-v="${v}" aria-checked="${s.coords === v}">${l}</button>`).join('')}</div></div>
         <label class="switch"><input type="checkbox" id="set-words" ${s.moveWords ? 'checked' : ''}><span>Züge in Worten erklären („Bauer nach e5“)</span></label>
         <label class="switch"><input type="checkbox" id="set-snd" ${s.sound ? 'checked' : ''}><span>Holzklang beim Ziehen</span></label>
+        ${canIgnoreMute ? `<label class="switch"><input type="checkbox" id="set-mute" ${s.ignoreMute ? 'checked' : ''}><span>Ton auch, wenn das iPhone lautlos ist (hält Musik im Hintergrund an)</span></label>` : ''}
         <div class="row"><button class="btn ghost" id="snd-test">${icon('volume')}<span>Ton testen</span></button><button class="btn ghost" id="notation-help">${icon('help')}<span>Wie lese ich Züge?</span></button></div>
       </section>
 
@@ -159,6 +161,7 @@ export function settingsScreen(root: HTMLElement) {
     root.querySelectorAll('#set-not button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
   }));
   q('set-snd').onchange = () => app.saveSettings({ sound: q('set-snd').checked });
+  if (canIgnoreMute) q('set-mute').onchange = () => app.saveSettings({ ignoreMute: q('set-mute').checked });
   root.querySelectorAll<HTMLButtonElement>('#set-coords button').forEach((b) => (b.onclick = async () => {
     await app.saveSettings({ coords: b.dataset.v as CoordMode });
     root.querySelectorAll('#set-coords button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));

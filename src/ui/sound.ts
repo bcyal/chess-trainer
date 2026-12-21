@@ -10,6 +10,12 @@ let enabled = true;
 
 export function setSound(on: boolean) { enabled = on; }
 
+/** iPhone: Safari schaltet Web-Töne im Lautlos-Modus stumm. „playback“ spielt trotzdem (hält dabei Musik anderer Apps an). */
+export const canIgnoreMute = typeof navigator !== 'undefined' && 'audioSession' in navigator;
+export function setIgnoreMute(on: boolean) {
+  if (canIgnoreMute) (navigator as unknown as { audioSession: { type: string } }).audioSession.type = on ? 'playback' : 'auto';
+}
+
 function ac(): AudioContext | null {
   if (!enabled) return null;
   if (!ctx) {
