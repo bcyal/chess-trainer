@@ -143,7 +143,8 @@ export function buildRepertoire(tree: PgnTree, opts: BuildOptions): Repertoire {
       const to = normFen(chess.fen());
       const existing = pos.moves.find((m) => m.uci === uci);
       if (!existing) pos.moves.push({ san: mv.san, uci, by, to, expl });
-      else if (!existing.expl && expl) existing.expl = expl;
+      // Eine reine Plan-Notiz (ohne Erklärung) darf eine spätere echte Erklärung nicht verdecken
+      else if (!existing.expl?.short && expl?.short) existing.expl = expl;
       if (expl?.plan) getPos(to, ply + 1).plan ??= expl.plan;
       continued = true;
       walk(chess, child.children, ply + 1, [...path, mv.san], [...fens, fen], label);

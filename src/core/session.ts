@@ -17,7 +17,7 @@ export interface PlannedLine { line: RepLine; stopAt: number /* letzter Zugindex
  * Review linienweise: Wählt gierig Linien, die möglichst viele fällige Karten abdecken.
  * Jede Linie wird bis zur letzten fälligen Karte gespielt; alle Karten unterwegs werden bewertet.
  */
-export function planReview(rep: Repertoire, dueIds: Set<string>, max = 50): PlannedLine[] {
+export function planReview(rep: Repertoire, dueIds: Set<string>, max = 1000): PlannedLine[] {
   const remaining = new Set(dueIds);
   const plans: PlannedLine[] = [];
   while (remaining.size && plans.length < max) {

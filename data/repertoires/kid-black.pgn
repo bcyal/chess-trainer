@@ -253,3 +253,247 @@
 6. d4 {Weiß will: das Zentrum; das ist jetzt eine Zugumstellung ins Fianchetto-System.}
 6... Nbd7 {Warum: Gleiche Stellung wie im Fianchetto-System, ...e5 folgt. #Zugumstellung Plan: ...e5, ...c6 und ...Re8 wie im Fianchetto-System.}
 *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 6. c3 {Weiß will: d4 mit einer festen Bauernkette stützen.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Bd3 O-O 6. Nbd2 {Weiß will: den Springer entwickeln, ohne den c-Bauern zu blockieren. Oft folgt später e4.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Bd3 O-O 6. O-O {Weiß will: den König in Sicherheit bringen.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. c3 {Weiß will: d4 mit einer festen Bauernkette stützen.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 6. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 6... Nbd7 {Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. c3 O-O 6. Nbd2 {Weiß will: den Springer entwickeln, ohne den c-Bauern zu blockieren. Oft folgt später e4.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Nbd2 {Weiß will: den Springer entwickeln, ohne den c-Bauern zu blockieren. Oft folgt später e4.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 6. c3 {Weiß will: d4 mit einer festen Bauernkette stützen.} 6... Nbd7 {Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Nbd2 O-O 6. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 6... Nbd7 {Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Nbd2 O-O 6. c4 {Weiß will: Raum am Damenflügel. Die Stellung ähnelt jetzt einem normalen Königsinder.} 6... c5 {Warum: Greift d4 an. Weiß muss sich um sein Zentrum kümmern. #DruckD4 Plan: Mit ...c5 greifst du d4 an. Nach dxc5 dxc5 ist die lange Diagonale für deinen Läufer g7 offen. ...Sc6 und ...Db6 erhöhen den Druck, ...Sh5 fragt den Läufer f4.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 {Weiß will: das London-System sofort: Läufer vor die Bauernkette, dann e3, Nf3 und c3. Solide und mit wenig Theorie.} 2... g6 {Warum: Dein Königsinder-Aufbau wie immer: erst das Fianchetto vorbereiten. #Fianchetto} 3. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 3... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 4. Nf3 {Weiß will: den Springer entwickeln. Das ist dieselbe Stellung wie im London-System nach 2.Nf3 g6 3.Bf4 Bg7 4.e3.} 4... d6 {Plan: Zugumstellung: Weiter wie im London-System (2.Sf3 g6 3.Lf4).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum Plan: Zugumstellung: Weiter wie im London-System (2.Sf3 g6 3.Lf4).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Bd3 O-O 5. c3 {Weiß will: d4 mit einer festen Bauernkette stützen.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 6... Nbd7 {Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Bd3 O-O 5. c3 d6 6. Nd2 {Weiß will: den Springer nach d2 bringen und e4 vorbereiten.} 6... e5 {Warum: Der typische Königsinder-Hebel: Du greifst das weiße Zentrum direkt an. #e5Hebel Plan: ...e5 greift d4 und den Läufer f4 an. Nach dxe5 dxe5 gehört dir das Zentrum, und Weiß hat keinen Springer auf f3, der e5 angreift. Danach ...Sc6 und ...Te8.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Bd3 O-O 5. c3 d6 6. Qc2 {Weiß will: e4 vorbereiten und die Diagonale Richtung h7 verstärken.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. c3 {Weiß will: d4 mit einer festen Bauernkette stützen.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum Plan: Zugumstellung: Weiter wie im London-System (2.Sf3 g6 3.Lf4).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. c3 O-O 5. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 5... d6 {Plan: Zugumstellung: Weiter wie im London-System (2.Sf3 g6 3.Lf4).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. c3 O-O 5. Nd2 {Weiß will: den Springer nach d2 bringen und e4 vorbereiten.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. Ngf3 {Weiß will: den zweiten Springer entwickeln und e5 kontrollieren.} 6... Nbd7 {Plan: Als Nächstes meist ...Te8 und dann ...e5. Der Turm deckt e5 und steht nach dem Öffnen der e-Linie schon richtig. Mit ...Sh5 kannst du den Läufer f4 jederzeit fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. c3 O-O 5. Nd2 d6 6. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 6... e5 {Plan: ...e5 greift d4 und den Läufer f4 an. Nach dxe5 dxe5 gehört dir das Zentrum, und Weiß hat keinen Springer auf f3, der e5 angreift. Danach ...Sc6 und ...Te8.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nf3 {Weiß will: den Springer entwickeln. Per Zugumstellung ist das das London-System nach 2.Nf3 g6 3.Bf4.} 3... Bg7 {Plan: Zugumstellung: Weiter wie im London-System (2.Sf3 g6 3.Lf4).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 {Weiß will: das Jobava-London: Springer c3 und Läufer f4 zusammen. Weiß will e4 spielen oder mit Sb5 den Bauern c7 angreifen.} 3... d5 {Warum: Gegen das Jobava-London ist ...d5 der beste Zug: Er verhindert e4, und dein Springer f6 bleibt stabil. Mehr: 3...Lg7 geht auch, aber nach 4.e4 hat Weiß ein starkes Zentrum. #Zentrum} 4. Nb5 {Weiß will: den Bauern c7 angreifen. Droht Sxc7+ mit Gabel auf König und Turm a8, dazu greift der Läufer f4 c7 an.} 4... Na6 {Warum: Pflichtzug: Der Springer deckt c7. Ohne ihn verliert Schwarz Material. #Entwicklung} (4... e5? {Fehler: Der Bauer e5 ist nicht gedeckt. Nach 5.Lxe5 hat Weiß einen Bauern mehr, und c7 bleibt bedroht.} 5. Bxe5) (4... c6?? {Fehler: Zu langsam: Weiß schlägt sofort mit Schach auf c7 und gabelt König und Turm a8.} 5. Nc7+) 5. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 5... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 6. Nc3 {Weiß will: den Springer zurückholen. Er war auf b5 nicht sicher und deckt jetzt e4 und d5.} 6... Nb8 {Warum: Der Springer auf a6 steht jetzt nur im Weg, und Weiß könnte ihn mit Lxa6 tauschen und deine Bauern beschädigen. Zurück nach b8, später geht er nach d7 oder c6. Mehr: Laut Stockfish ist 6...0-0 etwa einen halben Bauern schlechter, weil nach 7.Lxa6 bxa6 deine Bauern zerrissen sind. #Entwicklung Plan: Der Springer kommt über d7 oder c6 neu ins Spiel. Dann 0-0, ...c5 oder ...c6 und ...Lf5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. Nb5 Na6 5. e3 Bg7 6. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 6... O-O {Warum: Jetzt ist c7 durch den Springer a6 gedeckt, also kannst du rochieren. #Königssicherheit Plan: c7 ist gedeckt, Weiß hat mit Sb5 nichts erreicht. ...c6 vertreibt den Springer, ...c5 greift d4 an.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 4... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 5. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit Plan: Achte auf Sb5: Dann deckst du c7 mit ...Sa6. Sonst ...c5 gegen d4 und ...Lf5 oder ...Lg4.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. e3 Bg7 5. Nb5 {Weiß will: den Bauern c7 angreifen. Droht Sxc7+ mit Gabel auf König und Turm a8.} 5... Na6 {Warum: Pflichtzug: Der Springer deckt c7. Rochieren wäre ein schwerer Fehler, denn dann gewinnt Sxc7 einen Turm. #Entwicklung Plan: Jetzt rochierst du. ...c6 vertreibt den Springer b5, danach kommt der Springer a6 über c7 zurück ins Spiel.} (5... O-O?? {Fehler: Danach deckt nichts mehr c7. 6.Sxc7 greift den Turm a8 an, und der Turm kann nicht mehr fliehen.} 6. Nxc7) *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. e3 Bg7 5. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit Plan: Achte auf Sb5: Dann deckst du c7 mit ...Sa6. Sonst ...c5 gegen d4 und ...Lf5 oder ...Lg4.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 4... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 5. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 5... O-O {Plan: Achte auf Sb5: Dann deckst du c7 mit ...Sa6. Sonst ...c5 gegen d4 und ...Lf5 oder ...Lg4.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Nb5 {Weiß will: den Bauern c7 angreifen: Sxc7+ und Lxc7 drohen.} 5... Na6 {Warum: Pflichtzug: Der Springer deckt c7. Nach 5...0-0? nimmt Weiß mit Lxc7 einen Bauern und steht viel besser. #Entwicklung Plan: Jetzt rochierst du. ...c6 vertreibt den Springer b5, danach kommt der Springer a6 über c7 zurück ins Spiel.} (5... O-O? {Fehler: 6.Lxc7 schlägt einen Bauern und greift gleichzeitig deine Dame d8 an.} 6. Bxc7) *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qd2 {Weiß will: Lh6 vorbereiten, um deinen Läufer g7 abzutauschen. Oft folgt die lange Rochade und ein Angriff.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit Plan: Weiß will Lh6 und deinen Läufer g7 tauschen. Bleib ruhig: Nach Lxg7 Kxg7 steht dein König sicher. Spiele ...c5 oder ...Sc6 gegen d4.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 {Weiß will: den Springer entwickeln und schnell e4 spielen.} 2... d5 {Warum: Gegen ein frühes Sc3 spielst du ...d5. Das verhindert e4, und der Springer c3 blockiert den c-Bauern von Weiß. Mehr: 2...g6 3.e4 führt in die Pirc-Verteidigung, die du später als eigenes Repertoire lernst. #Zentrum} 3. Bf4 {Weiß will: das Jobava-London: Läufer f4 und Springer c3, oft mit Sb5.} 3... g6 {Warum: Du stellst wie immer den Läufer nach g7. Das ist dieselbe Stellung wie im Jobava-London nach 2.Lf4 g6 3.Sc3 d5. #Zugumstellung Plan: Zugumstellung: Weiter wie im Jobava-London (2.Lf4 g6 3.Sc3 d5).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 d5 3. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 3... g6 {Warum: Das Fianchetto. Mit d5 und g6 hast du einen soliden Aufbau, der e4 verhindert. #Fianchetto} 4. Bg5 {Weiß will: den Springer f6 fesseln (wie im Torre-Angriff).} 4... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto Plan: Rochieren, dann ...c5 gegen d4 oder ...Sbd7. Mit ...Se4 kannst du einen Läufer auf g5 fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 d5 3. Nf3 g6 4. Bf4 {Weiß will: den Läufer aktiv entwickeln. Das führt ins Jobava-London.} 4... Bg7 {Plan: Rochieren, dann ...c5 gegen d4 oder ...Sbd7. Mit ...Se4 kannst du einen Läufer auf g5 fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 d5 3. Nf3 g6 4. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 4... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 5. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 6. O-O {Weiß will: den König in Sicherheit bringen.} 6... c5 {Warum: Mit ...c5 greifst du d4 an. Weiß hat c3 nicht spielen können, weil dort der Springer steht. #DruckD4 Plan: ...Sc6 und ...Lg4 erhöhen den Druck auf d4. Weiß muss sich um sein Zentrum kümmern.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 d5 3. Nf3 g6 4. e3 Bg7 5. Bd3 O-O 6. Bd2 {Weiß will: den Läufer bescheiden entwickeln. Er wartet auf d2, bis klar ist, wohin er gehört.} 6... Nbd7 {Warum: Der Springer kommt ins Spiel und hält c5 und e5 im Blick. #Entwicklung Plan: Als Nächstes ...c5 gegen d4, oder ...Te8 und ...e5, wenn Weiß e4 vorbereitet.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 d5 3. Nf3 g6 4. e3 Bg7 5. Bd3 O-O 6. e4 {Weiß will: das Zentrum öffnen. e4 greift d5 an.} 6... dxe4 {Warum: Du nimmst den Bauern. Nach Sxe4 Sxe4 Lxe4 tauschst du Figuren und greifst dann mit ...c5 das letzte weiße Zentrumsfeld d4 an. #DruckD4 Plan: Nach Sxe4 Sxe4 Lxe4 folgt ...c5. Das weiße Zentrum ist weg, und dein Läufer g7 wird auf der langen Diagonale stark.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 d5 3. Nf3 g6 4. e3 Bg7 5. Bb5+ {Weiß will: mit Schach Zeit gewinnen und deine Entwicklung stören.} 5... c6 {Warum: Der Bauer c6 deckt das Schach und stützt d5. Der Läufer b5 muss jetzt zurück. #Zentrum Plan: Der Läufer b5 muss zurück. Dann rochierst du und spielst ...Lg4 oder ...Sbd7. Der Bauer c6 stützt d5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 d5 3. Bg5 {Weiß will: den Veresov-Angriff: Springer f6 fesseln, oft folgt Lxf6.} 3... g6 {Warum: Dein Fianchetto. Nimmt Weiß auf f6, bekommst du das Läuferpaar. #Fianchetto} 4. Bxf6 {Weiß will: den Springer tauschen und dir Doppelbauern geben.} 4... exf6 {Warum: Mit dem e-Bauern zurückschlagen. Deine Läufer bekommen freie Bahn, die Doppelbauern sind nicht schlimm. #Läuferpaar Plan: Wie im Trompowsky: ...c6, ...Ld6 und 0-0, später ...f5. Das Läuferpaar ist dein Trumpf.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nc3 d5 3. Bg5 g6 4. Nf3 {Weiß will: den Springer entwickeln und die Fesselung halten.} 4... Bg7 {Plan: Rochieren, dann ...c5 gegen d4 oder ...Sbd7. Mit ...Se4 kannst du einen Läufer auf g5 fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Nc3 {Weiß will: schnell e4 spielen.} 3... d5 {Warum: Wie gegen 2.Sc3: ...d5 verhindert e4. Es ist dieselbe Stellung wie nach 2.Sc3 d5 3.Sf3 g6. #Zugumstellung Plan: Zugumstellung: Weiter wie im Aufbau gegen 2.Sc3 d5.} *
+
+[Event "Lücken 2026-12"]
+1. Nf3 Nf6 2. Nc3 {Weiß will: den Springer entwickeln und e4 vorbereiten.} 2... d5 {Warum: Wie gegen 1.d4 Nf6 2.Sc3: ...d5 verhindert e4. #Zentrum} 3. d4 {Weiß will: das Zentrum. Das ist dieselbe Stellung wie nach 1.d4 Sf6 2.Sc3 d5 3.Sf3.} 3... g6 {Plan: Zugumstellung: Weiter wie im Aufbau gegen 2.Sc3 d5.} *
+
+[Event "Lücken 2026-12"]
+1. Nf3 Nf6 2. Nc3 d5 3. e3 {Weiß will: ruhig weiter entwickeln.} 3... g6 {Warum: Dein Fianchetto, wie gegen 2.Sc3. #Fianchetto Plan: Rochieren, dann ...c5 gegen d4 oder ...Sbd7. Mit ...Se4 kannst du einen Läufer auf g5 fragen.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 {Weiß will: einen ruhigen Aufbau mit e3, Ld3 und Sf3 (oft das Colle-System).} 2... g6 {Warum: Dein Königsinder-Aufbau passt auch gegen ruhige Systeme. #Fianchetto} 3. Nf3 {Weiß will: den Springer entwickeln. Per Zugumstellung ist das das Colle-System.} 3... Bg7 {Plan: Zugumstellung: Weiter wie im Colle-System (2.Sf3 g6 3.e3).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 3... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 4. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 4... O-O {Plan: Zugumstellung: Weiter wie im Colle-System (2.Sf3 g6 3.e3).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. Bd3 Bg7 4. f4 {Weiß will: den Stonewall-Aufbau: Bauern auf d4, e3 und f4 kontrollieren e5. Oft folgt ein Angriff am Königsflügel.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. O-O {Weiß will: den König in Sicherheit bringen.} 6... Nbd7 {Warum: Der Springer bereitet ...e5 vor. Dieser Hebel greift gleichzeitig d4 und f4 an. #e5Hebel Plan: Als Nächstes ...e5, dann ...Te8 und ...exd4 oder ...exf4. So öffnest du Linien gegen den weißen Bauernkeil.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. Bd3 Bg7 4. f4 O-O 5. Nf3 d6 6. c3 {Weiß will: d4 mit einer festen Bauernkette stützen.} 6... Nbd7 {Warum: Der Springer bereitet ...e5 vor. Dieser Hebel greift gleichzeitig d4 und f4 an. #e5Hebel Plan: Als Nächstes ...e5, dann ...Te8 und ...exd4 oder ...exf4. So öffnest du Linien gegen den weißen Bauernkeil.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 {Weiß will: doch noch Raum mit c4. Das wird ein Königsinder, in dem Weiß e3 statt e4 gespielt hat.} 3... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 4. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Nc3 {Weiß will: den Springer entwickeln und e4 vorbereiten.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Schiebt Weiß d5, ist es ein normaler Königsinder: ...Sc5, ...a5 und später ...f5. Nach dxe5 dxe5 gehört dir das Zentrum.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 Bg7 4. Nf3 O-O 5. Nc3 d6 6. Be2 {Weiß will: den Läufer ruhig entwickeln und rochieren.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Schiebt Weiß d5, ist es ein normaler Königsinder: ...Sc5, ...a5 und später ...f5. Nach dxe5 dxe5 gehört dir das Zentrum.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 Bg7 4. Nf3 O-O 5. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. O-O {Weiß will: den König in Sicherheit bringen.} 6... Nbd7 {Plan: Als Nächstes ...e5. Schiebt Weiß d5, ist es ein normaler Königsinder: ...Sc5, ...a5 und später ...f5. Nach dxe5 dxe5 gehört dir das Zentrum.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 Bg7 4. Nf3 O-O 5. Bd3 d6 6. Nc3 {Weiß will: den Springer entwickeln und e4 vorbereiten.} 6... Nbd7 {Plan: Als Nächstes ...e5. Schiebt Weiß d5, ist es ein normaler Königsinder: ...Sc5, ...a5 und später ...f5. Nach dxe5 dxe5 gehört dir das Zentrum.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 Bg7 4. Nf3 O-O 5. Be2 {Weiß will: den Läufer ruhig entwickeln und rochieren.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. O-O {Weiß will: den König in Sicherheit bringen.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Schiebt Weiß d5, ist es ein normaler Königsinder: ...Sc5, ...a5 und später ...f5. Nach dxe5 dxe5 gehört dir das Zentrum.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 Bg7 4. Nf3 O-O 5. Be2 d6 6. Nc3 {Weiß will: den Springer entwickeln und e4 vorbereiten.} 6... Nbd7 {Plan: Als Nächstes ...e5. Schiebt Weiß d5, ist es ein normaler Königsinder: ...Sc5, ...a5 und später ...f5. Nach dxe5 dxe5 gehört dir das Zentrum.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 Bg7 4. Nc3 {Weiß will: den Springer entwickeln und e4 vorbereiten.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 5... d6 {Plan: Zugumstellung: Weiter wie im Königsinder mit e3: ...Sbd7 und ...e5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 Bg7 4. Nc3 O-O 5. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 6... Nbd7 {Plan: Als Nächstes ...e5. Schiebt Weiß d5, ist es ein normaler Königsinder: ...Sc5, ...a5 und später ...f5. Nach dxe5 dxe5 gehört dir das Zentrum.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. e3 g6 3. c4 Bg7 4. Nc3 O-O 5. Bd3 d6 6. Nge2 {Weiß will: den Springer über e2 entwickeln, damit der f-Bauer frei bleibt.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Schiebt Weiß d5, ist es ein normaler Königsinder: ...Sc5, ...a5 und später ...f5. Nach dxe5 dxe5 gehört dir das Zentrum.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. Nc3 g6 3. g3 {Weiß will: den Läufer nach g2 fianchettieren (geschlossene Englische Eröffnung).} 3... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 4. Bg2 {Weiß will: die lange Diagonale besetzen.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. O-O {Weiß will: den König in Sicherheit bringen.} 6... e5 {Warum: Gegen die Englische Eröffnung mit g3 besetzt du mit ...e5 das Zentrum, solange Weiß nicht d4 gespielt hat. #e5Hebel Plan: ...Sc6, ...Le6 oder ...Te8, später ...f5 wie im Königsinder. Spielt Weiß d4, hält ...exd4 oder ...Sc6 das Zentrum offen.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. Nc3 g6 3. g3 Bg7 4. Bg2 O-O 5. Nf3 d6 6. d4 {Weiß will: das Zentrum. Das ist jetzt das Fianchetto-System des Königsinders.} 6... Nbd7 {Warum: Wie im Fianchetto-System: Der Springer bereitet ...e5 vor. Nach 0-0 bist du in deiner bekannten Linie. #Zugumstellung} 7. O-O {Weiß will: den König in Sicherheit bringen. Das ist die bekannte Stellung aus dem Fianchetto-System.} 7... e5 {Plan: ...Sc6, ...Le6 oder ...Te8, später ...f5 wie im Königsinder. Spielt Weiß d4, hält ...exd4 oder ...Sc6 das Zentrum offen.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. Nc3 g6 3. g3 Bg7 4. Bg2 O-O 5. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. Nge2 {Weiß will: den Springer über e2 entwickeln, damit der f-Bauer frei bleibt.} 6... e5 {Warum: Gegen die Englische Eröffnung mit g3 besetzt du mit ...e5 das Zentrum. #e5Hebel Plan: ...Sc6, ...Le6 oder ...Te8, später ...f5 wie im Königsinder. Spielt Weiß d4, hält ...exd4 oder ...Sc6 das Zentrum offen.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. Nc3 g6 3. g3 Bg7 4. Bg2 O-O 5. e3 d6 6. d4 {Weiß will: das Zentrum besetzen.} 6... e5 {Warum: Der Königsinder-Hebel gegen d4. Nach dxe5 dxe5 ist die d-Linie offen. Laut Stockfish stehst du danach sogar etwas besser. #e5Hebel Plan: ...Sc6, ...Le6 oder ...Te8, später ...f5 wie im Königsinder. Spielt Weiß d4, hält ...exd4 oder ...Sc6 das Zentrum offen.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. Nc3 g6 3. g3 Bg7 4. Bg2 O-O 5. e4 {Weiß will: den Botvinnik-Aufbau: Bauern auf c4 und e4 kontrollieren d5.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. Nge2 {Weiß will: den Springer über e2 entwickeln, damit der f-Bauer frei bleibt.} 6... e5 {Warum: Du setzt einen Bauern auf e5 gegen das weiße Bauernpaar c4/e4. Das Feld d4 wird später ein gutes Feld für deinen Springer. #e5Hebel Plan: ...Sc6, ...Le6 oder ...Te8, später ...f5 wie im Königsinder. Spielt Weiß d4, hält ...exd4 oder ...Sc6 das Zentrum offen.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. g3 {Weiß will: den Läufer nach g2 fianchettieren.} 2... g6 {Warum: Du fianchettierst ebenfalls. #Fianchetto} 3. Bg2 {Weiß will: die lange Diagonale besetzen.} 3... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 4. Nc3 {Weiß will: den Springer entwickeln. Das führt in die geschlossene Englische Eröffnung nach 2.Sc3 g6 3.g3.} 4... O-O {Plan: Weiter mit ...d6 und ...e5, wie gegen die Englische Eröffnung mit g3. Spielt Weiß d4, bist du im Fianchetto-System.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. g3 g6 3. Bg2 Bg7 4. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. O-O {Weiß will: den König in Sicherheit bringen. Das ist dieselbe Stellung wie im Réti-Aufbau.} 5... d6 {Plan: Weiter mit ...d6 und ...e5, wie gegen die Englische Eröffnung mit g3. Spielt Weiß d4, bist du im Fianchetto-System.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. g3 g6 3. Bg2 Bg7 4. Nf3 O-O 5. Nc3 {Weiß will: den Springer entwickeln. Das führt in die geschlossene Englische Eröffnung.} 5... d6 {Plan: Weiter mit ...d6 und ...e5, wie gegen die Englische Eröffnung mit g3. Spielt Weiß d4, bist du im Fianchetto-System.} *
+
+[Event "Lücken 2026-12"]
+1. c4 Nf6 2. g3 g6 3. Bg2 Bg7 4. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Ne2 {Weiß will: den Springer über e2 entwickeln, damit der f-Bauer frei bleibt.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum Plan: ...e5, ...Sc6, ...Le6 oder ...Te8, später ...f5 wie im Königsinder. Spielt Weiß d4, hält ...exd4 oder ...Sc6 das Zentrum offen.} *
+
+[Event "Lücken 2026-12"]
+1. Nf3 Nf6 2. c4 {Weiß will: die Englische Eröffnung mit Springer zuerst.} 2... g6 {Warum: Dein Fianchetto. #Fianchetto} 3. Nc3 {Weiß will: den Springer entwickeln und e4 vorbereiten.} 3... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 4. g3 {Weiß will: den Läufer nach g2 fianchettieren.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Bg2 {Weiß will: die lange Diagonale besetzen.} 5... d6 {Plan: Weiter mit ...d6 und ...e5, wie gegen die Englische Eröffnung mit g3. Spielt Weiß d4, bist du im Fianchetto-System.} *
+
+[Event "Lücken 2026-12"]
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 {Weiß will: das Zentrum. Das ist dieselbe Stellung wie nach 1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.Sf3.} 4... d6 {Plan: Zugumstellung: Weiter wie im Königsinder-Hauptsystem.} *
+
+[Event "Lücken 2026-12"]
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 {Weiß will: das Zentrum mit e4.} 4... O-O {Warum: König in Sicherheit. Spielt Weiß d4, bist du in deinem Hauptsystem. Mehr: 4...d6 ist genauso gut. #Königssicherheit Plan: Nach d4 spielst du ...d6 und bist im Hauptsystem. Ohne d4: ...d6, ...e5 und ...Sc6 wie gegen die Englische Eröffnung.} *
+
+[Event "Lücken 2026-12"]
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. d4 {Weiß will: das Zentrum. Das ist ein Königsinder mit e3.} 5... d6 {Plan: Zugumstellung: Weiter wie im Königsinder mit e3: ...Sbd7 und ...e5.} *
+
+[Event "Lücken 2026-12"]
+1. Nf3 Nf6 2. c4 g6 3. d4 {Weiß will: das Zentrum. Das ist dieselbe Stellung wie nach 1.d4 Sf6 2.c4 g6 3.Sf3.} 3... Bg7 {Plan: Zugumstellung: Weiter wie im Königsinder-Hauptsystem.} *
+
+[Event "Lücken 2026-12"]
+1. Nf3 Nf6 2. c4 g6 3. g3 {Weiß will: den Läufer nach g2 fianchettieren.} 3... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 4. Bg2 {Weiß will: die lange Diagonale besetzen.} 4... O-O {Plan: Weiter mit ...d6 und ...e5, wie gegen die Englische Eröffnung mit g3. Spielt Weiß d4, bist du im Fianchetto-System.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bg5 Bg7 4. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum Plan: Wie im Torre-Angriff: ...Sbd7 und ...e5. Mit ...h6 fragst du den Läufer g5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bg5 Bg7 4. e3 O-O 5. Bc4 {Weiß will: den Läufer aktiv auf die Diagonale Richtung f7 stellen.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum Plan: Wie im Torre-Angriff: ...Sbd7 und ...e5. Mit ...h6 fragst du den Läufer g5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bg5 Bg7 4. Nbd2 O-O 5. e4 {Weiß will: das Zentrum mit e4 besetzen. Der Springer d2 stützt den Bauern.} 5... d6 {Warum: Kontrolliert e5, damit e4-e5 deinen Springer nicht vertreibt. #Zentrum Plan: Wie im Torre-Angriff: ...Sbd7 und ...e5. Mit ...h6 fragst du den Läufer g5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bg5 g6 3. Bxf6 exf6 4. e4 {Weiß will: das Zentrum mit e4, solange dein Läufer f8 noch nicht aktiv ist.} 4... Bg7 {Warum: Der Läufer auf die lange Diagonale. Mit zwei Läufern bist du für das Mittelspiel gut gerüstet. #Läuferpaar} 5. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit Plan: Öffne die Stellung für dein Läuferpaar: ...d6 und ...Te8, später ...f5 oder ...c5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bg5 g6 3. Bxf6 exf6 4. Nf3 {Weiß will: den Springer entwickeln. Er deckt d4 und kontrolliert e5.} 4... Bg7 {Warum: Der Läufer auf die lange Diagonale. #Läuferpaar} 5. e3 {Weiß will: d4 stützen und den Läufer f1 freimachen.} 5... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit Plan: Öffne die Stellung für dein Läuferpaar: ...d6 und ...Te8, später ...f5 oder ...c5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bg5 g6 3. e3 {Weiß will: den Läufer stehen lassen und solide mit e3 weiterspielen.} 3... Bg7 {Warum: Der Läufer kommt auf die lange Diagonale und drückt auf d4 und b2. #Fianchetto} 4. Nf3 {Weiß will: den Springer entwickeln. Das ist jetzt der Torre-Angriff.} 4... O-O {Plan: Wie im Torre-Angriff: ...Sbd7 und ...e5. Mit ...h6 fragst du den Läufer g5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Bg5 g6 3. e3 Bg7 4. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit Plan: Wie im Torre-Angriff: ...Sbd7 und ...e5. Mit ...h6 fragst du den Läufer g5.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. Bd3 O-O 5. O-O d6 6. Nbd2 {Weiß will: den Springer entwickeln, ohne den c-Bauern zu blockieren. Oft folgt später e4.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Nach dxe5 dxe5 gehört dir das Zentrum; ...Te8 deckt e5 zusätzlich. Schiebt Weiß nach e4 den Bauern nach d5, spielst du ...Sc5 und ...a5 wie im Königsinder.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. Bd3 O-O 5. Nbd2 {Weiß will: den Springer entwickeln, ohne den c-Bauern zu blockieren. Oft folgt später e4.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. O-O {Weiß will: den König in Sicherheit bringen.} 6... Nbd7 {Plan: Als Nächstes ...e5. Nach dxe5 dxe5 gehört dir das Zentrum; ...Te8 deckt e5 zusätzlich. Schiebt Weiß nach e4 den Bauern nach d5, spielst du ...Sc5 und ...a5 wie im Königsinder.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. Bd3 O-O 5. Nbd2 d6 6. Qe2 {Weiß will: e4 vorbereiten.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Nach dxe5 dxe5 gehört dir das Zentrum; ...Te8 deckt e5 zusätzlich. Schiebt Weiß nach e4 den Bauern nach d5, spielst du ...Sc5 und ...a5 wie im Königsinder.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. Bd3 O-O 5. Nbd2 d6 6. c3 {Weiß will: d4 mit einer festen Bauernkette stützen.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Nach dxe5 dxe5 gehört dir das Zentrum; ...Te8 deckt e5 zusätzlich. Schiebt Weiß nach e4 den Bauern nach d5, spielst du ...Sc5 und ...a5 wie im Königsinder.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. c4 {Weiß will: Raum mit c4. Das ist dieselbe Stellung wie nach 2.e3 g6 3.c4 Lg7 4.Sf3.} 4... O-O {Plan: Zugumstellung: Weiter wie im Königsinder mit e3 (2.e3 g6 3.c4).} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. Nc3 {Weiß will: den Springer entwickeln und e4 vorbereiten.} 4... O-O {Warum: Erst den König in Sicherheit bringen, dann das Zentrum angreifen. #Königssicherheit} 5. Bd3 {Weiß will: den Läufer auf die Diagonale Richtung h7 stellen, also auf deinen Königsflügel.} 5... d6 {Warum: Die typische Königsinder-Aufstellung: d6 kontrolliert e5 und bereitet ...e5 oder ...c5 vor. #Zentrum} 6. O-O {Weiß will: den König in Sicherheit bringen.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Nach dxe5 dxe5 gehört dir das Zentrum; ...Te8 deckt e5 zusätzlich. Schiebt Weiß nach e4 den Bauern nach d5, spielst du ...Sc5 und ...a5 wie im Königsinder.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. Nc3 O-O 5. Bd3 d6 6. Bd2 {Weiß will: den Läufer bescheiden entwickeln. Er wartet auf d2, bis klar ist, wohin er gehört.} 6... Nbd7 {Warum: Der Springer deckt e5 im Voraus. So kannst du bald ...e5 spielen, ohne einen Bauern zu verlieren. #e5Hebel Plan: Als Nächstes ...e5. Nach dxe5 dxe5 gehört dir das Zentrum; ...Te8 deckt e5 zusätzlich. Schiebt Weiß nach e4 den Bauern nach d5, spielst du ...Sc5 und ...a5 wie im Königsinder.} *
+
+[Event "Lücken 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. Nc3 O-O 5. Bc4 {Weiß will: den Läufer aktiv auf die Diagonale Richtung f7 stellen.} 5... d5 {Warum: Der Bauer d5 greift den Läufer c4 an und hält e4 auf. Laut Stockfish ist das hier am stärksten. #Zentrum Plan: Der Läufer c4 muss weichen. Danach ...c5 gegen d4 und ...Sc6.} *
+
