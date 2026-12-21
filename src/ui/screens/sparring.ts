@@ -116,6 +116,10 @@ export class Sparring {
     this.board.set(app.rep.rootFen);
     this.fens = [normFen(this.board.fen)];
     C.bindPeek(this.$('#s-moves'), this.board, () => app.rep.rootFen);
+    // Balken zeigt beim Ansehen die angesehene Stellung, danach wieder die aktuelle
+    const clearChips = this.board.onUnpeek;
+    this.board.onUnpeek = () => { clearChips?.(); this.root.querySelector('#s-eval')?.classList.remove('busy'); if (this.liveCp !== null) this.renderBar(this.liveCp); };
+    this.board.onPeek = (fen) => this.peekEval(fen);
   }
 
   private coach(h: string) { const c = this.$('#s-coach'); c.innerHTML = h; c.scrollTop = 0; }
@@ -280,11 +284,41 @@ export class Sparring {
     }).catch(() => undefined);
   }
 
-  /** Balken setzen; cp aus Sicht von Weiß. */
+  /** Bewertungen je Stellung (aus Sicht von Weiß), damit Ansehen früherer Züge nicht neu rechnen muss */
+  private evalCache = new Map<string, number>();
+  private liveCp: number | null = null;
+  private peekKey = '';
+
+  /** Bewertung der aktuellen Partiestellung; cp aus Sicht von Weiß. */
   private showEval(cpWhite: number) {
+    this.evalGen++;
+    this.liveCp = cpWhite;
+    this.evalCache.set(normFen(this.board.fen), cpWhite);
+    if (!this.board.peeking) this.renderBar(cpWhite);
+  }
+
+  /** Eine frühere Stellung wird angesehen: deren Bewertung zeigen (aus dem Speicher oder kurz rechnen). */
+  private peekEval(fen: string) {
+    if (!app.settings.evalBar) return;
+    const key = normFen(fen);
+    this.peekKey = key;
+    const hit = this.evalCache.get(key);
+    if (hit !== undefined) { this.renderBar(hit); return; }
+    this.root.querySelector('#s-eval')?.classList.add('busy');
+    const turn = fen.split(' ')[1];
+    engine.analyse(fen, { movetime: 300 }).then((r) => {
+      if (!this.alive || !r.lines[0]) return;
+      const cp = turn === 'w' ? r.lines[0].cp : -r.lines[0].cp;
+      this.evalCache.set(key, cp);
+      if (this.board.peeking && this.peekKey === key) this.renderBar(cp);
+    }).catch(() => undefined);
+  }
+
+  /** Balken zeichnen; cp aus Sicht von Weiß. */
+  private renderBar(cpWhite: number) {
     const bar = this.root.querySelector<HTMLElement>('#s-eval');
     if (!bar) return;
-    this.evalGen++;
+    bar.classList.remove('busy');
     const w = 1 / (1 + Math.exp(-0.00368208 * cpWhite));
     (bar.firstElementChild as HTMLElement).style.height = `${Math.round(Math.max(0.04, Math.min(0.96, w)) * 1000) / 10}%`;
     const mate = Math.abs(cpWhite) >= 50000;

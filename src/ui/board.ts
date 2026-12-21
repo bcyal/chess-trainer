@@ -19,6 +19,8 @@ export class Board {
   private peekBtn: HTMLButtonElement | null = null;
   /** Wird aufgerufen, wenn das Ansehen endet (z. B. um die Zugleiste zu aktualisieren). */
   onUnpeek: (() => void) | null = null;
+  /** Wird mit der angesehenen Stellung aufgerufen (z. B. für den Bewertungsbalken). */
+  onPeek: ((fen: string) => void) | null = null;
 
   constructor(el: HTMLElement, opts: { orientation?: 'white' | 'black'; viewOnly?: boolean; coords?: 'all' | 'edge' | 'off' } = {}) {
     this.wrap = el;
@@ -88,6 +90,7 @@ export class Board {
       movable: { color: undefined, dests: new Map() },
     });
     this.cg.setAutoShapes([]);
+    this.onPeek?.(c.fen());
   }
 
   /** Zurück zur echten Stellung der Partie. */
