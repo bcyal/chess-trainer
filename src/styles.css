@@ -430,7 +430,7 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .seg button { min-height: 44px; }
 .link { padding: 12px 0; margin: -12px 0; }
 /* Primärknopf in Sheets bleibt sichtbar */
-.sheet .btn.primary.xl { position: sticky; bottom: calc(-18px - var(--safe-b)); box-shadow: 0 -16px 24px var(--panel); }
+.sheet .btn.primary.xl { position: sticky; bottom: calc(-18px - var(--safe-b)); z-index: 20; box-shadow: 0 -16px 24px var(--panel), 0 28px 0 14px var(--panel); }
 /* Safari mit Leisten (wenig Höhe): Brett etwas kleiner, Zusatzinfos ausblenden */
 @media (max-height: 760px) and (max-width: 879px) {
   .board-frame { width: min(100vw, calc(100dvh - 330px - var(--safe-t) - var(--safe-b))); }
