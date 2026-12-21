@@ -393,3 +393,4 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .cov-stat b { font-size: 26px; color: var(--jade); margin-right: 4px; }
 .today { margin: -4px 2px 0; font-weight: 600; color: var(--ink); }
 .today.done { color: var(--jade); }
+.seg.grid2 { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }

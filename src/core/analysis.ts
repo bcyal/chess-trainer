@@ -54,6 +54,24 @@ export function ruleHints(fenBefore: string, uci: string): string[] {
   return [...new Set(hints)].slice(0, 3);
 }
 
+/** Eigene Figuren (Seite am Zug), die gerade angegriffen und nicht ausreichend gedeckt sind. */
+export function threats(fen: string): string[] {
+  const c = new Chess(fullFen(fen));
+  const me = c.turn();
+  const opp = me === 'w' ? 'b' : 'w';
+  const out: string[] = [];
+  for (const row of c.board()) for (const p of row) {
+    if (!p || p.color !== me || p.type === 'k') continue;
+    const att = c.attackers(p.square as Square, opp);
+    if (!att.length) continue;
+    const def = c.attackers(p.square as Square, me);
+    const minAtt = Math.min(...att.map((s) => VALUE[c.get(s)!.type]));
+    if (!def.length || minAtt < VALUE[p.type]) out.push(`Dein ${NAMES[p.type]} auf ${p.square} ist angegriffen.`);
+  }
+  if (c.inCheck()) out.unshift('Du stehst im Schach.');
+  return out.slice(0, 2);
+}
+
 /** Bewertungstext in Bauern aus Sicht von Schwarz/Weiß. */
 export function evalText(cp: number, mate?: number): string {
   if (mate !== undefined) return mate > 0 ? `Matt in ${mate}` : `wird matt in ${-mate}`;

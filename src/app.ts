@@ -29,6 +29,8 @@ export interface Settings {
   moveWords: boolean;
   /** iPhone: Ton auch im Lautlos-Modus */
   ignoreMute: boolean;
+  /** Stand der Einstellungen (für einmalige Umstellungen) */
+  v: number;
 }
 
 export type CoordMode = 'all' | 'edge' | 'off';
@@ -41,13 +43,14 @@ export const DEFAULTS: Settings = {
   chesscomName: '',
   dailyNewLimit: 10,
   autoplayMs: 400,
-  sparringMode: 'realistic',
+  sparringMode: 'rep',
   sound: true,
   repId: 'kid-black',
   sparringWindow: [],
   coords: 'all',
   moveWords: true,
   ignoreMute: true,
+  v: 2,
 };
 
 interface RepIndexEntry { id: string; name: string; color: string; file: string }
@@ -79,7 +82,10 @@ class App {
     this.explorer = explorer?.fetchedAt ? explorer : undefined;
     for (const e of this.index) this.reps.set(e.id, await get(e.file));
     progress('Fortschritt laden …');
-    this.settings = { ...DEFAULTS, ...(await store.getKv<Partial<Settings>>('settings', {})) };
+    const stored = await store.getKv<Partial<Settings>>('settings', {});
+    this.settings = { ...DEFAULTS, ...stored };
+    // v2: neuer Standard-Gegner „Repertoire“ (bleibt in deinen Linien)
+    if (!stored.v) { this.settings.sparringMode = 'rep'; this.settings.v = 2; }
     if (/Duolingo/.test(this.settings.ratingNote)) this.settings.ratingNote = '';
     if (!this.reps.has(this.settings.repId)) this.settings.repId = this.index[0]?.id;
     this.customLines = await store.getKv<CustomLine[]>('customLines', []);

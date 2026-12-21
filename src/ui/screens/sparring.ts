@@ -3,7 +3,7 @@ import { app } from '../../app';
 import { pickOpponentMove, type SparringMode } from '../../core/opponent';
 import { normFen } from '../../core/fen';
 import { cardId } from '../../core/scheduler';
-import { knownMistake, ruleHints } from '../../core/analysis';
+import { knownMistake, ruleHints, threats } from '../../core/analysis';
 import { detectStructure, GENERAL_RULE } from '../../core/structures';
 import { weaknessMap } from '../../core/stats';
 import { movesFor } from '../../core/explorer';
@@ -17,7 +17,8 @@ import * as C from '../coach';
 import { Chess } from 'chess.js';
 
 const MODES: { id: SparringMode; name: string; text: string }[] = [
-  { id: 'realistic', name: 'Realistisch', text: 'Weiß zieht so oft, wie Spieler deiner Stufe es wirklich tun.' },
+  { id: 'rep', name: 'Repertoire', text: 'Weiß bleibt in deinen Linien und wählt so oft wie echte Spieler. Zum Üben des Gelernten.' },
+  { id: 'realistic', name: 'Realistisch', text: 'Weiß zieht wie echte Spieler deiner Stufe, auch Züge, für die du noch keine Linie hast (z. B. 1.e4).' },
   { id: 'broad', name: 'Breit', text: 'Jeder Zug, den mindestens 1 % spielen, kommt gleich oft. Auch Seltenes.' },
   { id: 'weak', name: 'Schwächen', text: 'Weiß steuert die Stellungen an, in denen du oft danebenliegst.' },
 ];
@@ -32,7 +33,7 @@ export function sparringSetup(root: HTMLElement, go: (to: string) => void) {
       <header class="hero small"><div><h1>Sparring</h1><p>Eine ganze Partie ab Zug 1. Weiß zieht wie Lichess-Spieler deiner Stufe. Wenn dein Repertoire endet, übernimmt der Computer (Stockfish).</p></div></header>
       <section class="card">
         <h2>Gegner</h2>
-        <div class="seg" role="radiogroup" id="sp-mode">${MODES.map((m) => `<button role="radio" aria-checked="${m.id === s.sparringMode}" data-m="${m.id}">${m.name}</button>`).join('')}</div>
+        <div class="seg grid2" role="radiogroup" id="sp-mode">${MODES.map((m) => `<button role="radio" aria-checked="${m.id === s.sparringMode}" data-m="${m.id}">${m.name}</button>`).join('')}</div>
         <p class="muted" id="sp-mtext">${esc(MODES.find((m) => m.id === s.sparringMode)!.text)}</p>
       </section>
       <section class="card row-card">
@@ -107,7 +108,8 @@ export class Sparring {
 
   private coach(h: string) { this.$('#s-coach').innerHTML = h; }
   private score() {
-    this.$('#s-score').textContent = this.tries ? `${this.hits}/${this.tries}` : '';
+    this.$('#s-score').textContent = this.tries ? `${this.hits}/${this.tries} ✓` : '';
+    this.$('#s-score').title = 'Richtige Repertoire-Züge';
     const name = app.nameOf(this.fens);
     if (name) this.$('#s-name').innerHTML = C.txt(shortName(name.name));
   }
@@ -175,7 +177,10 @@ export class Sparring {
           const legal = chess.moves({ verbose: true });
           const m = legal.find((x) => x.from + x.to + (x.promotion ?? '') === uci) ?? legal[Math.floor(Math.random() * legal.length)];
           this.push(m.san);
-          this.coach(C.oppCard(ply, m.san) + C.promptCard('Dein Zug', 'Ohne Repertoire weiter: spiel nach dem Plan oben.'));
+          const warn = threats(this.board.fen);
+          this.coach(this.lastVerdict + C.oppCard(ply, m.san)
+            + (warn.length ? `<div class="cc bad"><div class="cc-ic">${icon('zap')}</div><div class="cc-b"><div class="cc-h"><b>Achtung</b></div><p>${warn.map(esc).join(' ')}</p></div></div>` : '')
+            + C.promptCard('Dein Zug', this.planLine()));
         }
         continue;
       }
@@ -186,10 +191,17 @@ export class Sparring {
       if (this.inBook && !expected.length) { this.leaveBook('end'); continue; }
       const t0 = performance.now();
       let first = true;
+      const fullBefore = chess.fen();
       for (;;) {
         const mv = await this.board.waitForMove();
         if (!this.alive) return;
-        if (!this.inBook) { this.sans.push(mv.san); this.fens.push(normFen(this.board.fen)); this.moves(); break; }
+        if (!this.inBook) {
+          this.sans.push(mv.san); this.fens.push(normFen(this.board.fen)); this.moves();
+          const again = await this.judge(fullBefore, mv.from + mv.to + (mv.promotion ?? ''), ply, mv.san);
+          if (!this.alive) return;
+          if (again) { this.board.undo(); this.sans.pop(); this.fens.pop(); this.moves(); this.coach(C.promptCard('Dein Zug', 'Versuch einen besseren Zug.')); continue; }
+          break;
+        }
         const uci = mv.from + mv.to + (mv.promotion ?? '');
         const hit = expected.find((m) => m.uci === uci);
         if (hit) {
@@ -226,6 +238,65 @@ export class Sparring {
     }
   }
 
+  private lastVerdict = '';
+
+  /** Aktueller Plan als kurze Zeile (Struktur kann sich während der Partie ändern). */
+  private planLine(): string {
+    const p = this.plan();
+    return `<b>Plan${p.name ? ` (${esc(p.name)})` : ''}:</b> ${C.txt(p.text)}`;
+  }
+
+  /** Plan der zuletzt erreichten Repertoire-Stellung; sonst Bauernstruktur; sonst allgemeine Regel. */
+  private plan(): { name: string; text: string } {
+    const until = this.bookUntil ?? this.fens.length - 1;
+    for (let i = Math.min(until, this.fens.length - 1); i >= 0; i--) {
+      const p = app.rep.positions[this.fens[i]]?.plan;
+      if (p) return { name: '', text: p };
+    }
+    const st = detectStructure(normFen(this.board.fen));
+    return st ? { name: st.name, text: st.rule } : { name: '', text: GENERAL_RULE };
+  }
+
+  /**
+   * Meinen Zug nach dem Repertoire mit dem Computer bewerten.
+   * Gibt true zurück, wenn ich den Zug zurücknehmen will.
+   */
+  private async judge(fullBefore: string, uci: string, ply: number, san: string): Promise<boolean> {
+    const head = (badge: string) => `<div class="cc-h"><b>${esc(C.moveLabel(ply, san))}</b>${badge}</div>`;
+    this.coach(`<div class="cc opp"><div class="cc-ic">${icon('zap')}</div><div class="cc-b">${head('')}<p class="shimmer">Der Computer prüft deinen Zug …</p></div></div>`);
+    let best: { uci: string; cp: number } | null = null, mine: number | null = null;
+    try {
+      const b = await engine.analyse(fullBefore, { movetime: 500 });
+      if (b.lines[0]) best = { uci: b.best, cp: b.lines[0].cp };
+      if (best && best.uci === uci) mine = best.cp;
+      else {
+        const a = await engine.analyse(this.board.fen, { movetime: 500 });
+        if (a.lines[0]) mine = -a.lines[0].cp;
+      }
+    } catch { /* Computer nicht verfügbar */ }
+    if (!this.alive) return false;
+    if (!best || mine === null) { this.lastVerdict = ''; return false; }
+    const loss = Math.max(0, Math.min(1000, best.cp - mine));
+    let bestSan = '';
+    try { bestSan = new Chess(fullBefore).move({ from: best.uci.slice(0, 2), to: best.uci.slice(2, 4), promotion: (best.uci[4] as 'q') ?? 'q' }).san; } catch { /* egal */ }
+    const stand = mine > 150 ? 'Du stehst besser.' : mine < -150 ? 'Weiß steht besser.' : 'Die Stellung ist ausgeglichen.';
+    const lvl = best.uci === uci ? { cls: 'good', ic: 'check', b: 'Bester Zug', bad: false }
+      : loss < 40 ? { cls: 'good', ic: 'check', b: 'Guter Zug', bad: false }
+      : loss < 100 ? { cls: 'opp', ic: 'bulb', b: 'Ungenau', bad: false }
+      : loss < 250 ? { cls: 'bad', ic: 'x', b: 'Fehler', bad: true }
+      : { cls: 'bad', ic: 'x', b: 'Grober Fehler', bad: true };
+    const better = best.uci !== uci && loss >= 40 && bestSan ? `<p>Besser war <b>${esc(C.moveLabel(ply, bestSan))}</b>.</p>` : '';
+    const why = lvl.bad ? ruleHints(fullBefore, uci).slice(0, 1).map((h) => `<p>${esc(h)}</p>`).join('') : '';
+    this.lastVerdict = `<div class="cc ${lvl.cls}"><div class="cc-ic">${icon(lvl.ic)}</div><div class="cc-b">${head(`<span class="badge ${lvl.bad ? 'bad' : lvl.cls === 'good' ? 'good' : ''}">${lvl.b}</span>`)}${better}${why}<p class="muted">${stand}</p></div></div>`;
+    if (lvl.bad) { this.board.flash('bad'); sound.bad(); }
+    if (!lvl.bad) { this.coach(this.lastVerdict); return false; }
+    return new Promise((res) => {
+      this.coach(this.lastVerdict + `<div class="row"><button class="btn primary" id="s-undo">${icon('back')}<span>Zurücknehmen</span></button><button class="btn ghost" id="s-on">Weiterspielen</button></div>`);
+      (this.$('#s-undo')).onclick = () => { this.lastVerdict = ''; res(true); };
+      (this.$('#s-on')).onclick = () => res(false);
+    });
+  }
+
   private bar() {
     const bookPlies = this.bookUntil ?? this.sans.length;
     (this.$('#s-bar') as HTMLElement).style.width = `${Math.min(100, (bookPlies / 24) * 100)}%`;
@@ -246,17 +317,15 @@ export class Sparring {
     this.bookUntil = this.sans.length - (reason === 'white' ? 1 : 0);
     this.moves();
     this.bar();
-    const fen = normFen(this.board.fen);
     const name = app.nameOf(this.fens);
-    const st = detectStructure(fen);
     const head = reason === 'white'
       ? `<b>Weiß spielt etwas, das dein Repertoire noch nicht kennt</b>`
       : `<b>Hier endet dein Repertoire</b>`;
     this.coach(`<div class="cc book"><div class="cc-ic">${icon('compass')}</div><div class="cc-b">
       <div class="cc-h">${head}</div>
       ${name ? `<p class="muted">${C.txt(name.name)}</p>` : ''}
-      <p><b>${esc(st ? st.name : 'Plan')}:</b> ${C.txt(st ? st.rule : GENERAL_RULE)}</p>
-      <p class="muted">Ab jetzt spielt der Computer (Stockfish) auf deiner Stufe. Spiel einfach weiter.</p>
+      <p>${this.planLine()}</p>
+      <p class="muted">Ab jetzt spielt der Computer (Stockfish) auf deiner Stufe. Er bewertet jeden deiner Züge.</p>
     </div></div>` + oppHtml);
     sound.check();
     if (reason === 'white' && this.board.chess.turn() === app.rep.color) {

@@ -13,7 +13,7 @@ import { coverage } from '../src/core/coverage';
 import { STRUCTURES, detectStructure, exampleFen } from '../src/core/structures';
 import { applyGrowth, chesscomToLichess } from '../src/core/rating';
 import { mergeData, type ExportFile } from '../src/core/sync';
-import { ruleHints, knownMistake, lossVerdict } from '../src/core/analysis';
+import { ruleHints, knownMistake, lossVerdict, threats } from '../src/core/analysis';
 import { streak } from '../src/core/stats';
 
 const PGN = readFileSync(new URL('../data/repertoires/kid-black.pgn', import.meta.url), 'utf8');
@@ -233,6 +233,13 @@ describe('Gegner nach Rating', () => {
     expect(m.total).toBe(70);
     expect(m.buckets.sort()).toEqual([1000, 1200, 1400]);
   });
+  it('Repertoire-Modus: nur Züge mit Antwort im Repertoire', () => {
+    for (let i = 0; i < 300; i++) {
+      const c = pickOpponentMove(root, r, ex, 1200, 'rep')!;
+      const c2 = new Chess(); c2.move(c.san);
+      expect(r.positions[normFen(c2.fen())]?.moves.some((m) => m.by === 'me')).toBe(true);
+    }
+  });
   it('ohne Daten: Repertoire-Züge', () => {
     const c = pickOpponentMove(root, r, undefined, 1200, 'realistic')!;
     expect(['d4', 'c4', 'Nf3']).toContain(c.san);
@@ -352,5 +359,15 @@ describe('Züge in Worten', () => {
     expect(moveWords('O-O')).toMatch(/^kurze Rochade/);
     expect(moveWords('e8=Q#')).toBe('Bauer nach e8, wird zur Dame, Schachmatt');
     expect(moveWho(11)).toBe('Schwarz, 6. Zug');
+  });
+});
+
+describe('Drohungen', () => {
+  it('meldet eine angegriffene, ungedeckte Figur', () => {
+    // Schwarzer Springer e5 wird von Bauer d4 angegriffen (nach 1.e4 Sc6 2.Sf3 Se5 3.d4)
+    expect(threats(fenAfter('1. e4 Nc6 2. Nf3 Ne5 3. d4')).join(' ')).toMatch(/Springer auf e5/);
+  });
+  it('keine Meldung in ruhiger Stellung', () => {
+    expect(threats(fenAfter('1. d4 Nf6 2. c4 g6'))).toEqual([]);
   });
 });

@@ -136,6 +136,8 @@ const DE: [RegExp, string][] = [
   [/\bIndian\b/g, 'Indisch'],
   [/\bQueen's\b/g, 'Damen-'],
   [/\bKing's\b/g, 'Königs-'],
+  [/\bwith\b/g, 'mit'],
+  [/\band\b/g, 'und'],
 ];
 export function germanName(name: string): string {
   return DE.reduce((s, [re, r]) => s.replace(re, r), name);
