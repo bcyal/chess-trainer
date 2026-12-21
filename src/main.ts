@@ -13,6 +13,7 @@ import { plansScreen, coverageScreen, settingsScreen } from './ui/screens/other'
 import { icon } from './ui/icons';
 import { esc, sheet, toast } from './ui/dom';
 import { unlockAudio } from './ui/sound';
+import { notationHelp } from './ui/help';
 
 const NAV = [
   { to: '#/', name: 'Start', ic: 'home' },
@@ -31,7 +32,7 @@ function go(to: string) { if (location.hash === to) route(); else location.hash 
 function setNav(hash: string) {
   const due = app.dueIds().size;
   const base = '#/' + (hash.split('/')[1] ?? '');
-  const cur = ['#/tree', '#/plans', '#/coverage', '#/settings', '#/drill'].includes(base) ? '#/more' : base === '#/' ? '#/' : base;
+  const cur = ['#/tree', '#/plans', '#/coverage', '#/settings', '#/drill', '#/help'].includes(base) ? '#/more' : base === '#/' ? '#/' : base;
   nav.innerHTML = NAV.map((n) => `<a href="${n.to}" class="${n.to === cur ? 'on' : ''}" ${n.to === cur ? 'aria-current="page"' : ''}>
     ${icon(n.ic)}<span>${n.name}</span>${n.to === '#/review' && due ? `<em>${due > 99 ? '99+' : due}</em>` : ''}</a>`).join('');
 }
@@ -41,6 +42,17 @@ function fullscreen(on: boolean) { document.body.classList.toggle('focus', on); 
 function emptyState(title: string, text: string, actions: { to: string; label: string; ic: string; primary?: boolean }[], ic = 'check') {
   view.innerHTML = `<div class="page empty"><div class="empty-ic">${icon(ic)}</div><h1>${esc(title)}</h1><p>${text}</p>
     <div class="stack-btns">${actions.map((a) => `<a class="btn ${a.primary ? 'primary' : ''}" href="${a.to}">${icon(a.ic)}<span>${esc(a.label)}</span></a>`).join('')}</div></div>`;
+}
+
+/** „heute um 18:30“, „morgen ab 4 Uhr“ oder „in 3 Tagen“ */
+function whenText(iso: string): string {
+  const d = new Date(iso), now = new Date();
+  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(d) - day(now)) / 86400000);
+  const hm = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  if (diff <= 0) return `heute um ${hm} Uhr`;
+  if (diff === 1) return d.getMinutes() === 0 ? `morgen ab ${d.getHours()} Uhr` : `morgen um ${hm} Uhr`;
+  return `in ${diff} Tagen`;
 }
 
 function learnItems(skip: Set<string>, prefix?: string): Item[] | null {
@@ -74,9 +86,14 @@ function route() {
       const today = introducedToday([...app.cards.values()].filter((c) => c.repId === rep.id));
       const left = app.settings.dailyNewLimit - today;
       if (left <= 0 && !arg && location.search !== '?more') {
-        emptyState('Tagesziel erreicht', `Du hast heute ${today} neue Stellungen gelernt. Morgen früh kommen sie zur ersten Wiederholung. Mehr am Tag macht das Behalten schwerer.`, [
-          { to: '#/review', label: 'Wiederholen', ic: 'review', primary: true },
-          { to: '#/learn/+', label: 'Trotzdem eine Linie', ic: 'learn' },
+        const due = app.dueIds().size;
+        const next = [...app.cards.values()].filter((c) => c.repId === rep.id && c.fsrs.due > new Date().toISOString()).sort((a, b) => a.fsrs.due.localeCompare(b.fsrs.due))[0];
+        emptyState('Für heute genug Neues', `Du hast heute <b>${today} neue Züge</b> gelernt. Das ist dein Tagesziel.</p>
+          <p>Ab jetzt fragt dich die App diese Züge ab, und zwar immer kurz bevor du sie vergessen würdest.${next ? ` Die erste Abfrage ist <b>${esc(whenText(next.fsrs.due))}</b>.` : ''}</p>
+          <p class="muted">Warum nicht mehr? Zu viel Neues auf einmal vergisst man schneller. Die Zahl pro Tag kannst du in den Einstellungen ändern.`, [
+          ...(due ? [{ to: '#/review', label: `Jetzt wiederholen (${due} fällig)`, ic: 'review', primary: true }]
+            : [{ to: '#/sparring', label: 'Gelerntes im Sparring anwenden', ic: 'sword', primary: true }]),
+          { to: '#/learn/+', label: 'Trotzdem noch eine Linie lernen', ic: 'learn' },
         ], 'trophy');
         break;
       }
@@ -131,6 +148,7 @@ function route() {
     case 'plans': plansScreen(view); break;
     case 'coverage': coverageScreen(view); break;
     case 'settings': settingsScreen(view); break;
+    case 'help': history.replaceState(null, '', '#/more'); setNav('#/more'); route(); notationHelp(); break;
     case 'more':
       view.innerHTML = `<div class="page"><header class="hero small"><div><h1>Mehr</h1></div></header>
         <div class="menu">${[
@@ -138,7 +156,8 @@ function route() {
           ['#/drill', 'repeat', 'Drill', 'Eine Variante, bis sie sitzt'],
           ['#/plans', 'compass', 'Pläne', 'Sechs Bauernstrukturen'],
           ['#/coverage', 'shield', 'Lücken-Finder', 'Worauf du noch keine Antwort hast'],
-          ['#/settings', 'gear', 'Einstellungen', 'Niveau, Notation, Export/Import'],
+          ['#/help', 'help', 'Wie lese ich Züge?', 'Notation einfach erklärt, z. B. 6...e5'],
+          ['#/settings', 'gear', 'Einstellungen', 'Niveau, Feldnamen, Ton, Export/Import'],
         ].map(([to, ic, t, s]) => `<a class="menu-i" href="${to}">${icon(ic)}<div><b>${t}</b><span>${s}</span></div>${icon('chev')}</a>`).join('')}</div></div>`;
       break;
     default:
@@ -170,8 +189,12 @@ async function welcome() {
       <div>${icon('sword')}<p><b>Sparring</b> Weiß zieht wie echte Gegner auf deinem Niveau. Wenn er dein Repertoire verlässt, sagt dir die App den Plan.</p></div>
     </div>
     <p class="muted">Ziehen geht per Wischen oder Tippen-Tippen. Dein Niveau: ${esc(String(app.settings.rating))}, änderbar unter Mehr → Einstellungen.</p>
+    <button class="btn ghost" id="nh">${icon('help')}<span>Neu bei Schachnotation? So liest du Züge wie 6...e5</span></button>
     <button class="btn primary xl" id="close">Los geht’s</button>
-  `, (el, close) => { (el.querySelector('#close') as HTMLElement).onclick = close; });
+  `, (el, close) => {
+    (el.querySelector('#close') as HTMLElement).onclick = close;
+    (el.querySelector('#nh') as HTMLElement).onclick = () => { close(); setTimeout(notationHelp, 300); };
+  });
   await setKv('welcomed', true);
 }
 

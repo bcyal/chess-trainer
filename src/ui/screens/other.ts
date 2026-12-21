@@ -1,4 +1,5 @@
-import { app, DEFAULTS } from '../../app';
+import { app, DEFAULTS, type CoordMode } from '../../app';
+import { notationHelp, testSound } from '../help';
 import { STRUCTURES, exampleFen } from '../../core/structures';
 import { coverage } from '../../core/coverage';
 import { formatLine } from '../../core/notation';
@@ -26,7 +27,7 @@ export function plansScreen(root: HTMLElement) {
         </article>`).join('')}</div>
     </div>`;
   STRUCTURES.forEach((s, i) => {
-    const b = new Board(root.querySelector(`#pb-${i}`) as HTMLElement, { viewOnly: true, coordinates: false, orientation: 'black' });
+    const b = new Board(root.querySelector(`#pb-${i}`) as HTMLElement, { viewOnly: true, coords: 'off', orientation: 'black' });
     b.set(exampleFen(s));
   });
 }
@@ -81,8 +82,10 @@ export function settingsScreen(root: HTMLElement) {
           <div class="stepper"><button class="icon-btn" id="nl-m" aria-label="weniger">−</button><b id="nl-v">${s.dailyNewLimit}</b><button class="icon-btn" id="nl-p" aria-label="mehr">+</button></div></div>
         <label class="field"><span>Tempo der Gegnerzüge: <b id="ap-v">${s.autoplayMs} ms</b></span><input id="set-ap" type="range" min="150" max="1500" step="50" value="${s.autoplayMs}"></label>
         <div class="field"><span>Notation</span><div class="seg" id="set-not"><button data-v="de" aria-checked="${s.notation === 'de'}">Deutsch (S L T D)</button><button data-v="en" aria-checked="${s.notation === 'en'}">Englisch (N B R Q)</button></div></div>
+        <div class="field"><span>Feldnamen (a1 bis h8)</span><div class="seg" id="set-coords">${([['all', 'Auf jedem Feld'], ['edge', 'Nur am Rand'], ['off', 'Aus']] as const).map(([v, l]) => `<button data-v="${v}" aria-checked="${s.coords === v}">${l}</button>`).join('')}</div></div>
+        <label class="switch"><input type="checkbox" id="set-words" ${s.moveWords ? 'checked' : ''}><span>Züge in Worten erklären („Bauer nach e5“)</span></label>
         <label class="switch"><input type="checkbox" id="set-snd" ${s.sound ? 'checked' : ''}><span>Holzklang beim Ziehen</span></label>
-        <label class="switch"><input type="checkbox" id="set-coord" ${s.coordinates ? 'checked' : ''}><span>Koordinaten am Brett</span></label>
+        <div class="row"><button class="btn ghost" id="snd-test">${icon('volume')}<span>Ton testen</span></button><button class="btn ghost" id="notation-help">${icon('help')}<span>Wie lese ich Züge?</span></button></div>
       </section>
 
       <section class="card">
@@ -132,7 +135,13 @@ export function settingsScreen(root: HTMLElement) {
     root.querySelectorAll('#set-not button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
   }));
   q('set-snd').onchange = () => app.saveSettings({ sound: q('set-snd').checked });
-  q('set-coord').onchange = () => app.saveSettings({ coordinates: q('set-coord').checked });
+  root.querySelectorAll<HTMLButtonElement>('#set-coords button').forEach((b) => (b.onclick = async () => {
+    await app.saveSettings({ coords: b.dataset.v as CoordMode });
+    root.querySelectorAll('#set-coords button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+  }));
+  q('set-words').onchange = () => app.saveSettings({ moveWords: q('set-words').checked });
+  q('snd-test').onclick = () => testSound();
+  q('notation-help').onclick = () => notationHelp();
   q('exp').onclick = () => download(`schach-fortschritt-${new Date().toLocaleDateString('sv')}.json`, JSON.stringify(app.exportFile()), 'application/json');
   q('imp').onchange = async () => {
     const f = q('imp').files?.[0];

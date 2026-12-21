@@ -43,3 +43,28 @@ export function formatLine(sans: string[], n: Notation, startPly = 0): string {
   });
   return out.join(' ');
 }
+
+const PIECE_WORD: Record<string, string> = { K: 'König', Q: 'Dame', R: 'Turm', B: 'Läufer', N: 'Springer' };
+
+/**
+ * Zug in Worten für Einsteiger, z. B. "Nf3" → "Springer nach f3", "exd4" → "Bauer schlägt auf d4",
+ * "O-O" → "kurze Rochade". Erwartet englische SAN (so steht sie intern überall).
+ */
+export function moveWords(san: string): string {
+  const check = san.includes('#') ? ', Schachmatt' : san.includes('+') ? ', mit Schach' : '';
+  const s = san.replace(/[+#!?]/g, '');
+  if (s.startsWith('O-O-O')) return 'lange Rochade (König nach c, Turm daneben)' + check;
+  if (s.startsWith('O-O')) return 'kurze Rochade (König nach g, Turm daneben)' + check;
+  const m = s.match(/^([KQRBN])?([a-h]?[1-8]?)(x)?([a-h][1-8])(?:=([QRBN]))?$/);
+  if (!m) return san;
+  const [, p, , x, to, promo] = m;
+  const who = p ? PIECE_WORD[p] : 'Bauer';
+  let out = `${who} ${x ? 'schlägt auf' : 'nach'} ${to}`;
+  if (promo) out += `, wird zur ${PIECE_WORD[promo]}`;
+  return out + check;
+}
+
+/** Wer zieht in welchem Zug: "Schwarz, 6. Zug" */
+export function moveWho(ply: number): string {
+  return `${ply % 2 === 0 ? 'Weiß' : 'Schwarz'}, ${Math.floor(ply / 2) + 1}. Zug`;
+}

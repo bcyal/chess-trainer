@@ -15,12 +15,17 @@ export class Board {
   private onUserMove: ((m: Move) => void) | null = null;
   private wrap: HTMLElement;
 
-  constructor(el: HTMLElement, opts: { orientation?: 'white' | 'black'; viewOnly?: boolean; coordinates?: boolean } = {}) {
+  constructor(el: HTMLElement, opts: { orientation?: 'white' | 'black'; viewOnly?: boolean; coords?: 'all' | 'edge' | 'off' } = {}) {
     this.wrap = el;
+    const orientation = opts.orientation ?? 'black';
+    const coords = opts.coords ?? 'edge';
+    // „Auf jedem Feld“: Feldnamen als Hintergrundbild unter den Figuren, skaliert mit dem Brett
+    el.classList.toggle('labels-all', coords === 'all');
+    if (coords === 'all') el.style.setProperty('--sq-labels', squareLabels(orientation));
     this.cg = Chessground(el, {
-      orientation: opts.orientation ?? 'black',
+      orientation,
       viewOnly: opts.viewOnly ?? false,
-      coordinates: opts.coordinates ?? true,
+      coordinates: coords === 'edge',
       animation: { enabled: true, duration: 220 },
       highlight: { lastMove: true, check: true },
       movable: { free: false, showDests: true, color: undefined, events: { after: (o, d) => this.afterUser(o, d) } },
@@ -158,4 +163,22 @@ export class Board {
 
 export function uciToArrow(uci: string, brush: Arrow['brush']): Arrow {
   return { from: uci.slice(0, 2), to: uci.slice(2, 4), brush };
+}
+
+/** SVG mit dem Namen jedes Feldes (oben links im Feld, dort verdecken die Figuren am wenigsten), in der Farbe des Gegenfeldes wie auf einem Holzbrett. */
+const labelCache = new Map<string, string>();
+export function squareLabels(orientation: 'white' | 'black'): string {
+  const hit = labelCache.get(orientation);
+  if (hit) return hit;
+  let t = '';
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const f = orientation === 'white' ? c : 7 - c;
+    const rank = orientation === 'white' ? 8 - r : r + 1;
+    const dark = (f + rank - 1) % 2 === 0;
+    t += `<text x='${c * 100 + 5}' y='${r * 100 + 22}' fill='${dark ? '%23f6e7cf' : '%237d5233'}'>${'abcdefgh'[f]}${rank}</text>`;
+  }
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'><g font-family='system-ui,-apple-system,Segoe UI,Roboto,sans-serif' font-weight='700' font-size='21' opacity='0.9'>${t}</g></svg>`;
+  const url = `url("data:image/svg+xml,${svg.replace(/</g, '%3C').replace(/>/g, '%3E').replace(/"/g, "'")}")`;
+  labelCache.set(orientation, url);
+  return url;
 }

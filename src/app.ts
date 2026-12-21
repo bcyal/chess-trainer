@@ -23,8 +23,13 @@ export interface Settings {
   sound: boolean;
   repId: string;
   sparringWindow: boolean[];
-  coordinates: boolean;
+  /** Feldnamen: auf jedem Feld, nur am Rand oder aus */
+  coords: CoordMode;
+  /** Züge zusätzlich in Worten erklären ("Bauer nach e5") */
+  moveWords: boolean;
 }
+
+export type CoordMode = 'all' | 'edge' | 'off';
 
 export const DEFAULTS: Settings = {
   notation: 'de',
@@ -38,7 +43,8 @@ export const DEFAULTS: Settings = {
   sound: true,
   repId: 'kid-black',
   sparringWindow: [],
-  coordinates: true,
+  coords: 'all',
+  moveWords: true,
 };
 
 interface RepIndexEntry { id: string; name: string; color: string; file: string }

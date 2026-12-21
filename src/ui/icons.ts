@@ -27,6 +27,8 @@ const P: Record<string, string> = {
   pawnW: '<path d="M12 4.5a2.8 2.8 0 0 0-1.6 5.1C9 10.4 8.5 12 8.5 13h7c0-1-.5-2.6-1.9-3.4A2.8 2.8 0 0 0 12 4.5z" fill="#f5efe6" stroke="#1b1512"/><path d="M8 13h8l1 3.5c1 .4 1.5 1.4 1.5 2.5H5.5c0-1.1.5-2.1 1.5-2.5z" fill="#f5efe6" stroke="#1b1512"/>',
   knight: '<path d="M7 20.5h11.5c0-4.7-.9-7.7-2.2-10.2-1-2-1-3.5-.3-5.3-2 .3-3 1.3-3.5 2.2L9.4 9.7l-2.9 3 1.2 1.7 2.4-.6 1.5-1c-.8 2.2-3.5 4-4.6 7.7z" fill="currentColor" stroke="none"/>',
   trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/>',
+  volume: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>',
 };
 
 export function icon(name: string, cls = ''): string {

@@ -1,3 +1,4 @@
+import { notationHelp } from './help';
 import { app } from '../app';
 import type { RepLine } from '../core/repertoire';
 import { cardIndices } from '../core/session';
@@ -54,6 +55,7 @@ export class Trainer {
           <button class="icon-btn" id="t-back" aria-label="Zurück">${icon('back')}</button>
           <div class="t-title"><b id="t-name">…</b><span id="t-sub"></span></div>
           <span class="t-count" id="t-count"></span>
+          <button class="icon-btn" id="t-help" aria-label="Wie lese ich Züge?" title="Wie lese ich Züge?">${icon('help')}</button>
         </header>
         <div class="t-progress"><i id="t-bar"></i></div>
         <div class="t-main">
@@ -68,8 +70,9 @@ export class Trainer {
           </aside>
         </div>
       </div>`;
-    this.board = new Board(this.root.querySelector('#t-board') as HTMLElement, { orientation: app.rep.color === 'b' ? 'black' : 'white', coordinates: app.settings.coordinates });
+    this.board = new Board(this.root.querySelector('#t-board') as HTMLElement, { orientation: app.rep.color === 'b' ? 'black' : 'white', coords: app.settings.coords });
     this.$('#t-back').onclick = () => { this.destroy(); this.onExit(); };
+    this.$('#t-help').onclick = () => notationHelp();
     this.$('#t-hint').onclick = () => this.hint?.();
   }
 

@@ -1,5 +1,5 @@
 import { app } from '../app';
-import { showSan, textToNotation, formatLine } from '../core/notation';
+import { showSan, textToNotation, formatLine, moveWords, moveWho } from '../core/notation';
 import type { Explanation, Mistake } from '../core/repertoire';
 import { esc } from './dom';
 import { icon } from './icons';
@@ -24,6 +24,12 @@ const TAG_DE: Record<string, string> = {
   Fianchetto: 'Fianchetto', Königssicherheit: 'Königssicherheit', Zentrum: 'Zentrum', Entwicklung: 'Entwicklung', Damenflügel: 'Damenflügel',
   Läuferpaar: 'Läuferpaar', Zugumstellung: 'Zugumstellung',
 };
+/** Zug in Worten unter der Notation, z. B. "Schwarz, 6. Zug: Bauer nach e5" (abschaltbar). */
+export function words(ply: number, s: string): string {
+  if (!app.settings.moveWords) return '';
+  return `<div class="mw">${esc(moveWho(ply))}: <b>${esc(moveWords(s))}</b></div>`;
+}
+
 export const tagName = (t: string) => TAG_DE[t] ?? t;
 
 export function tags(e?: Explanation): string {
@@ -38,7 +44,7 @@ export function more(e?: Explanation): string {
 
 export function oppCard(ply: number, s: string, e?: Explanation, extra = ''): string {
   return `<div class="cc opp"><div class="cc-ic">${icon('pawnW')}</div><div class="cc-b">
-    <div class="cc-h"><b>${esc(moveLabel(ply, s))}</b>${extra}</div>
+    <div class="cc-h"><b>${esc(moveLabel(ply, s))}</b>${extra}</div>${words(ply, s)}
     ${e?.short ? `<p><span class="lbl">Weiß will:</span> ${txt(e.short)}</p>` : ''}</div></div>`;
 }
 
@@ -48,13 +54,13 @@ export function promptCard(text: string, sub = ''): string {
 
 export function learnCard(ply: number, s: string, e?: Explanation): string {
   return `<div class="cc learn"><div class="cc-ic">${icon('bulb')}</div><div class="cc-b">
-    <div class="cc-h"><span class="lbl">Spiele</span><b class="big">${esc(moveLabel(ply, s))}</b></div>
+    <div class="cc-h"><span class="lbl">Spiele</span><b class="big">${esc(moveLabel(ply, s))}</b></div>${words(ply, s)}
     <p>${txt(e?.short)}</p>${more(e)}${tags(e)}</div></div>`;
 }
 
 export function goodCard(ply: number, s: string, e?: Explanation, note = ''): string {
   return `<div class="cc good pop"><div class="cc-ic">${icon('check')}</div><div class="cc-b">
-    <div class="cc-h"><b>${esc(moveLabel(ply, s))}</b><span class="badge good">${esc(note || 'Richtig')}</span></div>
+    <div class="cc-h"><b>${esc(moveLabel(ply, s))}</b><span class="badge good">${esc(note || 'Richtig')}</span></div>${words(ply, s)}
     <p>${txt(e?.short)}</p>${more(e)}${tags(e)}</div></div>`;
 }
 
@@ -67,10 +73,10 @@ export function badCard(ply: number, wrongSan: string, rightSans: string[], mist
     ? `<p>${txt(mistake.expl.short)}</p>`
     : rules.length ? `<ul class="rules">${rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : '';
   return `<div class="cc bad shake"><div class="cc-ic">${icon('x')}</div><div class="cc-b">
-    <div class="cc-h"><b>${esc(moveLabel(ply, wrongSan))}</b><span class="badge bad">${mistake ? 'Typischer Fehler' : 'Nicht im Repertoire'}</span></div>
+    <div class="cc-h"><b>${esc(moveLabel(ply, wrongSan))}</b><span class="badge bad">${mistake ? 'Typischer Fehler' : 'Nicht im Repertoire'}</span></div>${words(ply, wrongSan)}
     ${why}${ref}
     <div id="eng" class="eng"><span class="shimmer">Stockfish prüft den Zug …</span></div>
-    <div class="right">Richtig ist <b>${rightSans.map((s) => esc(moveLabel(ply, s))).join(' oder ')}</b>. Spiele den grünen Pfeil.</div>
+    <div class="right">Richtig ist <b>${rightSans.map((s) => esc(moveLabel(ply, s))).join(' oder ')}</b>${app.settings.moveWords ? ` (${esc(rightSans.map(moveWords).join(' oder '))})` : ''}. Spiele den grünen Pfeil.</div>
   </div></div>`;
 }
 

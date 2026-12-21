@@ -340,3 +340,17 @@ describe('Statistik', () => {
     expect(streak([at('2026-12-18T10:00:00')], now)).toBe(0);
   });
 });
+
+describe('Züge in Worten', () => {
+  it('erklärt Bauern-, Figuren-, Schlag- und Rochadezüge', async () => {
+    const { moveWords, moveWho } = await import('../src/core/notation');
+    expect(moveWords('e5')).toBe('Bauer nach e5');
+    expect(moveWords('Nf3')).toBe('Springer nach f3');
+    expect(moveWords('exd4')).toBe('Bauer schlägt auf d4');
+    expect(moveWords('Qxd8+')).toBe('Dame schlägt auf d8, mit Schach');
+    expect(moveWords('Nbd7')).toBe('Springer nach d7');
+    expect(moveWords('O-O')).toMatch(/^kurze Rochade/);
+    expect(moveWords('e8=Q#')).toBe('Bauer nach e8, wird zur Dame, Schachmatt');
+    expect(moveWho(11)).toBe('Schwarz, 6. Zug');
+  });
+});

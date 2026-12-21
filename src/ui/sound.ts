@@ -30,8 +30,12 @@ function ac(): AudioContext | null {
   return ctx;
 }
 
-/** iOS erlaubt Ton erst nach einer Berührung: beim ersten Tippen freischalten. */
+/**
+ * Browser erlauben Ton erst nach einer Berührung oder einem Tastendruck.
+ * Bei jeder Eingabe freischalten, bis der Ton wirklich läuft (Chrome startet manchmal „pausiert“).
+ */
 export function unlockAudio() {
+  const evs = ['pointerdown', 'touchend', 'keydown'] as const;
   const once = () => {
     const c = ac();
     if (c) {
@@ -39,11 +43,18 @@ export function unlockAudio() {
       const s = c.createBufferSource();
       s.buffer = b; s.connect(c.destination); s.start();
     }
-    window.removeEventListener('pointerdown', once);
-    window.removeEventListener('touchend', once);
+    if (!c || c.state === 'running') evs.forEach((e) => window.removeEventListener(e, once));
   };
-  window.addEventListener('pointerdown', once);
-  window.addEventListener('touchend', once);
+  evs.forEach((e) => window.addEventListener(e, once));
+}
+
+/** Zustand für „Ton testen“: läuft der Ton in der App? */
+export async function soundCheck(): Promise<'off' | 'unsupported' | 'blocked' | 'running'> {
+  if (!enabled) return 'off';
+  const c = ac();
+  if (!c) return 'unsupported';
+  if (c.state !== 'running') { try { await c.resume(); } catch { /* egal */ } }
+  return c.state === 'running' ? 'running' : 'blocked';
 }
 
 function env(g: GainNode, t: number, peak: number, attack: number, decay: number) {

@@ -1,3 +1,4 @@
+import { notationHelp } from '../help';
 import { app } from '../../app';
 import { pickOpponentMove, type SparringMode } from '../../core/opponent';
 import { normFen } from '../../core/fen';
@@ -82,6 +83,7 @@ export class Sparring {
           <button class="icon-btn" id="s-back" aria-label="Zurück">${icon('back')}</button>
           <div class="t-title"><b id="s-name">Sparring</b><span>Stufe ${esc(bandText(app.settings.rating))} · ${esc(m.name)}</span></div>
           <span class="t-count" id="s-score"></span>
+          <button class="icon-btn" id="s-help" aria-label="Wie lese ich Züge?" title="Wie lese ich Züge?">${icon('help')}</button>
         </header>
         <div class="t-progress book"><i id="s-bar"></i></div>
         <div class="t-main">
@@ -95,8 +97,9 @@ export class Sparring {
           </aside>
         </div>
       </div>`;
-    this.board = new Board(this.$('#s-board'), { orientation: app.rep.color === 'b' ? 'black' : 'white', coordinates: app.settings.coordinates });
+    this.board = new Board(this.$('#s-board'), { orientation: app.rep.color === 'b' ? 'black' : 'white', coords: app.settings.coords });
     this.$('#s-back').onclick = () => { this.destroy(); this.onExit(); };
+    this.$('#s-help').onclick = () => notationHelp();
     this.$('#s-end').onclick = () => this.finish('Partie beendet');
     this.board.set(app.rep.rootFen);
     this.fens = [normFen(this.board.fen)];
