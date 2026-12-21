@@ -81,10 +81,10 @@ export class Trainer {
 
   private setHeader(item: Item) {
     const name = item.line.name ? C.txt(shortName(item.line.name)) : 'Repertoire';
-    this.$('#t-name').innerHTML = `${item.line.eco ? `<span class="eco">${esc(item.line.eco)}</span>` : ''}${name}`;
+    this.$('#t-name').innerHTML = name;
     this.$('#t-sub').textContent = MODE_LABEL[item.phase];
     const total = this.items.length;
-    this.$('#t-count').textContent = total > 1 ? `${Math.min(this.idx + 1, total)}/${total}` : '';
+    this.$('#t-count').textContent = this.mode === 'review' && total > 1 ? `${Math.min(this.idx + 1, total)} von ${total}` : '';
     (this.$('#t-bar') as HTMLElement).style.width = `${(this.idx / Math.max(1, total)) * 100}%`;
   }
 
@@ -132,7 +132,7 @@ export class Trainer {
     const { line, stopAt, phase } = item;
     const mine = new Set(cardIndices(rep, line));
     this.board.set(line.fens[0]);
-    this.coach(C.promptCard(phase === 'show' ? 'Neue Linie' : 'Los geht’s', phase === 'show' ? 'Grüne Pfeile zeigen deinen Zug. Lies die Erklärung und spiele ihn nach.' : 'Finde deine Züge. Weiß zieht automatisch.'));
+    this.coach(C.promptCard(phase === 'show' ? 'Neue Linie' : 'Los geht’s', phase === 'show' ? 'Der grüne Pfeil zeigt deinen Zug. Lies, warum, und spiel ihn nach.' : 'Jetzt ohne Pfeil: Spiel deine Züge aus dem Kopf. Weiß zieht von selbst.'));
     let errors = 0;
     await sleep(phase === 'show' ? 650 : 350);
     let oppHtml = '';
@@ -266,8 +266,8 @@ export class Trainer {
     this.board.stopWaiting();
     this.coach(`<div class="cc done ok pop"><div class="cc-ic">${icon('trophy')}</div><div class="cc-b">
       <div class="cc-h"><b>Geschafft</b></div>
-      <div class="sum"><div><b>${total ? Math.round((ok / total) * 100) : 100} %</b><span>Treffer</span></div><div><b>${total}</b><span>Stellungen</span></div><div><b>${min}</b><span>Minuten</span></div></div>
-      <p>${due ? `Noch ${due} Karten fällig.` : this.mode === 'learn' ? 'Morgen früh kommen die neuen Stellungen zur ersten Wiederholung.' : 'Alles erledigt für jetzt.'}</p>
+      <div class="sum"><div><b>${total ? Math.round((ok / total) * 100) : 100} %</b><span>richtig</span></div><div><b>${total}</b><span>Züge</span></div><div><b>${min}</b><span>Minuten</span></div></div>
+      <p>${due ? `Noch ${due} Züge fällig.` : this.mode === 'learn' ? 'Morgen fragt dich die App die neuen Züge zum ersten Mal ab.' : 'Alles erledigt für jetzt.'}</p>
     </div></div>`);
     (this.$('#t-bar') as HTMLElement).style.width = '100%';
     const next = this.$('#t-next');

@@ -28,9 +28,9 @@ export function home(root: HTMLElement, go: (to: string) => void) {
   const greet = hour < 11 ? 'Guten Morgen' : hour < 18 ? 'Hallo' : 'Guten Abend';
 
   const primary = due
-    ? { to: '#/review', label: `${due} ${due === 1 ? 'Stellung' : 'Stellungen'} wiederholen`, ic: 'review' }
+    ? { to: '#/review', label: `${due} ${due === 1 ? 'Zug' : 'Züge'} wiederholen`, ic: 'review' }
     : newToday
-      ? { to: '#/learn', label: `${newToday} neue Stellungen lernen`, ic: 'learn' }
+      ? { to: '#/learn', label: `${newToday} neue Züge lernen`, ic: 'learn' }
       : { to: '#/sparring', label: 'Sparring-Partie spielen', ic: 'sword' };
 
   root.innerHTML = `
@@ -39,7 +39,7 @@ export function home(root: HTMLElement, go: (to: string) => void) {
       <div class="hero-t">
         <p class="eyebrow">${esc(greet)}</p>
         <h1>${esc(rep.name)}</h1>
-        <p class="muted">Stufe ${esc(bandText(app.settings.rating))} · ${st.learned} von ${st.total} Stellungen gelernt</p>
+        <p class="muted">Stufe ${esc(bandText(app.settings.rating))} · ${st.learned} von ${st.total} Zügen gelernt</p>
       </div>
       ${ring(st.total ? st.learned / st.total : 0, `${pct(st.learned, st.total)} %`, 'gelernt')}
     </header>
@@ -50,7 +50,7 @@ export function home(root: HTMLElement, go: (to: string) => void) {
       <a class="tile ${due ? 'hot' : ''}" href="#/review"><span class="ic-wrap">${icon('review')}</span><b>${due}</b><span>fällig</span></a>
       <a class="tile" href="#/learn"><span class="ic-wrap">${icon('learn')}</span><b>${newToday}</b><span>neu heute</span></a>
       <div class="tile"><span class="ic-wrap flame">${icon('flame')}</span><b>${sk}</b><span>${sk === 1 ? 'Tag' : 'Tage'} Serie</span></div>
-      <div class="tile"><span class="ic-wrap">${icon('target')}</span><b>${acc.n ? acc.pct + ' %' : '–'}</b><span>Treffer (7 Tage)</span></div>
+      <div class="tile"><span class="ic-wrap">${icon('target')}</span><b>${acc.n ? acc.pct + ' %' : '–'}</b><span>richtig (7 Tage)</span></div>
     </div>
 
     <section class="card">
@@ -68,9 +68,9 @@ export function home(root: HTMLElement, go: (to: string) => void) {
 
     <div class="quick">
       <a class="qa" href="#/drill">${icon('repeat')}<b>Drill</b><span>Eine Variante, bis sie sitzt</span></a>
-      <a class="qa" href="#/sparring">${icon('sword')}<b>Sparring</b><span>Gegner wie auf Lichess</span></a>
+      <a class="qa" href="#/sparring">${icon('sword')}<b>Sparring</b><span>Ganze Partie gegen Weiß</span></a>
       <a class="qa" href="#/tree">${icon('tree')}<b>Repertoire</b><span>${rep.lines.length} Linien als Baum</span></a>
-      <a class="qa" href="#/plans">${icon('compass')}<b>Pläne</b><span>6 Bauernstrukturen</span></a>
+      <a class="qa" href="#/plans">${icon('compass')}<b>Pläne</b><span>Was tun nach dem Repertoire</span></a>
     </div>
   </div>`;
   (root.querySelector('#cta') as HTMLElement).onclick = () => go(primary.to);

@@ -18,8 +18,8 @@ import { Chess } from 'chess.js';
 
 const MODES: { id: SparringMode; name: string; text: string }[] = [
   { id: 'realistic', name: 'Realistisch', text: 'Weiß zieht so oft, wie Spieler deiner Stufe es wirklich tun.' },
-  { id: 'broad', name: 'Breit', text: 'Jeder Zug ab 1 % kommt gleich oft, auch seltene Nebenvarianten.' },
-  { id: 'weak', name: 'Schwachstellen', text: 'Bevorzugt Stellungen, in denen du oft danebenliegst.' },
+  { id: 'broad', name: 'Breit', text: 'Jeder Zug, den mindestens 1 % spielen, kommt gleich oft. Auch Seltenes.' },
+  { id: 'weak', name: 'Schwächen', text: 'Weiß steuert die Stellungen an, in denen du oft danebenliegst.' },
 ];
 
 export function bandText(r: number) { const b = app.bucket; return `${b}–${b + 199}`; }
@@ -29,17 +29,17 @@ export function sparringSetup(root: HTMLElement, go: (to: string) => void) {
   const hasData = !!app.explorer;
   root.innerHTML = `
     <div class="page">
-      <header class="hero small"><div><h1>Sparring</h1><p>Eine Partie ab Zug 1. Weiß wählt seine Züge wie echte Gegner auf deinem Niveau, bis er dein Repertoire verlässt. Dann spielst du gegen Stockfish weiter.</p></div></header>
+      <header class="hero small"><div><h1>Sparring</h1><p>Eine ganze Partie ab Zug 1. Weiß zieht wie Lichess-Spieler deiner Stufe. Wenn dein Repertoire endet, übernimmt der Computer (Stockfish).</p></div></header>
       <section class="card">
         <h2>Gegner</h2>
         <div class="seg" role="radiogroup" id="sp-mode">${MODES.map((m) => `<button role="radio" aria-checked="${m.id === s.sparringMode}" data-m="${m.id}">${m.name}</button>`).join('')}</div>
         <p class="muted" id="sp-mtext">${esc(MODES.find((m) => m.id === s.sparringMode)!.text)}</p>
       </section>
       <section class="card row-card">
-        <div><h2>Deine Stufe</h2><p class="big-num">${esc(bandText(s.rating))}</p><p class="muted">${esc(s.ratingNote)}</p></div>
+        <div><h2>Deine Stufe</h2><p class="big-num">${esc(bandText(s.rating))}</p><p class="muted">${esc(s.ratingNote || 'Passt sich nach Sparring-Partien selbst an.')}</p></div>
         <button class="btn ghost" id="sp-set">Ändern</button>
       </section>
-      ${hasData ? '' : `<section class="card warn"><p><b>Noch keine Lichess-Statistik.</b> Weiß spielt dann nur Züge aus deinem Repertoire. Am Laptop einmal <code>npm run explorer</code> ausführen.</p></section>`}
+      ${hasData ? '' : `<section class="card warn"><p><b>Noch keine Lichess-Statistik.</b> Weiß spielt dann nur Züge aus deinem Repertoire.</p></section>`}
       <button class="btn primary xl" id="sp-go">${icon('play')}<span>Partie starten</span></button>
     </div>`;
   root.querySelectorAll<HTMLButtonElement>('#sp-mode button').forEach((b) => (b.onclick = async () => {
@@ -109,7 +109,7 @@ export class Sparring {
   private score() {
     this.$('#s-score').textContent = this.tries ? `${this.hits}/${this.tries}` : '';
     const name = app.nameOf(this.fens);
-    if (name) this.$('#s-name').innerHTML = `<span class="eco">${esc(name.eco)}</span>${C.txt(shortName(name.name))}`;
+    if (name) this.$('#s-name').innerHTML = C.txt(shortName(name.name));
   }
   private moves() {
     const el = this.$('#s-moves');
@@ -175,7 +175,7 @@ export class Sparring {
           const legal = chess.moves({ verbose: true });
           const m = legal.find((x) => x.from + x.to + (x.promotion ?? '') === uci) ?? legal[Math.floor(Math.random() * legal.length)];
           this.push(m.san);
-          this.coach(C.oppCard(ply, m.san) + C.promptCard('Dein Zug', 'Außerhalb der Theorie: spiele nach dem Plan.'));
+          this.coach(C.oppCard(ply, m.san) + C.promptCard('Dein Zug', 'Ohne Repertoire weiter: spiel nach dem Plan oben.'));
         }
         continue;
       }
@@ -250,13 +250,13 @@ export class Sparring {
     const name = app.nameOf(this.fens);
     const st = detectStructure(fen);
     const head = reason === 'white'
-      ? `<b>Weiß verlässt dein Repertoire</b>`
-      : `<b>Ende deiner Theorie</b>`;
+      ? `<b>Weiß spielt etwas, das dein Repertoire noch nicht kennt</b>`
+      : `<b>Hier endet dein Repertoire</b>`;
     this.coach(`<div class="cc book"><div class="cc-ic">${icon('compass')}</div><div class="cc-b">
       <div class="cc-h">${head}</div>
-      ${name ? `<p class="muted">${esc(name.eco)} · ${C.txt(name.name)}</p>` : ''}
+      ${name ? `<p class="muted">${C.txt(name.name)}</p>` : ''}
       <p><b>${esc(st ? st.name : 'Plan')}:</b> ${C.txt(st ? st.rule : GENERAL_RULE)}</p>
-      <p class="muted">Ab jetzt spielt Stockfish auf deiner Stufe. Spiel einfach weiter.</p>
+      <p class="muted">Ab jetzt spielt der Computer (Stockfish) auf deiner Stufe. Spiel einfach weiter.</p>
     </div></div>` + oppHtml);
     sound.check();
     if (reason === 'white' && this.board.chess.turn() === app.rep.color) {
@@ -273,11 +273,11 @@ export class Sparring {
     const devPly = dev ? dev.path.length : 0;
     sheet(`
       <h2>${esc(result)}</h2>
-      <div class="sum"><div><b>${this.tries ? Math.round((this.hits / this.tries) * 100) : 0} %</b><span>Repertoire-Treffer</span></div><div><b>${this.hits}/${this.tries}</b><span>Züge</span></div><div><b>${this.bookUntil ?? this.sans.length}</b><span>Halbzüge im Buch</span></div></div>
+      <div class="sum"><div><b>${this.tries ? Math.round((this.hits / this.tries) * 100) : 0} %</b><span>richtig</span></div><div><b>${this.hits}/${this.tries}</b><span>deine Züge</span></div><div><b>${Math.ceil((this.bookUntil ?? this.sans.length) / 2)}</b><span>Repertoire bis Zug</span></div></div>
       ${this.levelMsg ? `<p class="note good">${esc(this.levelMsg)}</p>` : ''}
       ${dev ? `<div class="card inset" id="dev">
         <p>Weiß spielte <b>${esc(C.moveLabel(devPly, dev.san))}</b>${dev.share ? ` (${Math.round(dev.share * 100)} % deiner Stufe)` : ''}. Darauf hast du noch keine Antwort.</p>
-        <p id="sug"><span class="shimmer">Stockfish sucht die beste Antwort …</span></p>
+        <p id="sug"><span class="shimmer">Der Computer sucht die beste Antwort …</span></p>
       </div>` : ''}
       <div class="row"><button class="btn primary" id="again">${icon('repeat')}<span>Neue Partie</span></button><button class="btn ghost" id="close">Fertig</button></div>
     `, (el, close) => {
@@ -296,17 +296,17 @@ export class Sparring {
     if (!box) return;
     let sugSan = '';
     try { if (sug) sugSan = new Chess(c.fen()).move({ from: sug.slice(0, 2), to: sug.slice(2, 4), promotion: 'q' }).san; } catch { /* egal */ }
-    if (!sugSan) { box.querySelector('#sug')!.textContent = 'Stockfish ist gerade nicht verfügbar.'; return; }
+    if (!sugSan) { box.querySelector('#sug')!.textContent = 'Der Computer ist gerade nicht verfügbar.'; return; }
     const ex = movesFor(app.explorer, normFen(c.fen()), app.bucket).moves.find((m) => m.san === sugSan);
     const exText = ex ? ` In deiner Stufe gespielt: ${Math.round(ex.share * 100)} %, Schwarz gewinnt ${Math.round((ex.black / ex.games) * 100)} %.` : '';
-    box.querySelector('#sug')!.innerHTML = `Stockfish schlägt <b>${esc(C.moveLabel(devPly + 1, sugSan))}</b> vor.${esc(exText)}</p>
+    box.querySelector('#sug')!.innerHTML = `Der Computer schlägt <b>${esc(C.moveLabel(devPly + 1, sugSan))}</b> vor.${esc(exText)}</p>
       <p class="q">Diesen Zug als neue Linie aufnehmen?</p>
       <div class="row"><button class="btn primary" id="add">Aufnehmen</button><button class="btn ghost" id="skip">Nein danke</button></div>`;
     (box.querySelector('#add') as HTMLElement).onclick = async () => {
       const i = dev.path.length;
       await app.addCustomLine([...dev.path, dev.san, sugSan], {
         [i]: `Weiß will: eine Nebenvariante, die du im Sparring getroffen hast${dev.share ? ` (${Math.round(dev.share * 100)} % deiner Stufe)` : ''}.`,
-        [i + 1]: `Warum: Vorschlag von Stockfish. Eine ausführliche Erklärung ergänzt Claude in der nächsten Session. #Neu`,
+        [i + 1]: `Warum: Vorschlag des Computers (Stockfish), noch ohne eigene Erklärung. #Neu`,
       });
       toast('Neue Linie aufgenommen. Sie erscheint beim Lernen.', 'good');
       box.innerHTML = '<p class="note good">Aufgenommen. Du findest sie unter „Lernen“.</p>';

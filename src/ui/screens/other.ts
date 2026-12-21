@@ -16,7 +16,7 @@ import { bandText } from './sparring';
 export function plansScreen(root: HTMLElement) {
   root.innerHTML = `
     <div class="page">
-      <header class="hero small"><div><h1>Pläne</h1><p>Wenn deine Theorie endet, sagt dir die Bauernstruktur, was zu tun ist. Sechs Strukturen decken fast alles im Königsinder ab.</p></div></header>
+      <header class="hero small"><div><h1>Pläne</h1><p>Was tun, wenn die gelernten Züge zu Ende sind? Die Stellung der Bauern verrät den Plan. Diese sechs Bilder decken fast jede Königsinder-Partie ab.</p></div></header>
       <div class="plans">${STRUCTURES.map((s, i) => `
         <article class="card plan-card">
           <div class="mini board-frame"><div class="board" id="pb-${i}"></div></div>
@@ -87,9 +87,9 @@ export function settingsScreen(root: HTMLElement) {
 
       <section class="card">
         <h2>Dein Niveau</h2>
-        <label class="field"><span>Wertungszahl</span><input id="set-rating" type="number" inputmode="numeric" min="600" max="2800" step="50" value="${s.rating}"></label>
-        <p class="muted">Stufe für Gegnerzüge: <b id="set-band">${esc(bandText(s.rating))}</b>. ${esc(s.ratingNote)}</p>
-        <p class="muted">Liegt deine Trefferquote im Sparring über 30 Stellungen bei mindestens 90 %, steigt die Stufe um 200; unter 60 % sinkt sie.</p>
+        <label class="field"><span>Deine Wertungszahl (ungefähr)</span><input id="set-rating" type="number" inputmode="numeric" min="600" max="2800" step="50" value="${s.rating}"></label>
+        <p class="muted">Weiß spielt wie Lichess-Spieler mit <b id="set-band">${esc(bandText(s.rating))}</b>. ${esc(s.ratingNote)}</p>
+        <p class="muted">Triffst du im Sparring 90 % deiner Züge, steigt die Stufe um 200, unter 60 % sinkt sie.</p>
         <div class="row">
           <label class="field grow"><span>Lichess-Name (optional)</span><input id="set-li" autocomplete="off" value="${esc(s.lichessName)}"></label>
           <button class="btn ghost" id="get-li">Holen</button>
@@ -102,9 +102,9 @@ export function settingsScreen(root: HTMLElement) {
 
       <section class="card">
         <h2>Training</h2>
-        <div class="field"><span>Neue Stellungen pro Tag</span>
+        <div class="field"><span>Neue Züge pro Tag</span>
           <div class="stepper"><button class="icon-btn" id="nl-m" aria-label="weniger">−</button><b id="nl-v">${s.dailyNewLimit}</b><button class="icon-btn" id="nl-p" aria-label="mehr">+</button></div></div>
-        <label class="field"><span>Tempo der Gegnerzüge: <b id="ap-v">${s.autoplayMs} ms</b></span><input id="set-ap" type="range" min="150" max="1500" step="50" value="${s.autoplayMs}"></label>
+        <label class="field"><span>Wie schnell Weiß zieht: <b id="ap-v">${s.autoplayMs} ms</b></span><input id="set-ap" type="range" min="150" max="1500" step="50" value="${s.autoplayMs}"></label>
         <div class="field"><span>Notation</span><div class="seg" id="set-not"><button data-v="de" aria-checked="${s.notation === 'de'}">Deutsch (S L T D)</button><button data-v="en" aria-checked="${s.notation === 'en'}">Englisch (N B R Q)</button></div></div>
         <div class="field"><span>Feldnamen (a1 bis h8)</span><div class="seg" id="set-coords">${([['all', 'Auf jedem Feld'], ['edge', 'Nur am Rand'], ['off', 'Aus']] as const).map(([v, l]) => `<button data-v="${v}" aria-checked="${s.coords === v}">${l}</button>`).join('')}</div></div>
         <label class="switch"><input type="checkbox" id="set-words" ${s.moveWords ? 'checked' : ''}><span>Züge in Worten erklären („Bauer nach e5“)</span></label>
@@ -114,18 +114,18 @@ export function settingsScreen(root: HTMLElement) {
 
       <section class="card">
         <h2>Laptop ↔ iPhone</h2>
-        <p class="muted">Fortschritt als Datei sichern und auf dem anderen Gerät importieren (z. B. per AirDrop). Beim Import gewinnt pro Stellung der neueste Stand.</p>
+        <p class="muted">Fortschritt als Datei sichern und auf dem anderen Gerät importieren (z. B. per AirDrop). Beim Import gilt jeweils der neuere Stand.</p>
         <div class="row">
           <button class="btn" id="exp">${icon('download')}<span>Exportieren</span></button>
           <label class="btn" for="imp">${icon('upload')}<span>Importieren</span></label>
           <input id="imp" type="file" accept="application/json,.json" hidden>
         </div>
-        ${app.customLines.length ? `<button class="btn ghost" id="exp-pgn">${app.customLines.length} eigene Linien als PGN (für Claude)</button>` : ''}
+        ${app.customLines.length ? `<button class="btn ghost" id="exp-pgn">${app.customLines.length} eigene Linien als PGN-Datei</button>` : ''}
       </section>
 
       <section class="card">
         <h2>Über die App</h2>
-        <p class="muted">Eigene Lern-App, keine Konten, keine Kosten. Daten: Lichess Opening Explorer und lichess-org/chess-openings (CC0). Brett: chessground (GPL-3.0), Regeln: chess.js (BSD-2), Wiederholung: ts-fsrs (MIT), Engine: Stockfish 19 (GPL-3.0). Figuren: cburnett (GPL).</p>
+        <p class="muted small">Eigene Lern-App, keine Konten, keine Kosten. Daten: Lichess Opening Explorer und lichess-org/chess-openings (CC0). Brett: chessground (GPL-3.0), Regeln: chess.js (BSD-2), Wiederholung: ts-fsrs (MIT), Engine: Stockfish 19 (GPL-3.0). Figuren: cburnett (GPL).</p>
         <button class="btn danger ghost" id="reset">Alles zurücksetzen</button>
       </section>
     </div>`;
@@ -172,7 +172,7 @@ export function settingsScreen(root: HTMLElement) {
     if (!f) return;
     try {
       const st = await app.importFile(JSON.parse(await f.text()) as ExportFile);
-      toast(`Importiert: ${st.added} neue, ${st.newer} aktualisierte Stellungen.`, 'good', 4000);
+      toast(`Importiert: ${st.added} neue, ${st.newer} aktualisierte Züge.`, 'good', 4000);
     } catch (e) { toast(`Import fehlgeschlagen: ${(e as Error).message}`, 'bad', 4000); }
     q('imp').value = '';
   };

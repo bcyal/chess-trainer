@@ -34,7 +34,7 @@ export type CoordMode = 'all' | 'edge' | 'off';
 export const DEFAULTS: Settings = {
   notation: 'de',
   rating: DEFAULT_RATING,
-  ratingNote: 'Startwert 1200 aus Duolingo, eigene Wertung, wird im Sparring angepasst.',
+  ratingNote: '',
   lichessName: '',
   chesscomName: '',
   dailyNewLimit: 10,
@@ -77,6 +77,7 @@ class App {
     for (const e of this.index) this.reps.set(e.id, await get(e.file));
     progress('Fortschritt laden …');
     this.settings = { ...DEFAULTS, ...(await store.getKv<Partial<Settings>>('settings', {})) };
+    if (/Duolingo/.test(this.settings.ratingNote)) this.settings.ratingNote = '';
     if (!this.reps.has(this.settings.repId)) this.settings.repId = this.index[0]?.id;
     this.customLines = await store.getKv<CustomLine[]>('customLines', []);
     for (const l of this.customLines) this.applyCustom(l);

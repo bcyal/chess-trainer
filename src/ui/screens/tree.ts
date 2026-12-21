@@ -1,3 +1,4 @@
+import { formatLine } from '../../core/notation';
 import { app } from '../../app';
 import type { RepLine } from '../../core/repertoire';
 import { cardIndices } from '../../core/session';
@@ -58,7 +59,7 @@ export function treeScreen(root: HTMLElement, go: (to: string) => void, drillMod
     <div class="page">
       <header class="hero small"><div>
         <h1>${drillMode ? 'Drill' : 'Repertoire'}</h1>
-        <p>${drillMode ? 'Wähle eine Variante oder einen ganzen Ast. Du spielst ihn ohne Zeitplan so oft, bis er sitzt.' : `${rep.lines.length} Linien, ${all.total} Stellungen. Tippe auf eine Zeile für Lernen, Drill oder Ansehen.`}</p>
+        <p>${drillMode ? 'Wähle eine Linie oder einen ganzen Zweig. Du spielst ihn am Stück, so oft du willst, ohne Zeitplan.' : `${rep.lines.length} Linien mit ${all.total} Zügen für dich. Tippe auf eine Zeile, um sie zu lernen oder zu üben.`}</p>
       </div></header>
       <ul class="tree">${trie.children.map((c) => renderNode(c, 0)).join('')}</ul>
     </div>`;
@@ -67,17 +68,18 @@ export function treeScreen(root: HTMLElement, go: (to: string) => void, drillMod
       // Klick auf <summary> soll nicht nur auf-/zuklappen, wenn auf die Zeile getippt wird
       e.preventDefault();
       const lines = linesByPrefix(b.dataset.id!);
-      const name = app.nameOf(lines[0].fens);
+      const plen = decodeURIComponent(b.dataset.id!).split('.').filter(Boolean).length;
+      const name = app.nameOf(lines.length === 1 ? lines[0].fens : lines[0].fens.slice(0, plen + 1));
       const p = progressOf(lines);
       const details = b.closest('details');
       sheet(`
         <h2>${name ? C.txt(name.name) : 'Variante'}</h2>
-        <p class="muted">${lines.length === 1 ? esc(C.n() === 'de' ? lines[0].sans.map((s, i) => (i % 2 === 0 ? `${i / 2 + 1}.` : '') + C.san(s)).join(' ') : lines[0].id) : `${lines.length} Linien in diesem Ast`}</p>
-        <p>${p.learned} von ${p.total} Stellungen gelernt, ${p.mastered} sicher.</p>
+        <p class="muted">${esc(formatLine(lines.length === 1 ? lines[0].sans : lines[0].sans.slice(0, plen), C.n()))}${lines.length > 1 ? ` · ${lines.length} Linien in diesem Zweig` : ''}</p>
+        <p>${p.learned} von ${p.total} Zügen gelernt, ${p.mastered} sitzen sicher (seit 7 Tagen und länger richtig).</p>
         <div class="stack-btns">
           <button class="btn primary" id="a-drill">${icon('repeat')}<span>Drill</span></button>
           <button class="btn" id="a-learn">${icon('learn')}<span>${p.learned < p.total ? 'Neu lernen' : 'Noch einmal zeigen'}</span></button>
-          ${details ? `<button class="btn ghost" id="a-toggle">${icon('down')}<span>${details.open ? 'Zuklappen' : 'Aufklappen'}</span></button>` : ''}
+          ${details ? `<button class="btn ghost" id="a-toggle">${icon('down')}<span>${details.open ? 'Unterzweige ausblenden' : 'Unterzweige zeigen'}</span></button>` : ''}
         </div>`, (el, close) => {
         (el.querySelector('#a-drill') as HTMLElement).onclick = () => { close(); go(`#/drill/${b.dataset.id}`); };
         (el.querySelector('#a-learn') as HTMLElement).onclick = () => { close(); go(`#/learn/${b.dataset.id}`); };

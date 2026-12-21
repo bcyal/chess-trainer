@@ -106,7 +106,7 @@ function route() {
         items = ls.flatMap((l) => [{ line: l, stopAt: l.sans.length - 1, phase: 'show' as const }, { line: l, stopAt: l.sans.length - 1, phase: 'quiz' as const }]);
       }
       if (!items?.length) {
-        emptyState('Alles gelernt', 'Jede Stellung deines Repertoires ist eingeführt. Neue Linien kommen über den Lücken-Finder oder aus dem Sparring dazu.', [
+        emptyState('Alles gelernt', 'Du hast jeden Zug des Repertoires einmal gelernt. Neue Linien kommen mit Updates oder aus dem Sparring dazu.', [
           { to: '#/review', label: 'Wiederholen', ic: 'review', primary: true }, { to: '#/sparring', label: 'Sparring', ic: 'sword' }]);
         break;
       }
@@ -122,7 +122,7 @@ function route() {
       const due = app.dueIds();
       if (!due.size) {
         const next = [...app.cards.values()].filter((c) => c.repId === rep.id).sort((a, b) => a.fsrs.due.localeCompare(b.fsrs.due))[0];
-        emptyState('Nichts fällig', next ? `Die nächste Wiederholung ist <b>${esc(nextDueText(next))}</b> fällig. Nutze die Zeit für neue Stellungen oder eine Sparring-Partie.` : 'Lerne zuerst ein paar Stellungen, dann plant die App die Wiederholungen.', [
+        emptyState('Nichts fällig', next ? `Die nächste Wiederholung ist <b>${esc(nextDueText(next))}</b> fällig. Bis dahin: Neues lernen oder eine Sparring-Partie.` : 'Lerne zuerst ein paar Züge, dann plant die App die Wiederholungen.', [
           { to: '#/learn', label: 'Neu lernen', ic: 'learn', primary: true }, { to: '#/sparring', label: 'Sparring', ic: 'sword' }, { to: '#/drill', label: 'Drill', ic: 'repeat' }]);
         break;
       }
@@ -199,8 +199,8 @@ async function welcome() {
     <p class="muted">Dein eigener Eröffnungstrainer für den Königsinder mit Schwarz.</p>
     <div class="steps">
       <div>${icon('learn')}<p><b>Lernen</b> Ein grüner Pfeil zeigt deinen Zug, darunter steht warum. Danach spielst du die Linie aus dem Gedächtnis.</p></div>
-      <div>${icon('review')}<p><b>Wiederholen</b> Die App legt dir jede Stellung genau dann wieder vor, wenn du sie fast vergessen hättest.</p></div>
-      <div>${icon('sword')}<p><b>Sparring</b> Weiß zieht wie echte Gegner auf deinem Niveau. Wenn er dein Repertoire verlässt, sagt dir die App den Plan.</p></div>
+      <div>${icon('review')}<p><b>Wiederholen</b> Die App fragt jeden gelernten Zug genau dann wieder ab, wenn du ihn fast vergessen hättest.</p></div>
+      <div>${icon('sword')}<p><b>Sparring</b> Eine ganze Partie gegen Weiß auf deinem Niveau. Wenn dein Repertoire endet, zeigt dir die App den Plan.</p></div>
     </div>
     <p class="muted">Ziehen geht per Wischen oder Tippen-Tippen. Dein Niveau: ${esc(String(app.settings.rating))}, änderbar unter Mehr → Einstellungen.</p>
     <button class="btn ghost" id="nh">${icon('help')}<span>Neu bei Schachnotation? So liest du Züge wie 6...e5</span></button>
