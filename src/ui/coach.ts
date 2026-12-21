@@ -48,13 +48,18 @@ export function oppCard(ply: number, s: string, e?: Explanation, extra = ''): st
     ${e?.short ? `<p><span class="lbl">Weiß will:</span> ${txt(e.short)}</p>` : ''}</div></div>`;
 }
 
+/** Kompakte Zeile für den letzten weißen Zug (unter der eigenen Karte). */
+export function oppLine(ply: number, s: string, e?: Explanation): string {
+  return `<div class="cc opp slim"><div class="cc-ic">${icon('pawnW')}</div><div class="cc-b"><p><b>${esc(moveLabel(ply, s))}</b>${e?.short ? ` · <span class="lbl">Weiß will:</span> ${txt(e.short)}` : ''}</p></div></div>`;
+}
+
 export function promptCard(text: string, sub = ''): string {
   return `<div class="cc prompt"><div class="cc-ic pulse">${icon('target')}</div><div class="cc-b"><div class="cc-h"><b>${esc(text)}</b></div>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 }
 
-export function learnCard(ply: number, s: string, e?: Explanation): string {
+export function learnCard(ply: number, s: string, e?: Explanation, badge = ''): string {
   return `<div class="cc learn"><div class="cc-ic">${icon('bulb')}</div><div class="cc-b">
-    <div class="cc-h"><span class="lbl">Spiele</span><b class="big">${esc(moveLabel(ply, s))}</b></div>${words(ply, s)}
+    <div class="cc-h"><span class="lbl">Spiele</span><b class="big">${esc(moveLabel(ply, s))}</b>${badge ? `<span class="badge good">${esc(badge)}</span>` : ''}</div>${words(ply, s)}
     <p>${txt(e?.short)}</p>${more(e)}${tags(e)}</div></div>`;
 }
 
@@ -73,17 +78,16 @@ export function badCard(ply: number, wrongSan: string, rightSans: string[], mist
     ? `<p>${txt(mistake.expl.short)}</p>`
     : rules.length ? `<ul class="rules">${rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : '';
   return `<div class="cc bad shake"><div class="cc-ic">${icon('x')}</div><div class="cc-b">
-    <div class="cc-h"><b>${esc(moveLabel(ply, wrongSan))}</b><span class="badge bad">${mistake ? 'Typischer Fehler' : 'Nicht im Repertoire'}</span></div>${words(ply, wrongSan)}
+    <div class="cc-h"><b>${esc(moveLabel(ply, wrongSan))}</b><span class="badge bad">${mistake ? 'Typischer Fehler' : 'Nicht dein Zug'}</span></div>${words(ply, wrongSan)}
     ${why}${ref}
-    <div id="eng" class="eng"><span class="shimmer">Stockfish prüft den Zug …</span></div>
+    <div id="eng" class="eng"><span class="shimmer">Der Computer prüft den Zug …</span></div>
     <div class="right">Richtig ist <b>${rightSans.map((s) => esc(moveLabel(ply, s))).join(' oder ')}</b>${app.settings.moveWords ? ` (${esc(rightSans.map(moveWords).join(' oder '))})` : ''}. Spiele den grünen Pfeil.</div>
   </div></div>`;
 }
 
-/** Engine-Urteil für einen falschen Zug (aus Sicht des Spielers). */
-export async function engineVerdict(fenBefore: string, wrongUci: string, rightUci: string, el: () => HTMLElement | null) {
+/** Engine-Urteil für einen falschen Zug (aus Sicht des Spielers). ply = Halbzug-Index des falschen Zugs. */
+export async function engineVerdict(fenBefore: string, wrongUci: string, rightUci: string, el: () => HTMLElement | null, ply: number) {
   try {
-    const me = new Chess(fullFen(fenBefore)).turn();
     const after = (uci: string) => { const c = new Chess(fullFen(fenBefore)); c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: (uci[4] as any) ?? 'q' }); return c; };
     const cw = after(wrongUci), cr = after(rightUci);
     const [w, r] = [await engine.analyse(cw.fen(), { depth: 13 }), await engine.analyse(cr.fen(), { depth: 13 })];
@@ -95,19 +99,28 @@ export async function engineVerdict(fenBefore: string, wrongUci: string, rightUc
     const v = lossVerdict(loss);
     let reply = '';
     try { reply = new Chess(cw.fen()).move({ from: wl.pv[0].slice(0, 2), to: wl.pv[0].slice(2, 4), promotion: 'q' }).san; } catch { /* egal */ }
-    const ply = (new Chess(fullFen(fenBefore)).moveNumber() - 1) * 2 + (me === 'b' ? 1 : 0);
     const target = el();
     if (!target) return;
-    target.innerHTML = `<div class="evals">
-        <span>Repertoire-Zug <b class="ev ${myR >= 0 ? 'pos' : 'neg'}">${esc(evalText(myR, rl.mate !== undefined ? -rl.mate : undefined))}</b></span>
-        <span>Dein Zug <b class="ev ${myW >= 0 ? 'pos' : 'neg'}">${esc(evalText(myW, wl.mate !== undefined ? -wl.mate : undefined))}</b></span>
-      </div>
-      <p class="verdict ${v.level}">${esc(v.text)}</p>
-      ${reply ? `<p class="reply">Beste Antwort von Weiß: <b>${esc(moveLabel(ply + 1, reply))}</b></p>` : ''}`;
+    // Spielbarer Zug: Karte entschärfen (nicht rot, kein Widerspruch zwischen „falsch“ und „gut“)
+    if (v.level === 'ok') {
+      const card = target.closest('.cc');
+      card?.classList.replace('bad', 'soft');
+      card?.classList.remove('shake');
+      const badge = card?.querySelector('.badge.bad');
+      if (badge) { badge.className = 'badge'; badge.textContent = 'Spielbar'; }
+      const ic = card?.querySelector('.cc-ic');
+      if (ic) ic.innerHTML = icon('bulb');
+    }
+    target.innerHTML = `<p class="verdict ${v.level}">${esc(v.text)}</p>
+      ${reply && v.level !== 'ok' ? `<p class="reply">Weiß antwortet am besten mit <b>${esc(moveLabel(ply + 1, reply))}</b>.</p>` : ''}
+      <details class="more evd"><summary>Bewertung</summary><div class="evals">
+        <span>Repertoire-Zug <b class="ev">${esc(evalText(myR, rl.mate !== undefined ? -rl.mate : undefined))}</b></span>
+        <span>Dein Zug <b class="ev">${esc(evalText(myW, wl.mate !== undefined ? -wl.mate : undefined))}</b></span>
+      </div><p class="muted">Plus = gut für dich, Minus = gut für Weiß. 1.0 entspricht etwa einem Bauern.</p></details>`;
     return { reply: wl.pv[0], loss };
   } catch {
     const target = el();
-    if (target) target.innerHTML = '<span class="muted">Stockfish ist gerade nicht verfügbar.</span>';
+    if (target) target.innerHTML = '<span class="muted">Der Computer ist gerade nicht verfügbar.</span>';
     return undefined;
   }
 }

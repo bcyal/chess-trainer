@@ -6,14 +6,13 @@ import { app } from './app';
 import { planReview, nextLearnLine, introducedToday } from './core/session';
 import { lineFrequency } from './core/explorer';
 import type { RepLine } from './core/repertoire';
-import { nextDueText } from './core/scheduler';
 import { Trainer, type Item } from './ui/trainer';
 import { Sparring, sparringSetup } from './ui/screens/sparring';
 import { home } from './ui/screens/home';
 import { treeScreen, linesByPrefix } from './ui/screens/tree';
 import { plansScreen, coverageScreen, settingsScreen } from './ui/screens/other';
 import { icon } from './ui/icons';
-import { esc, sheet, toast, whenText } from './ui/dom';
+import { esc, sheet, toast, whenText, closeAllSheets } from './ui/dom';
 import { unlockAudio } from './ui/sound';
 import { notationHelp } from './ui/help';
 
@@ -60,9 +59,25 @@ function learnItems(skip: Set<string>, prefix?: string): Item[] | null {
   return [{ line: n.line, stopAt, phase: 'show' }, { line: n.line, stopAt, phase: 'quiz' }];
 }
 
+let lastHash = '';
+/** Unterseiten (Mehr → …) bekommen oben einen Zurück-Knopf: zurück dorthin, woher man kam. */
+function addBack(from: string) {
+  const page = view.querySelector('.page');
+  if (!page || view.querySelector('.crumb')) return;
+  const names: [RegExp, string][] = [[/^#\/$/, 'Start'], [/^#\/sparring$/, 'Sparring'], [/^#\/tree/, 'Alle Linien'], [/^#\/drill$/, 'Drill']];
+  const hit = from !== location.hash ? names.find(([re]) => re.test(from)) : undefined;
+  const target = hit ? from : '#/more';
+  const name = hit ? hit[1] : 'Mehr';
+  page.insertAdjacentHTML('afterbegin', `<button class="crumb" type="button">${icon('back')}<span>${name}</span></button>`);
+  (page.querySelector('.crumb') as HTMLElement).onclick = () => go(target);
+}
+
 function route() {
+  const from = lastHash;
+  lastHash = location.hash || '#/';
   active?.destroy();
   active = null;
+  closeAllSheets();
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
   setNav(hash);
@@ -82,9 +97,8 @@ function route() {
       if (left <= 0 && !arg && location.search !== '?more') {
         const due = app.dueIds().size;
         const next = [...app.cards.values()].filter((c) => c.repId === rep.id && c.fsrs.due > new Date().toISOString()).sort((a, b) => a.fsrs.due.localeCompare(b.fsrs.due))[0];
-        emptyState('Für heute genug Neues', `Du hast heute <b>${today} neue Züge</b> gelernt. Das ist dein Tagesziel.</p>
-          <p>Ab jetzt fragt dich die App diese Züge ab, und zwar immer kurz bevor du sie vergessen würdest.${next ? ` Die erste Abfrage ist <b>${esc(whenText(next.fsrs.due))}</b>.` : ''}</p>
-          <p class="muted">Warum nicht mehr? Zu viel Neues auf einmal vergisst man schneller. Die Zahl pro Tag kannst du in den Einstellungen ändern.`, [
+        emptyState('Tagesziel erreicht', `${today} neue Züge gelernt.${next ? ` Erstes Wiederholen: <b>${esc(whenText(next.fsrs.due))}</b>.` : ''}</p>
+          <p class="muted">Zu viel Neues auf einmal vergisst man schneller. Mehr pro Tag: Mehr → Einstellungen.`, [
           ...(due ? [{ to: '#/review', label: `Jetzt wiederholen (${due} fällig)`, ic: 'review', primary: true }]
             : [{ to: '#/sparring', label: 'Gelerntes im Sparring anwenden', ic: 'sword', primary: true }]),
           { to: '#/learn/+', label: 'Trotzdem noch eine Linie lernen', ic: 'learn' },
@@ -116,8 +130,10 @@ function route() {
       const due = app.dueIds();
       if (!due.size) {
         const next = [...app.cards.values()].filter((c) => c.repId === rep.id).sort((a, b) => a.fsrs.due.localeCompare(b.fsrs.due))[0];
-        emptyState('Nichts fällig', next ? `Die nächste Wiederholung ist <b>${esc(nextDueText(next))}</b> fällig. Bis dahin: Neues lernen oder eine Sparring-Partie.` : 'Lerne zuerst ein paar Züge, dann plant die App die Wiederholungen.', [
-          { to: '#/learn', label: 'Neu lernen', ic: 'learn', primary: true }, { to: '#/sparring', label: 'Sparring', ic: 'sword' }, { to: '#/drill', label: 'Drill', ic: 'repeat' }]);
+        const newLeft = app.settings.dailyNewLimit - introducedToday([...app.cards.values()].filter((c) => c.repId === rep.id)) > 0;
+        emptyState('Nichts zu wiederholen', next ? `Nächstes Wiederholen: <b>${esc(whenText(next.fsrs.due))}</b>.` : 'Lerne zuerst ein paar Züge, dann plant die App das Wiederholen.', newLeft
+          ? [{ to: '#/learn', label: 'Neu lernen', ic: 'learn', primary: true }, { to: '#/sparring', label: 'Sparring', ic: 'sword' }]
+          : [{ to: '#/sparring', label: 'Sparring', ic: 'sword', primary: true }, { to: '#/drill', label: 'Drill', ic: 'repeat' }]);
         break;
       }
       fullscreen(true);
@@ -126,9 +142,16 @@ function route() {
       break;
     }
     case 'drill': {
-      if (!arg) { treeScreen(view, go, true); break; }
-      const ls = linesByPrefix(arg);
-      if (!ls.length) { go('#/drill'); break; }
+      if (!arg) { treeScreen(view, go, true); addBack(from.startsWith('#/drill') ? '' : from); break; }
+      const all = linesByPrefix(arg);
+      if (!all.length) { go('#/drill'); break; }
+      // Drill übt nur Gelerntes: Linien, deren eigene Züge alle schon eine Karte haben
+      const ls = all.filter((l) => l.fens.every((f, i) => i >= l.sans.length || f.split(' ')[1] !== rep.color || !rep.positions[f]?.moves.some((m) => m.by === 'me') || !!app.card(f)));
+      if (!ls.length) {
+        emptyState('Erst lernen', 'Drill übt nur Linien, die du schon gelernt hast. Lern diese Linien zuerst.', [
+          { to: `#/learn/${arg}`, label: 'Diese Linien lernen', ic: 'learn', primary: true }, { to: '#/drill', label: 'Andere Linien', ic: 'tree' }], 'learn');
+        break;
+      }
       fullscreen(true);
       const shuffled = [...ls].sort(() => Math.random() - 0.5);
       active = new Trainer(view, 'drill', shuffled.map((l) => ({ line: l, stopAt: l.sans.length - 1, phase: 'drill' as const })), () => go('#/drill'));
@@ -138,32 +161,32 @@ function route() {
       if (arg === 'play') { fullscreen(true); active = new Sparring(view, () => go('#/sparring')); }
       else sparringSetup(view, go);
       break;
-    case 'tree': treeScreen(view, go); break;
-    case 'plans': plansScreen(view); break;
-    case 'coverage': coverageScreen(view); break;
-    case 'settings': settingsScreen(view); break;
+    case 'tree': treeScreen(view, go); addBack(from.startsWith('#/tree') ? '' : from); break;
+    case 'plans': plansScreen(view); addBack(from); break;
+    case 'coverage': coverageScreen(view); addBack(from); break;
+    case 'settings': settingsScreen(view); addBack(from); break;
     case 'help': history.replaceState(null, '', '#/more'); setNav('#/more'); route(); notationHelp(); break;
     case 'more': {
       const due = app.dueIds().size;
       const group = (h: string, items: string[][]) => `<h2 class="menu-h">${h}</h2><div class="menu">${items.map(([to, ic, t, s]) =>
         `<a class="menu-i" href="${to}">${icon(ic)}<div><b>${t}</b><span>${s}</span></div>${icon('chev')}</a>`).join('')}</div>`;
-      view.innerHTML = `<div class="page"><header class="hero small"><div><h1>Alles auf einen Blick</h1></div></header>
+      view.innerHTML = `<div class="page"><header class="hero small"><div><h1>Mehr</h1></div></header>
         ${group('Üben', [
           ['#/learn', 'learn', 'Lernen', 'Neue Züge mit Erklärung, dann aus dem Kopf nachspielen'],
           ['#/review', 'review', 'Wiederholen', due ? `${due} fällig · Gelerntes kurz vor dem Vergessen abfragen` : 'Gelerntes kurz vor dem Vergessen abfragen'],
-          ['#/drill', 'repeat', 'Drill', 'Eine Variante am Stück, so oft du willst'],
-          ['#/sparring', 'sword', 'Sparring', 'Ganze Partie gegen Weiß auf deinem Niveau'],
+          ['#/drill', 'repeat', 'Drill', 'Gelernte Linien am Stück, so oft du willst'],
+          ['#/sparring', 'sword', 'Sparring', 'Ganze Partie gegen Weiß deiner Stufe'],
         ])}
         ${group('Nachschlagen', [
-          ['#/tree', 'tree', 'Repertoire', `Alle ${rep.lines.length} Linien als Baum`],
+          ['#/tree', 'tree', 'Alle Linien', `Deine ${rep.lines.length} Linien als Baum`],
           ['#/plans', 'compass', 'Pläne', 'Was tun, wenn die Züge aus dem Kopf zu Ende sind'],
           ['#/help', 'help', 'Züge lesen', 'Was 6...e5 und Sf3 bedeuten'],
         ])}
-        ${group('Repertoire-Stand', [
-          ['#/coverage', 'shield', 'Lücken', 'Häufige Weiß-Züge ohne Antwort (Lichess-Statistik)'],
-        ])}
         ${group('App', [
-          ['#/settings', 'gear', 'Einstellungen', 'Niveau, Feldnamen, Ton, Laptop ↔ iPhone'],
+          ['#/settings', 'gear', 'Einstellungen', 'Stufe, Feldnamen, Ton, Laptop ↔ iPhone'],
+        ])}
+        ${group('Für Neugierige', [
+          ['#/coverage', 'shield', 'Lücken', 'Wie viel deiner Partien das Repertoire abdeckt'],
         ])}
       </div>`;
       break;
@@ -190,14 +213,13 @@ async function welcome() {
   if (await getKv('welcomed', false)) return;
   sheet(`
     <h2>Willkommen</h2>
-    <p class="muted">Dein eigener Eröffnungstrainer für den Königsinder mit Schwarz.</p>
+    <p class="muted">Dein Eröffnungstrainer mit Schwarz: Königsinder, gegen 1.e4 als Pirc (gleicher Aufbau).</p>
     <div class="steps">
-      <div>${icon('learn')}<p><b>Lernen</b> Ein grüner Pfeil zeigt deinen Zug, darunter steht warum. Danach spielst du die Linie aus dem Gedächtnis.</p></div>
-      <div>${icon('review')}<p><b>Wiederholen</b> Die App fragt jeden gelernten Zug genau dann wieder ab, wenn du ihn fast vergessen hättest.</p></div>
-      <div>${icon('sword')}<p><b>Sparring</b> Eine ganze Partie gegen Weiß auf deinem Niveau. Wenn dein Repertoire endet, zeigt dir die App den Plan.</p></div>
+      <div>${icon('learn')}<p><b>Lernen</b> Ein grüner Pfeil zeigt den Zug, danach spielst du ihn aus dem Kopf.</p></div>
+      <div>${icon('review')}<p><b>Wiederholen</b> Die App fragt Gelerntes ab, bevor du es vergisst.</p></div>
+      <div>${icon('sword')}<p><b>Sparring</b> Ganze Partie gegen Weiß deiner Stufe.</p></div>
     </div>
-    <p class="muted">Ziehen geht per Wischen oder Tippen-Tippen. Dein Niveau: ${esc(String(app.settings.rating))}, änderbar unter Mehr → Einstellungen.</p>
-    <button class="btn ghost" id="nh">${icon('help')}<span>Neu bei Schachnotation? So liest du Züge wie 6...e5</span></button>
+    <button class="btn ghost" id="nh">${icon('help')}<span>So liest du Züge wie 6...e5</span></button>
     <button class="btn primary xl" id="close">Los geht’s</button>
   `, (el, close) => {
     (el.querySelector('#close') as HTMLElement).onclick = close;

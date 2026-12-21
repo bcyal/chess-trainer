@@ -75,13 +75,13 @@ export function threats(fen: string): string[] {
 /** Bewertungstext in Bauern aus Sicht von Schwarz/Weiß. */
 export function evalText(cp: number, mate?: number): string {
   if (mate !== undefined) return mate > 0 ? `Matt in ${mate}` : `wird matt in ${-mate}`;
-  const v = cp / 100;
+  const v = Math.abs(cp) < 5 ? 0 : cp / 100;
   return (v > 0 ? '+' : '') + v.toFixed(1);
 }
 
 /** Bewertung (aus meiner Sicht) als Satz. */
 export function lossVerdict(lossCp: number): { level: 'ok' | 'inaccuracy' | 'mistake' | 'blunder'; text: string } {
-  if (lossCp < 30) return { level: 'ok', text: 'Laut Stockfish ist dein Zug fast gleich gut. Er steht nur nicht in deinem Repertoire.' };
+  if (lossCp < 30) return { level: 'ok', text: 'Laut Computer ist dein Zug fast gleich gut. Merk dir trotzdem den Repertoire-Zug, damit deine Pläne passen.' };
   if (lossCp < 80) return { level: 'inaccuracy', text: 'Eine Ungenauigkeit: Dein Zug ist etwas schlechter als der Repertoire-Zug.' };
   if (lossCp < 200) return { level: 'mistake', text: 'Ein Fehler: Weiß bekommt einen deutlichen Vorteil.' };
   return { level: 'blunder', text: 'Ein grober Fehler: Das kostet Material oder die Partie.' };

@@ -246,7 +246,7 @@ describe('Gegner nach Rating', () => {
   });
   it('ohne Daten: Repertoire-Züge', () => {
     const c = pickOpponentMove(root, r, undefined, 1200, 'realistic')!;
-    expect(['d4', 'c4', 'Nf3']).toContain(c.san);
+    expect(r.positions[root].moves.filter((m) => m.by === 'opp').map((m) => m.san)).toContain(c.san);
     expect(c.source).toBe('repertoire');
   });
   it('weightedIndex respektiert Gewichte', () => {

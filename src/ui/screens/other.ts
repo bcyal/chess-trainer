@@ -17,14 +17,14 @@ import { bandText } from './sparring';
 export function plansScreen(root: HTMLElement) {
   root.innerHTML = `
     <div class="page">
-      <header class="hero small"><div><h1>Pläne</h1><p>Was tun, wenn die gelernten Züge zu Ende sind? Die Stellung der Bauern verrät den Plan. Diese sechs Bilder decken fast jede Königsinder-Partie ab.</p></div></header>
+      <header class="hero small"><div><h1>Pläne</h1><p>Was tun, wenn die gelernten Züge zu Ende sind? Die Stellung der Bauern verrät den Plan. Diese Bilder decken fast jede Königsinder-Partie ab. Tippe auf „So spielst du“ für Details.</p></div></header>
       <div class="plans">${STRUCTURES.map((s, i) => `
         <article class="card plan-card">
           <div class="mini board-frame"><div class="board" id="pb-${i}"></div></div>
           <div class="plan-t">
             <h2>${esc(s.name)}</h2>
             <p class="rule">${C.txt(s.rule)}</p>
-            <ul>${s.points.map((p) => `<li>${C.txt(p)}</li>`).join('')}</ul>
+            <details class="more"><summary>So spielst du</summary><ul>${s.points.map((p) => `<li>${C.txt(p)}</li>`).join('')}</ul></details>
             <span class="tag">${esc(C.tagName(s.tag))}</span>
           </div>
         </article>`).join('')}</div>
@@ -50,7 +50,7 @@ export function coverageScreen(root: HTMLElement) {
   root.innerHTML = `
     <div class="page">
       ${head(`Weiße Züge, auf die dein Repertoire noch keine Antwort hat, sortiert nach Häufigkeit in Lichess-Partien deiner Stufe (${esc(bandText(app.settings.rating))}). Deine eigenen Partien zählen hier nicht.`)}
-      <section class="card cov-stat"><p><b>${Math.round(cov.percent)} %</b> der Partien: Antwort bis Zug 6 oder bis zum Plan</p><div class="meter"><i style="width:${cov.percent}%"></i></div><p class="muted small">Du musst hier nichts tun, neue Antworten kommen mit Updates. Quelle: Lichess Blitz + Rapid${fetched ? `, Stand ${esc(fetched)}` : ''}.</p></section>
+      <section class="card cov-stat"><p><b>${Math.round(cov.percent)} %</b> der Partien: Antwort bis Zug 6 oder bis zum Plan</p><div class="meter"><i style="width:${cov.percent}%"></i></div><p class="muted small">Der Rest verteilt sich auf viele seltene Züge. Du musst hier nichts tun, neue Antworten kommen mit Updates. Quelle: Lichess Blitz + Rapid${fetched ? `, Stand ${esc(fetched)}` : ''}.</p></section>
       <ol class="gaps">${gaps.map((g, i) => {
         const before = g.path.length ? formatLine(g.path, C.n()) : '';
         const mv = formatLine([...g.path, g.san], C.n()).split(' ').pop();
@@ -71,7 +71,8 @@ export function coverageScreen(root: HTMLElement) {
         <h2>Weiß spielt ${esc(formatLine([...g.path, g.san], C.n()).split(' ').pop() ?? g.san)}</h2>
         <p class="muted">${esc(g.path.length ? formatLine([...g.path, g.san], C.n()) : formatLine([g.san], C.n()))}</p>
         <div class="mini board-frame gap-board"><div class="board" id="gap-b"></div></div>
-        <p class="muted small">Kommt in ${pctText(g.prob)} deiner Partien vor. In dieser Stellung spielen ${Math.round(g.share * 100)} % diesen Zug (${g.games.toLocaleString('de-DE')} Partien) · Weiß gewinnt ${Math.round((g.white / total) * 100)} %, Schwarz ${Math.round((g.black / total) * 100)} %</p>
+        <p>Kommt in etwa ${pctText(g.prob)} deiner Partien vor. Die App ergänzt solche Züge mit Updates, du musst nichts tun.</p>
+        <p class="muted small">Lichess: ${Math.round(g.share * 100)} % spielen hier diesen Zug (${g.games.toLocaleString('de-DE')} Partien). Weiß gewinnt ${Math.round((g.white / total) * 100)} %, Schwarz ${Math.round((g.black / total) * 100)} %.</p>
         <button class="btn primary xl" id="close">Schließen</button>
       `, (sh, close) => {
         const b = new Board(sh.querySelector('#gap-b') as HTMLElement, { viewOnly: true, coords: app.settings.coords, orientation: 'black' });
@@ -82,6 +83,8 @@ export function coverageScreen(root: HTMLElement) {
   });
 }
 
+const apPick = (ms: number) => (ms >= 650 ? 900 : ms <= 300 ? 200 : 400);
+
 export function settingsScreen(root: HTMLElement) {
   const s = app.settings;
   root.innerHTML = `
@@ -89,17 +92,17 @@ export function settingsScreen(root: HTMLElement) {
       <header class="hero small"><div><h1>Einstellungen</h1></div></header>
 
       <section class="card">
-        <h2>Dein Niveau</h2>
-        <label class="field"><span>Deine Wertungszahl (ungefähr)</span><input id="set-rating" type="number" inputmode="numeric" min="600" max="2800" step="50" value="${s.rating}"></label>
+        <h2>Deine Stufe</h2>
+        <label class="field"><span>Deine Elo (ungefähr)</span><input id="set-rating" type="number" inputmode="numeric" min="600" max="2800" step="50" value="${s.rating}"></label>
         <p class="muted">Weiß spielt wie Lichess-Spieler mit <b id="set-band">${esc(bandText(s.rating))}</b>. ${esc(s.ratingNote)}</p>
         <p class="muted">Triffst du im Sparring 90 % deiner Züge, steigt die Stufe um 200, unter 60 % sinkt sie.</p>
         <div class="row">
           <label class="field grow"><span>Lichess-Name (optional)</span><input id="set-li" autocomplete="off" value="${esc(s.lichessName)}"></label>
-          <button class="btn ghost" id="get-li">Holen</button>
+          <button class="btn ghost" id="get-li">Wertung holen</button>
         </div>
         <div class="row">
           <label class="field grow"><span>Chess.com-Name (optional)</span><input id="set-cc" autocomplete="off" value="${esc(s.chesscomName)}"></label>
-          <button class="btn ghost" id="get-cc">Holen</button>
+          <button class="btn ghost" id="get-cc">Wertung holen</button>
         </div>
       </section>
 
@@ -107,7 +110,7 @@ export function settingsScreen(root: HTMLElement) {
         <h2>Training</h2>
         <div class="field"><span>Neue Züge pro Tag</span>
           <div class="stepper"><button class="icon-btn" id="nl-m" aria-label="weniger">−</button><b id="nl-v">${s.dailyNewLimit}</b><button class="icon-btn" id="nl-p" aria-label="mehr">+</button></div></div>
-        <label class="field"><span>Wie schnell Weiß zieht: <b id="ap-v">${s.autoplayMs} ms</b></span><input id="set-ap" type="range" min="150" max="1500" step="50" value="${s.autoplayMs}"></label>
+        <div class="field"><span>Wie schnell Weiß zieht</span><div class="seg" id="set-ap">${([[900, 'Langsam'], [400, 'Normal'], [200, 'Schnell']] as const).map(([v, l]) => `<button data-v="${v}" aria-checked="${apPick(s.autoplayMs) === v}">${l}</button>`).join('')}</div></div>
         <div class="field"><span>Notation</span><div class="seg" id="set-not"><button data-v="de" aria-checked="${s.notation === 'de'}">Deutsch (S L T D)</button><button data-v="en" aria-checked="${s.notation === 'en'}">Englisch (N B R Q)</button></div></div>
         <div class="field"><span>Feldnamen (a1 bis h8)</span><div class="seg" id="set-coords">${([['all', 'Auf jedem Feld'], ['edge', 'Nur am Rand'], ['off', 'Aus']] as const).map(([v, l]) => `<button data-v="${v}" aria-checked="${s.coords === v}">${l}</button>`).join('')}</div></div>
         <label class="switch"><input type="checkbox" id="set-words" ${s.moveWords ? 'checked' : ''}><span>Züge in Worten erklären („Bauer nach e5“)</span></label>
@@ -156,8 +159,10 @@ export function settingsScreen(root: HTMLElement) {
   const nl = (d: number) => { const v = Math.max(1, Math.min(50, app.settings.dailyNewLimit + d)); app.saveSettings({ dailyNewLimit: v }); q('nl-v').textContent = String(v); };
   q('nl-m').onclick = () => nl(-1);
   q('nl-p').onclick = () => nl(1);
-  q('set-ap').oninput = () => { q('ap-v').textContent = `${q('set-ap').value} ms`; };
-  q('set-ap').onchange = () => app.saveSettings({ autoplayMs: Number(q('set-ap').value) });
+  root.querySelectorAll<HTMLButtonElement>('#set-ap button').forEach((b) => (b.onclick = async () => {
+    await app.saveSettings({ autoplayMs: Number(b.dataset.v) });
+    root.querySelectorAll('#set-ap button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+  }));
   root.querySelectorAll<HTMLButtonElement>('#set-not button').forEach((b) => (b.onclick = async () => {
     await app.saveSettings({ notation: b.dataset.v as 'de' | 'en' });
     root.querySelectorAll('#set-not button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));

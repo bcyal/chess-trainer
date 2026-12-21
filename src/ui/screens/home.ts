@@ -23,7 +23,7 @@ export function home(root: HTMLElement, go: (to: string) => void) {
   const sk = streak(app.logs);
   const acc = accuracy(app.logs);
   const cov = app.explorer ? gameCoverage(rep, app.explorer, app.bucket) : null;
-  const tags = tagMastery(rep, app.cards).slice(0, 8);
+  const tags = tagMastery(rep, app.cards).slice(0, 4);
   const hour = new Date().getHours();
   const greet = hour < 11 ? 'Guten Morgen' : hour < 18 ? 'Hallo' : 'Guten Abend';
 
@@ -37,10 +37,10 @@ export function home(root: HTMLElement, go: (to: string) => void) {
       : `Für heute erledigt.${upcoming.length ? ` Nächste Abfrage ${whenText(upcoming[0].fsrs.due)} (${nextCount} ${nextCount === 1 ? 'Zug' : 'Züge'}).` : ''} Sparring ist freiwillig.`;
 
   const primary = due
-    ? { to: '#/review', label: `${due} ${due === 1 ? 'Zug' : 'Züge'} wiederholen`, ic: 'review' }
+    ? { to: '#/review', label: `${due} ${due === 1 ? 'Zug' : 'Züge'} wiederholen`, sub: newToday ? `danach ${newToday} neue lernen` : `ca. ${Math.max(1, Math.round(due / 4))} Min.`, ic: 'review' }
     : newToday
-      ? { to: '#/learn', label: `${newToday} neue Züge lernen`, ic: 'learn' }
-      : { to: '#/sparring', label: 'Sparring-Partie spielen', ic: 'sword' };
+      ? { to: '#/learn', label: `${newToday} neue Züge lernen`, sub: `ca. ${Math.max(2, Math.round(newToday / 2))} Min.`, ic: 'learn' }
+      : { to: '#/sparring', label: 'Sparring-Partie spielen', sub: 'freiwillig', ic: 'sword' };
 
   root.innerHTML = `
   <div class="page home">
@@ -48,39 +48,38 @@ export function home(root: HTMLElement, go: (to: string) => void) {
       <div class="hero-t">
         <p class="eyebrow">${esc(greet)}</p>
         <h1>${esc(rep.name)}</h1>
+        <p class="muted">Gegen 1.d4/c4/Sf3 Königsinder, gegen 1.e4 Pirc</p>
         <p class="muted">Stufe ${esc(bandText(app.settings.rating))} · ${st.learned} von ${st.total} Zügen gelernt</p>
       </div>
       ${ring(st.total ? st.learned / st.total : 0, `${pct(st.learned, st.total)} %`, 'gelernt')}
     </header>
 
-    <p class="today ${due || newToday ? '' : 'done'}">${esc(todayText)}</p>
+    ${due || newToday ? '' : `<p class="today done">${esc(todayText)}</p>`}
 
-    <button class="btn primary xl cta" id="cta">${icon(primary.ic)}<span>${esc(primary.label)}</span>${icon('chev')}</button>
+    <button class="btn primary xl cta" id="cta">${icon(primary.ic)}<span class="cta-t"><span>${esc(primary.label)}</span><small>${esc(primary.sub)}</small></span>${icon('chev')}</button>
 
-    <div class="tiles">
-      <a class="tile ${due ? 'hot' : ''}" href="#/review"><span class="ic-wrap">${icon('review')}</span><b>${due}</b><span>fällig</span></a>
-      <a class="tile" href="#/learn"><span class="ic-wrap">${icon('learn')}</span><b>${newToday}</b><span>neue übrig heute</span></a>
+    <div class="tiles two">
       <div class="tile"><span class="ic-wrap flame">${icon('flame')}</span><b>${sk}</b><span>${sk === 1 ? 'Tag' : 'Tage'} Serie</span></div>
       <div class="tile"><span class="ic-wrap">${icon('target')}</span><b>${acc.n ? acc.pct + ' %' : '–'}</b><span>richtig (7 Tage)</span></div>
     </div>
 
     <section class="card">
-      <div class="card-h"><h2>Repertoire-Stand</h2><a href="#/coverage" class="link">Lücken${icon('chev')}</a></div>
+      <div class="card-h"><h2>Abdeckung</h2><a href="#/coverage" class="link">Details${icon('chev')}</a></div>
       ${cov ? `<div class="meter"><i style="width:${cov.percent}%"></i></div>
-        <p class="muted">In <b class="accent">${Math.round(cov.percent)} %</b> der Partien deiner Stufe hat dein Repertoire bis Zug 6 (oder bis zum Plan) auf jeden weißen Zug eine Antwort.</p>`
+        <p class="muted">Dein Repertoire deckt <b class="accent">${Math.round(cov.percent)} %</b> deiner Partien ab (Stufe ${esc(bandText(app.settings.rating))}, bis Zug 6 oder bis zum Plan).</p>`
       : `<p class="muted">Noch keine Lichess-Statistik vorhanden.</p>`}
     </section>
 
     <section class="card">
       <div class="card-h"><h2>Gelernt nach Thema</h2><a href="#/plans" class="link">Pläne${icon('chev')}</a></div>
-      <div class="bars">${tags.map((t) => `<div class="bar-row"><span>${esc(tagName(t.tag))}</span><div class="bar"><i class="l" style="width:${pct(t.learned, t.total)}%"></i><i class="m" style="width:${pct(t.mastered, t.total)}%"></i></div><em>${t.mastered}/${t.total}</em></div>`).join('')}</div>
+      <div class="bars">${tags.map((t) => `<div class="bar-row"><span>${esc(tagName(t.tag))}</span><div class="bar"><i class="l" style="width:${pct(t.learned, t.total)}%"></i><i class="m" style="width:${pct(t.mastered, t.total)}%"></i></div><em>${t.learned}/${t.total}</em></div>`).join('')}</div>
       <p class="legend"><i class="m"></i>sicher (≥ 7 Tage) <i class="l"></i>gelernt</p>
     </section>
 
     <div class="quick">
-      <a class="qa" href="#/drill">${icon('repeat')}<b>Drill</b><span>Eine Variante, bis sie sitzt</span></a>
+      <a class="qa" href="#/drill">${icon('repeat')}<b>Drill</b><span>Gelernte Linie, bis sie sitzt</span></a>
       <a class="qa" href="#/sparring">${icon('sword')}<b>Sparring</b><span>Ganze Partie gegen Weiß</span></a>
-      <a class="qa" href="#/tree">${icon('tree')}<b>Repertoire</b><span>${rep.lines.length} Linien als Baum</span></a>
+      <a class="qa" href="#/tree">${icon('tree')}<b>Alle Linien</b><span>${rep.lines.length} Linien als Baum</span></a>
       <a class="qa" href="#/plans">${icon('compass')}<b>Pläne</b><span>Was tun nach dem Repertoire</span></a>
     </div>
   </div>`;

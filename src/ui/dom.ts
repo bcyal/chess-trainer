@@ -24,6 +24,10 @@ export function toast(text: string, kind: 'info' | 'good' | 'bad' = 'info', ms =
   setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 300); }, ms);
 }
 
+const openSheets = new Set<() => void>();
+/** Alle offenen Sheets schließen (beim Seitenwechsel, z. B. Wisch-Zurück auf dem iPhone). */
+export function closeAllSheets() { for (const c of [...openSheets]) c(); }
+
 /** Bottom-Sheet (Dialog von unten). Gibt eine Funktion zum Schließen zurück. */
 export function sheet(content: string, onMount?: (el: HTMLElement, close: () => void) => void): () => void {
   const wrap = document.createElement('div');
@@ -31,7 +35,8 @@ export function sheet(content: string, onMount?: (el: HTMLElement, close: () => 
   wrap.innerHTML = `<div class="sheet-bg"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${content}</div>`;
   document.body.append(wrap);
   requestAnimationFrame(() => wrap.classList.add('in'));
-  const close = () => { wrap.classList.remove('in'); setTimeout(() => wrap.remove(), 280); };
+  const close = () => { openSheets.delete(close); wrap.classList.remove('in'); wrap.style.pointerEvents = 'none'; setTimeout(() => wrap.remove(), 280); };
+  openSheets.add(close);
   wrap.querySelector('.sheet-bg')!.addEventListener('click', close);
   onMount?.(wrap.querySelector('.sheet') as HTMLElement, close);
   return close;

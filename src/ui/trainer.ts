@@ -2,7 +2,7 @@ import { notationHelp } from './help';
 import { app } from '../app';
 import type { RepLine } from '../core/repertoire';
 import { cardIndices } from '../core/session';
-import { cardId, nextDueText, Rating } from '../core/scheduler';
+import { cardId, Rating } from '../core/scheduler';
 import { knownMistake, ruleHints } from '../core/analysis';
 import { shortName } from '../core/openings';
 import { Board, uciToArrow } from './board';
@@ -61,10 +61,12 @@ export class Trainer {
         <div class="t-main">
           <div class="board-frame"><div class="board cg-wrap-host" id="t-board"></div></div>
           <aside class="t-side">
-            <div class="moves scroll" id="t-moves"></div>
+            <div class="t-row">
+              <div class="moves scroll" id="t-moves"></div>
+              <button class="hint-btn" id="t-hint" aria-label="Tipp: Zug zeigen" title="Tipp: Zug zeigen">${icon('bulb')}<span>Tipp</span></button>
+            </div>
             <div class="coach" id="t-coach" aria-live="polite"></div>
             <div class="t-actions">
-              <button class="btn ghost" id="t-hint">${icon('bulb')}<span>Tipp</span></button>
               <button class="btn primary hidden" id="t-next">Weiter${icon('chev')}</button>
             </div>
           </aside>
@@ -84,12 +86,13 @@ export class Trainer {
     this.$('#t-name').innerHTML = name;
     this.$('#t-sub').textContent = MODE_LABEL[item.phase];
     const total = this.items.length;
-    this.$('#t-count').textContent = this.mode === 'review' && total > 1 ? `${Math.min(this.idx + 1, total)} von ${total}` : '';
+    this.$('#t-count').textContent = this.mode === 'review' && total > 1 ? `Linie ${Math.min(this.idx + 1, total)} von ${total}` : '';
     (this.$('#t-bar') as HTMLElement).style.width = `${(this.idx / Math.max(1, total)) * 100}%`;
   }
 
-  private renderMoves(line: RepLine, upto: number, stopAt: number, mark?: { i: number; cls: string }) {
+  private renderMoves(line: RepLine, upto: number, stopAt: number, mark?: { i: number; cls: string }, askCur = false) {
     const chips = line.sans.slice(0, stopAt + 1).map((s, i) => {
+      if (askCur && i === upto) return `<span class="chip cur mine ask pulse" title="Dein Zug">?</span>`;
       const hidden = i > upto;
       const cls = ['chip', i === upto ? 'cur' : '', hidden ? 'future' : '', mark?.i === i ? mark.cls : '', line.fens[i].split(' ')[1] === app.rep.color ? 'mine' : ''].join(' ');
       return `<span class="${cls}">${hidden ? '·' : esc(C.moveLabel(i, s))}</span>`;
@@ -99,7 +102,7 @@ export class Trainer {
     el.querySelector('.cur')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   }
 
-  private coach(htmlStr: string) { this.$('#t-coach').innerHTML = htmlStr; }
+  private coach(htmlStr: string) { const el = this.$('#t-coach'); el.innerHTML = htmlStr; el.scrollTop = 0; }
 
   private async loop() {
     while (this.alive && this.idx < this.items.length) {
@@ -136,13 +139,14 @@ export class Trainer {
     let errors = 0;
     await sleep(phase === 'show' ? 650 : 350);
     let oppHtml = '';
+    let oppSlim = '';
 
     for (let i = 0; i <= stopAt && this.alive; i++) {
       const fen = line.fens[i];
       const s = line.sans[i];
       const pos = rep.positions[fen];
       const repMove = pos.moves.find((m) => m.san === s)!;
-      this.renderMoves(line, i, stopAt);
+      this.renderMoves(line, i, stopAt, undefined, mine.has(i) && phase !== 'show');
 
       if (!mine.has(i)) {
         // Gegnerzug
@@ -150,7 +154,8 @@ export class Trainer {
         if (!this.alive) return { errors };
         this.board.play(s);
         oppHtml = C.oppCard(i, s, repMove.expl);
-        this.coach(oppHtml + (i < stopAt ? C.promptCard('Dein Zug') : ''));
+        oppSlim = C.oppLine(i, s, repMove.expl);
+        this.coach(oppHtml);
         continue;
       }
 
@@ -161,18 +166,26 @@ export class Trainer {
       const expected = pos.moves.filter((m) => m.by === 'me');
       if (showArrow) {
         this.board.arrows([uciToArrow(repMove.uci, 'good')]);
-        this.coach(oppHtml + C.learnCard(i, s, repMove.expl));
+        this.coach(oppSlim + C.learnCard(i, s, repMove.expl));
       } else {
-        this.coach(oppHtml + C.promptCard('Dein Zug', phase === 'review' && card ? `Fällig: ${esc(nextDueText(card))}` : ''));
+        this.coach(oppHtml + `<p class="your-move">${icon('target')}<span>Dein Zug: Was spielst du?</span></p>`);
       }
 
       let firstTry = true;
       this.hintUsed = false;
       const t0 = performance.now();
+      // Tipp in zwei Stufen: erst die Figur, dann Pfeil und Erklärung
+      let hintStage = 0;
       this.hint = () => {
         this.hintUsed = true;
+        hintStage++;
+        if (hintStage === 1) {
+          this.board.arrows([], [{ sq: repMove.uci.slice(0, 2), brush: 'hint' }]);
+          this.coach(oppSlim + `<div class="cc soft"><div class="cc-ic">${icon('bulb')}</div><div class="cc-b"><div class="cc-h"><b>Welche Figur?</b></div><p>${esc(pieceHint(s))} Noch ein Tipp zeigt den ganzen Zug.</p></div></div>`);
+          return;
+        }
         this.board.arrows([uciToArrow(repMove.uci, 'hint')]);
-        this.coach(oppHtml + C.learnCard(i, s, repMove.expl));
+        this.coach(oppSlim + C.learnCard(i, s, repMove.expl));
       };
       this.$('#t-hint').classList.toggle('hidden', showArrow);
 
@@ -186,6 +199,7 @@ export class Trainer {
           const ms = performance.now() - t0;
           const ok = firstTry && !this.hintUsed;
           this.board.arrows([]);
+          this.renderMoves(line, i, stopAt);
           this.board.flash('good');
           sound.good();
           buzz(15);
@@ -193,8 +207,8 @@ export class Trainer {
           if (hit.uci !== repMove.uci) {
             note = 'Auch richtig';
           }
-          this.coach(oppHtml + C.goodCard(i, hit.san, hit.expl ?? repMove.expl, note));
-          this.results.push({ cardFen: fen, ok, ms });
+          this.coach(C.goodCard(i, hit.san, hit.expl ?? repMove.expl, note) + oppSlim);
+          if (phase !== 'show') this.results.push({ cardFen: fen, ok, ms });
           await this.record(phase, fen, ok, ms, isNew);
           // Alternative richtige Züge: zurück auf die Linie
           if (hit.uci !== repMove.uci) { await sleep(700); this.board.undo(); this.board.play(s); }
@@ -214,7 +228,7 @@ export class Trainer {
         const refUci = mistake?.refutation[0] ? sanToUci(this.board, mistake.refutation[0].san) : undefined;
         if (refUci) this.board.arrows([uciToArrow(refUci, 'bad')]);
         let wrongOnBoard = true;
-        const verdict = C.engineVerdict(fen, uci, repMove.uci, () => this.root.querySelector('#eng'));
+        const verdict = C.engineVerdict(fen, uci, repMove.uci, () => this.root.querySelector('#eng'), i);
         verdict.then((v) => { if (!refUci && v?.reply && wrongOnBoard) this.board.arrows([uciToArrow(v.reply, 'bad')]); });
         await sleep(1400);
         if (!this.alive) return { errors };
@@ -242,11 +256,11 @@ export class Trainer {
     const plan = reachedEnd ? (app.rep.positions[endFen]?.plan ?? lastMove?.expl?.plan) : undefined;
     this.$('#t-hint').classList.add('hidden');
     this.renderMoves(line, stopAt, stopAt);
-    const head = errors
-      ? `<div class="cc done warn"><div class="cc-ic">${icon('repeat')}</div><div class="cc-b"><div class="cc-h"><b>${errors === 1 ? '1 Fehler' : `${errors} Fehler`}</b></div><p>${item.phase === 'review' || item.phase === 'quiz' ? 'Die Linie kommt gleich noch einmal, damit sie sitzt.' : 'Weiter üben, gleich klappt es.'}</p></div></div>`
-      : `<div class="cc done ok pop"><div class="cc-ic">${icon('trophy')}</div><div class="cc-b"><div class="cc-h"><b>${item.phase === 'show' ? 'Linie gesehen' : 'Fehlerfrei!'}</b>${item.phase === 'drill' && this.drillClean > 1 ? `<span class="badge good">${this.drillClean}× in Folge</span>` : ''}</div><p>${item.phase === 'show' ? 'Jetzt spielst du sie aus dem Gedächtnis.' : 'Stark. Die Wiederholung ist eingeplant.'}</p></div></div>`;
+    const status = errors
+      ? `<p class="done-line warn">${icon('repeat')}<span><b>${errors === 1 ? '1 Fehler' : `${errors} Fehler`}.</b> ${item.phase === 'review' || item.phase === 'quiz' ? 'Die Linie kommt gleich noch einmal.' : 'Gleich noch mal.'}</span></p>`
+      : `<p class="done-line ok pop">${icon('check')}<span><b>${item.phase === 'show' ? 'Linie gesehen.' : 'Fehlerfrei!'}</b> ${item.phase === 'show' ? 'Gleich spielst du sie aus dem Gedächtnis.' : item.phase === 'drill' && this.drillClean > 1 ? `${this.drillClean}× in Folge.` : 'Wiederholung ist eingeplant.'}</span></p>`;
     if (!errors) { sound.done(); this.board.flash('good'); }
-    this.coach(head + C.planCard(plan));
+    this.coach(status + C.planCard(plan));
     const next = this.$('#t-next');
     next.classList.remove('hidden');
     await new Promise<void>((res) => {
@@ -266,8 +280,8 @@ export class Trainer {
     this.board.stopWaiting();
     this.coach(`<div class="cc done ok pop"><div class="cc-ic">${icon('trophy')}</div><div class="cc-b">
       <div class="cc-h"><b>Geschafft</b></div>
-      <div class="sum"><div><b>${total ? Math.round((ok / total) * 100) : 100} %</b><span>richtig</span></div><div><b>${total}</b><span>Züge</span></div><div><b>${min}</b><span>Minuten</span></div></div>
-      <p>${due ? `Noch ${due} Züge fällig.` : this.mode === 'learn' ? 'Morgen fragt dich die App die neuen Züge zum ersten Mal ab.' : 'Alles erledigt für jetzt.'}</p>
+      <p>${due ? `Noch ${due} Züge zum Wiederholen.` : this.mode === 'learn' ? 'Morgen fragt dich die App die neuen Züge zum ersten Mal ab.' : 'Alles erledigt für jetzt.'}</p>
+      <p class="muted">${total ? `${total} Züge geübt, ${ok} auf Anhieb richtig` : 'Linien angesehen'} · ${min} Min.</p>
     </div></div>`);
     (this.$('#t-bar') as HTMLElement).style.width = '100%';
     const next = this.$('#t-next');
@@ -283,4 +297,11 @@ function sanToUci(board: Board, san: string): string | undefined {
     const m = c.move(san);
     return m.from + m.to;
   } catch { return undefined; }
+}
+
+const PIECE: Record<string, string> = { N: 'Der Springer.', B: 'Der Läufer.', R: 'Der Turm.', Q: 'Die Dame.', K: 'Der König.' };
+/** Tipp Stufe 1: nur sagen, welche Figur zieht. */
+function pieceHint(san: string): string {
+  if (san.startsWith('O-O')) return 'Der König: Es ist eine Rochade.';
+  return PIECE[san[0]] ?? 'Ein Bauer.';
 }

@@ -80,6 +80,21 @@ const DE: [RegExp, string][] = [
   [/Barry Attack/g, 'Barry-Angriff'],
   [/Yates Variation/g, 'Yates-Variante'],
   // Varianten
+  [/Semi-Classical Variation/g, 'Halbklassische Variante'],
+  [/King's Indian Variation/g, 'Königsindische Variante'],
+  [/Indian Variation/g, 'Indische Variante'],
+  [/Pawn Push Variation/g, 'Vorstoß-Variante'],
+  [/Immediate Fianchetto/g, 'Sofortiges Fianchetto'],
+  [/Delayed Fianchetto/g, 'Spätes Fianchetto'],
+  [/Austrian Attack/g, 'Österreichischer Angriff'],
+  [/Quiet System/g, 'Ruhiges System'],
+  [/Modern System/g, 'Modernes System'],
+  [/Panno Main Line/g, 'Panno-Hauptvariante'],
+  [/Lion Defense/g, 'Löwen-Verteidigung'],
+  [/Lion's Jaw/g, 'Löwenrachen'],
+  [/Rat Defense/g, 'Ratten-Verteidigung'],
+  [/ Gambit Deferred/g, '-Gambit (später)'],
+  [/(\w+)'s Line/g, '$1-Linie'],
   [/Orthodox Variation/g, 'Orthodoxe Variante'],
   [/Classical Variation/g, 'Klassische Variante'],
   [/Exchange Variation/g, 'Abtauschvariante'],
@@ -101,7 +116,6 @@ const DE: [RegExp, string][] = [
   [/Gligoric System/g, 'Gligoric-System'],
   [/Panno Variation/g, 'Panno-Variante'],
   [/Smyslov Variation/g, 'Smyslov-Variante'],
-  [/Semi-Classical Variation/g, 'Halbklassische Variante'],
   [/Kramer Variation/g, 'Kramer-Variante'],
   [/Benko Attack/g, 'Benko-Angriff'],
   [/Main Line/g, 'Hauptvariante'],
@@ -111,6 +125,8 @@ const DE: [RegExp, string][] = [
   [/Symmetrical Defense/g, 'Symmetrische Verteidigung'],
   [/Normal Attack/g, 'Normaler Angriff'],
   [/Classical Fianchetto/g, 'Klassisches Fianchetto'],
+  // Eigenname + Variante/Angriff usw.: mit Bindestrich („Byrne-Variante“)
+  [/(\p{Lu}[\p{L}-]*(?<!es)) (Variation|Attack|System|Defense|Gambit)\b/gu, '$1-$2'],
   // einzelne Wörter zuletzt
   [/\bVariations\b/g, 'Varianten'],
   [/\bVariation\b/g, 'Variante'],
@@ -138,6 +154,10 @@ const DE: [RegExp, string][] = [
   [/\bKing's\b/g, 'Königs-'],
   [/\bwith\b/g, 'mit'],
   [/\band\b/g, 'und'],
+  [/mit N([a-h]\d)/g, 'mit S$1'],
+  [/mit B([a-h]\d)/g, 'mit L$1'],
+  [/mit R([a-h]\d)/g, 'mit T$1'],
+  [/mit Q([a-h]\d)/g, 'mit D$1'],
 ];
 export function germanName(name: string): string {
   return DE.reduce((s, [re, r]) => s.replace(re, r), name);

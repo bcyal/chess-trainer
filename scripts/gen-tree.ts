@@ -1,5 +1,5 @@
 // Königsinder-Aufbau (g6, Lg7, 0-0, d6) gegen häufige weiße Züge durchspielen, jeder Zug von Stockfish geprüft.
-// [BUCKET=1200] [MINGAMES=300] [OVR=entscheidungen.json] [OUT=datei.jsonl] npx tsx scripts/gen-tree.ts <minShare> <maxPly> "1.d4 Nf6 2.Bf4 g6" ...
+// [BUCKET=1200] [MINGAMES=300] [ENDCASTLE=1] [OVR=entscheidungen.json] [OUT=datei.jsonl] npx tsx scripts/gen-tree.ts <minShare> <maxPly> "1.d4 Nf6 2.Bf4 g6" ...
 // Ausgabe: JSON-Zeilen mit Zugfolgen; Blätter: covered | setup-done | decide | rare
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
@@ -42,6 +42,7 @@ async function evalBlack(fen: string, san: string): Promise<number> {
 function setupMoves(c: Chess): string[] {
   const b = (sq: string) => c.get(sq as any);
   const list: string[] = [];
+  if (b('g8')?.type === 'n' && b('f6') === undefined) list.push('Nf6');
   if (b('g7')?.type === 'p' && b('g6') === undefined) list.push('g6');
   if (b('f8')?.type === 'b' && b('g6')?.type === 'p' && b('g7') === undefined) list.push('Bg7');
   if (b('e8')?.type === 'k' && b('g7')?.type === 'b' && c.getCastlingRights('b').k) list.push('O-O');
@@ -72,6 +73,8 @@ async function black(c: Chess, sans: string[]) {
       return;
     }
   }
+  // ENDCASTLE=1: Linie mit der Rochade beenden (Plan gilt ab dort)
+  if (process.env.ENDCASTLE && mv === 'O-O') mv = 'O-O!';
   if (mv === 'STOP') { out.push({ sans, kind: 'stop' }); return; }
   if (mv.endsWith('!')) { out.push({ sans: [...sans, mv.slice(0, -1)], kind: 'end' }); decided.set(key, mv); return; }
   decided.set(key, mv);

@@ -741,3 +741,694 @@
 [Event "Pirc 2026-12"]
 1. e4 d6 2. Nf3 Nf6 3. e5 {Weiß will: deinen Springer sofort vertreiben.} 3... dxe5 {Warum: Nimm den Bauern, dann ist Weiß sein Zentrum los. #Zentrum} 4. Nxe5 {Weiß will: den Springer stark in der Mitte aufstellen.} 4... Nbd7 {Warum: Bietet den Tausch des starken Springers e5 an. #Entwicklung Plan: Tausch den Springer ab (...Sxe5 bzw. auf Sxd7 ...Lxd7), dann ...g6, ...Lg7 und ...0-0.} *
 
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nc3 {Weiß will: e4 decken und offen lassen, ob d4 oder f4 kommt.} 2... Nf6 {Warum: Greift e4 an. Auf d4 kommt g6, und du bist in deinem Pirc. #DruckE4} 3. d4 {Weiß will: das große Zentrum. Das ist die Pirc-Hauptlinie.} 3... g6 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nc3 Nf6 3. Nf3 {Weiß will: entwickeln und schnell rochieren.} 3... g6 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Sf3 Sf6 3.Sc3 g6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nc3 Nf6 3. Bc4 {Weiß will: f7 anvisieren.} 3... g6 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Lc4 Sf6 3.Sc3 g6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. f4 {Weiß will: mit f4 Raum gewinnen und später e5 spielen.} 2... Nf6 {Warum: Greift e4 an. #DruckE4} 3. Nc3 {Weiß will: e4 decken. d4 hat er noch nicht gespielt.} 3... c5 {Warum: Ohne weißen Bauern auf d4 greift ...c5 das Feld d4 an. Danach folgen ...Sc6 und ...g6. #DruckD4 Plan: Nach Sf3 folgen ...Sc6, ...g6, ...Lg7 und ...0-0. Gegen Lb5+ deckst du mit ...Ld7.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. f4 Nf6 3. e5 {Weiß will: deinen Springer sofort vertreiben.} 3... dxe5 {Warum: Nimm den Bauern. #Zentrum} 4. fxe5 {Weiß will: mit dem f-Bauern zurückschlagen und den Springer weiter angreifen.} 4... Nd5 {Warum: Der Springer steht in der Mitte gut. Gleich greifen ...Sc6 und ...Lf5 den Bauern e5 an. #Zentrum Plan: Gegen Sf3 entwickelst du ...Lg4 oder ...Lf5, gegen d4 greift ...c5 an. Gegen c4 springt der Springer nach b4 und zielt auf c2 und d3.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. f4 Nf6 3. d3 {Weiß will: e4 mit einem Bauern decken.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6, Raum am Damenflügel.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. f4 Nf6 3. d3 g6 4. Nf3 Bg7 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6, Raum am Damenflügel.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. f4 Nf6 3. d3 g6 4. Nf3 Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6, Raum am Damenflügel.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. f4 Nf6 3. Nf3 {Weiß will: entwickeln, vergisst aber, e4 zu decken.} 3... Nxe4 {Warum: e4 ist nicht gedeckt, also nimm den Bauern. #Zentrum Plan: Du hast einen Bauern mehr. Gegen d3 geht der Springer nach f6 zurück, gegen Lc4 sperrt ...d5 den Läufer. Danach ...g6, ...Lg7 und ...0-0.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e3 {Weiß will: ruhig den Läufer f1 freimachen. Oft folgt später d4, b3 oder f4.} 1... Nf6 {Warum: Gegen seltene erste Züge spielst du deinen Aufbau: Sf6, g6, Lg7, 0-0 und d6. #Entwicklung} 2. d4 {Weiß will: einen ruhigen Damenbauern-Aufbau, ähnlich wie Colle.} 2... g6 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.d4 Sf6 2.e3 g6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e3 Nf6 2. b3 {Weiß will: den Läufer nach b2 stellen.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. Bb2 {Weiß will: mit dem Läufer auf deinen Königsflügel zielen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e3 Nf6 2. b3 g6 3. Bb2 Bg7 4. d4 {Weiß will: das Zentrum mit d4 besetzen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...Sbd7 und ...e5, wie gegen den London-Aufbau.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f3 {Weiß will: e4 fest decken, dann Le3, Dd2 und einen Bauernsturm.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d3 {Weiß will: e4 fest decken und ruhig aufbauen.} 2... Nf6 {Warum: Entwickelt, dann folgen g6, Lg7 und 0-0. #Entwicklung} 3. Nf3 {Weiß will: entwickeln und schnell rochieren.} 3... g6 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Sf3 Sf6 3.d3 g6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d3 Nf6 3. Nc3 {Weiß will: e4 decken und entwickeln.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Sf3 Sf6 3.d3 g6 4.Sc3 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d3 Nf6 3. Nc3 g6 4. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d3 Nf6 3. Nc3 g6 4. Bg5 Bg7 5. Qd2 {Weiß will: Lh6 und den Tausch deines Läufers g7.} 5... c5 {Warum: Raum am Damenflügel. Gegen Dd2 lieber nicht ...h6, denn dann schlägt Lxh6. #Damenflügel Plan: Rochiert Weiß lang, fragt ...h6 den Läufer, dann ...Sc6. Auf Lh6 tauschst du ...Lxh6. Sonst ...Sc6 und ...0-0.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d3 Nf6 3. Nc3 g6 4. Bg5 Bg7 5. Bxf6 {Weiß will: den Springer abtauschen und deine Bauern stören.} 5... Bxf6 {Warum: Mit dem Läufer zurückschlagen. Du hast zwei Läufer und deine Bauern bleiben heil. #Läuferpaar Plan: Mit zwei Läufern spielst du ...c5, ...Sc6 und ...0-0. Der Läufer f6 kann später nach g7 zurück.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d3 Nf6 3. Nc3 g6 4. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Qd2 {Weiß will: Lh6 und den Tausch deines Läufers g7.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Lh6 spielst du ...Sc6 oder ...e5 und lässt den Läufertausch zu. Rochiert Weiß lang, greifen ...c5 und ...b5 an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d3 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... e5 *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d3 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5, dazu ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d4 {Weiß will: das große Zentrum, lässt aber e4 ungedeckt.} 3... Nxe4 {Warum: e4 ist nicht gedeckt, also nimm den Bauern. #Zentrum} 4. Bd3 {Weiß will: den Springer e4 angreifen und schnell rochieren.} 4... Nf6 {Warum: Der Springer geht zurück. Du hast einen Bauern mehr. #Entwicklung Plan: Du hast einen Bauern mehr: ...g6, ...Lg7 und ...0-0. Gegen Lg5 hilft ...Sbd7.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d4 Nxe4 4. Bc4 {Weiß will: f7 anvisieren und schnell rochieren.} 4... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 6. Re1 {Weiß will: den Springer e4 auf der e-Linie angreifen.} 6... Nf6 {Warum: Der Springer geht zurück. Du hast einen Bauern mehr. #Entwicklung Plan: Du hast einen Bauern mehr: ...0-0, und gegen Lg5 fragt ...h6 den Läufer.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d4 Nxe4 4. Bc4 g6 5. O-O Bg7 6. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 6... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Du hast einen Bauern mehr. Kommt Te1 oder Sbd2, zieht der Springer e4 nach f6 zurück.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d4 Nxe4 4. Nc3 {Weiß will: den Springer e4 tauschen, um schneller zu entwickeln.} 4... Nxc3 {Warum: Tausch den Springer. Du behältst den Mehrbauern und Weiß bekommt einen Doppelbauern. #Entwicklung Plan: Nach bxc3 hast du einen Bauern mehr und Weiß Doppelbauern auf c2 und c3: ...g6, ...Lg7, ...Sd7 und ...0-0.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bd3 Bg7 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Dd2 greift ...Sg4 den Läufer e3 an. Sonst ...Sc6 oder ...Sbd7 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bd3 Bg7 5. Nge2 {Weiß will: entwickeln, ohne den f-Bauern zu blockieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sc6 oder ...Sbd7, dann ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 {Weiß will: mit der Dame e4 decken und f7 anvisieren.} 2... Nf6 {Warum: Entwickelt und greift e4 an. Die frühe Dame wird später ein Ziel. #Entwicklung} 3. Bc4 {Weiß will: den Läufer auf f7 richten, den Punkt neben deinem König.} 3... g6 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Lc4 Sf6 3.Df3 g6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Bc4 {Weiß will: den Läufer auf f7 richten, den Punkt neben deinem König.} 4... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Lc4 Sf6 3.Df3 g6 4.h3 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. h3 g6 4. d3 {Weiß will: e4 mit einem Bauern decken.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... c5 {Warum: Raum am Damenflügel, dann ...Sc6. Die Dame auf f3 bleibt ein Ziel. #Damenflügel Plan: ...Sc6 und ...0-0. Die frühe Dame bleibt ein Ziel.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. h3 g6 4. d3 Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 und ...e5. Die Dame auf f3 steht im Weg.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. h3 g6 4. g4 {Weiß will: mit Bauern gegen deinen Königsflügel stürmen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto Plan: Auf g5 springt der Springer nach h5. Sonst ...Sc6 und ...0-0. Der Bauernsturm macht vor allem Löcher bei Weiß.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. h3 g6 4. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. d3 {Weiß will: e4 mit einem Bauern decken.} 5... O-O {Plan: ...Sbd7 und ...e5. Die Dame auf f3 steht im Weg.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. h3 g6 4. c3 Bg7 5. d4 {Weiß will: das Zentrum mit d4 besetzen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5 oder ...c5 gegen das Zentrum. Gegen g4 ist ...c5 am stärksten.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. d3 {Weiß will: e4 mit einem Bauern decken.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 4... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Df3 Sf6 3.h3 g6 4.d3 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. d3 g6 4. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Qg3 {Weiß will: die Dame auf deinen Königsflügel richten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen h4 stoppt ...h5 den Bauern. Sonst ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. d3 g6 4. Be2 Bg7 5. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 5... c5 {Plan: ...Sc6 und ...0-0. Die frühe Dame bleibt ein Ziel.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qf3 Nf6 3. d3 g6 4. Be2 Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...b5, Raum am Damenflügel. Gegen h4 hilft ...h5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. e5 {Weiß will: deinen Springer sofort vertreiben.} 4... dxe5 {Warum: Nimm den Bauern. Bei frühem e5 gilt: ...dxe5. #Zentrum} 5. dxe5 {Weiß will: den Springer weiter angreifen.} 5... Qxd1+ {Warum: Damentausch mit Schach. Ohne Damen ist e5 schwach. #Endspiel} 6. Nxd1 {Weiß will: mit dem Springer zurückschlagen.} 6... Ng4 {Warum: Greift den Bauern e5 an. #Zentrum Plan: Hol dir den Bauern e5: ...Lg7 und ...Sc6. Gegen f4 folgen ...Sc6 und ...Le6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. e5 dxe5 5. dxe5 Qxd1+ 6. Kxd1 {Weiß will: mit dem König zurückschlagen. Rochieren kann er nicht mehr.} 6... Ng4 {Warum: Greift den Bauern e5 an. #Zentrum Plan: Nimm den Bauern e5 mit ...Sxe5. Weiß kann nicht mehr rochieren. Auf Le3 ist ...Sc6 gut.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 {Weiß will: e4 mit einem Bauern decken, oft mit Le3, Dd2 und c4.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c6, ...Sbd7 und ...e5. Gegen Dd2 ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. Bd3 Bg7 5. Ne2 {Weiß will: entwickeln, ohne den f-Bauern zu blockieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5, vorbereitet mit ...Sbd7 oder ...c6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. Bd3 Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. c4 {Weiß will: Raum am Damenflügel und Kontrolle über d5.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... O-O {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. c4 Bg7 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 greift d4 an. Gegen den f3-Aufbau ist das die beste Antwort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Qd2 {Weiß will: Lh6 und den Tausch deines Läufers g7.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Lh6 ...Lxh6 oder ...c5. Gegen Sc3 sofort ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. Be3 Bg7 5. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 5... O-O {Plan: ...c6, ...Sbd7 und ...e5. Gegen Dd2 ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. Be3 Bg7 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 5... O-O {Plan: ...Sbd7 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. c3 Bg7 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c6, ...Sbd7 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. f3 g6 4. Nc3 {Weiß will: e4 decken und entwickeln.} 4... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 4.f3 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. f4 {Weiß will: das Feld e5 kontrollieren. Oft kommen Sf3, e3 oder g3.} 1... Nf6 {Warum: Gegen seltene erste Züge spielst du deinen Aufbau: Sf6, g6, Lg7, 0-0 und d6. #Entwicklung} 2. Nf3 {Weiß will: entwickeln und schnell rochieren.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...c5 und ...Sc6. Du spielst ruhig um das Feld d4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. f4 Nf6 2. Nf3 g6 3. e3 Bg7 4. d4 {Weiß will: das Zentrum mit d4 besetzen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...c5 oder ...Sc6. Gegen Ld3 ist ...c5 gut.} *
+
+[Event "Nebenlinien 2026-12"]
+1. f4 Nf6 2. Nf3 g6 3. d4 {Weiß will: das Zentrum mit d4 besetzen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 4... O-O {Plan: ...d6 und ...c5 oder ...Sc6. Gegen Ld3 ist ...c5 gut.} *
+
+[Event "Nebenlinien 2026-12"]
+1. f4 Nf6 2. Nf3 g6 3. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Bg2 {Weiß will: den Läufer auf die lange Diagonale stellen und rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. g3 {Weiß will: den Läufer auf g2 fianchettieren, wie du auf der anderen Seite.} 1... Nf6 {Warum: Gegen seltene erste Züge spielst du deinen Aufbau: Sf6, g6, Lg7, 0-0 und d6. #Entwicklung} 2. Bg2 {Weiß will: den Läufer auf die lange Diagonale stellen und rochieren.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. Nf3 {Weiß will: entwickeln und schnell rochieren.} 3... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.Sf3 Sf6 2.g3 g6 3.Lg2 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. g3 Nf6 2. Bg2 g6 3. b3 {Weiß will: den Läufer nach b2 stellen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Bb2 {Weiß will: mit dem Läufer auf deinen Königsflügel zielen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2.} *
+
+[Event "Nebenlinien 2026-12"]
+1. g3 Nf6 2. Bg2 g6 3. d3 {Weiß will: einen ruhigen Aufbau, e4 kann später kommen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. g3 Nf6 2. Bg2 g6 3. d3 Bg7 4. Nc3 {Weiß will: den Springer zur Mitte entwickeln.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5 oder ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. g3 Nf6 2. Bg2 g6 3. d3 Bg7 4. e4 {Weiß will: das Zentrum mit e4 besetzen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. g3 Nf6 2. Bg2 g6 3. d3 Bg7 4. Nd2 {Weiß will: entwickeln, ohne den c-Bauern zu blockieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. g3 Nf6 2. Bg2 g6 3. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Ne2 {Weiß will: entwickeln, ohne den f-Bauern zu blockieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...e5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. g3 Nf6 2. Bg2 g6 3. e3 Bg7 4. d4 {Weiß will: das Zentrum mit d4 besetzen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...Sbd7 und ...e5, wie gegen den London-Aufbau.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Bg2 {Weiß will: den Läufer auf die lange Diagonale stellen und rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...Sbd7 und ...e5. Spielt Weiß c4, bist du im Königsinder mit Fianchetto.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b3 {Weiß will: den Läufer auf b2 stellen und von dort auf deinen Königsflügel zielen.} 1... Nf6 {Warum: Gegen seltene erste Züge spielst du deinen Aufbau: Sf6, g6, Lg7, 0-0 und d6. #Entwicklung} 2. Bb2 {Weiß will: mit dem Läufer auf deinen Königsflügel zielen.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 3... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e3 Sf6 2.b3 g6 3.Lb2 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b3 Nf6 2. Bb2 g6 3. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Bg2 {Weiß will: den Läufer auf die lange Diagonale stellen und rochieren.} 4... O-O {Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b3 Nf6 2. Bb2 g6 3. Bxf6 {Weiß will: deine Bauern verdoppeln. Dafür gibt er seinen guten Läufer.} 3... exf6 {Warum: Der einzige gute Rückschlag. Du bekommst zwei Läufer und eine offene e-Linie. #Läuferpaar Plan: ...d5, ...Lg7 und ...0-0. Mit zwei Läufern und viel Platz im Zentrum stehst du gut.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Le3 oder Ld3 ...Sc6 und ...e5. Gegen Lc4 kommt der Gabeltrick ...Sxe4 nebst ...d5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5, ...c5 oder ...Sc6. Das ist die ruhige Pirc-Hauptlinie.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Dd2 ...c5 oder ...e5. Gegen h4 stoppt ...h5 den Bauern.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be2 Bg7 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Plan: ...e5, ...c5 oder ...Sc6. Das ist die ruhige Pirc-Hauptlinie.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be2 Bg7 5. h4 {Weiß will: mit h5 deinen Königsflügel aufbrechen.} 5... c5 {Warum: Gegen einen Flügelangriff hilft Gegenangriff im Zentrum. Du rochierst erst später. #DruckD4 Plan: Auf dxc5 holt ...Da5 den Bauern zurück. Auf d5 rochierst du. Auf h5 nimmst du ...cxd4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. d5 {Weiß will: Raum gewinnen. e5 kann später deinen Springer jagen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c6 greift d5 an, dann ...Sbd7. Weiß hat seinen Bauern früh festgelegt.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. d5 Bg7 5. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c6 und ...Sbd7, dann greifst du d5 an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. d5 Bg7 5. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c6 und ...Sbd7, dann greifst du d5 an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nf3 {Weiß will: entwickeln und schnell rochieren.} 3... Nxe4 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Sf3 Sf6 3.d4 Sxe4. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen e3 ...c5. Gegen Sf3 oder e4 ...d6, dann bist du im Königsinder.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 {Weiß will: e4 mit dem Springer decken, ohne den c-Bauern zu blockieren.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Ngf3 {Weiß will: entwickeln und rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sc6 oder ...c5, später ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. Ngf3 Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sc6 oder ...c5. Gegen Lc4 geht der Gabeltrick ...Sxe4 nebst ...d5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. Ngf3 Bg7 5. Bc4 {Weiß will: den Läufer auf f7 richten, den Punkt neben deinem König.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...Sc6. Auch der Gabeltrick ...Sxe4 nebst ...d5 ist möglich.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Ngf3 {Weiß will: entwickeln und rochieren.} 5... O-O {Plan: ...Sc6 oder ...c5. Gegen Lc4 geht der Gabeltrick ...Sxe4 nebst ...d5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. c3 Bg7 5. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5 mit ...Sc6. Spielt Weiß f4, kommt sofort ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. c3 Bg7 5. f4 {Weiß will: das Feld e5 kontrollieren und am Königsflügel Raum gewinnen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Sf3 ...c5. Auf e5 springt der Springer nach d5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Plan: ...c5 oder ...e5 mit ...Sc6. Spielt Weiß f4, kommt sofort ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. Bd3 Bg7 5. Ngf3 {Weiß will: entwickeln und rochieren.} 5... O-O {Plan: ...Sc6 oder ...c5, später ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. Bd3 Bg7 5. Ne2 {Weiß will: entwickeln, ohne den f-Bauern zu blockieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sc6 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nd2 g6 4. f4 {Weiß will: viel Raum mit drei Bauern im Zentrum.} 4... e5 {Warum: Greift das Zentrum sofort an, bevor Weiß sich entwickelt. Nach dxe5 dxe5 fxe5 greift ...Sg4 den Bauern e5 an. #e5Hebel Plan: Auf fxe5 schlägst du ...dxe5. Nach dxe5 dxe5 fxe5 greift ...Sg4 den Bauern e5 an. Auf Sgf3 nimmst du ...exf4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 6... e5 {Warum: Dein Königsinder-Hebel. Auf d5 spielst du später ...Sh5 und ...f5. #e5Hebel Plan: Auf d5 spielst du ...a5 und ...Sa6, der Springer kommt über c5. Auf dxe5 schlägst du ...dxe5. Auf 0-0 folgt ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bf4 {Weiß will: den Läufer aktiv aufstellen und e5 kontrollieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Qd2 {Weiß will: Lh6 und den Tausch deines Läufers g7.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen lange Rochade spielst du ...c6 und ...b5. Gegen Lh6 ...e5 oder ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bf4 Bg7 5. e5 {Weiß will: deinen Springer vertreiben.} 5... Nh5 {Warum: Greift den Läufer f4 an. Nach Le3 oder Lg5 folgt ...dxe5. #Läuferjagd Plan: Auf Lg3 tauschst du ...Sxg3 und hast zwei Läufer. Auf Lg5 ...dxe5 oder ...h6. Auf Dd2 ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bf4 Bg7 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Dd2 ...c5 oder ...Lg4. Gegen Lc4 Gabeltrick ...Sxe4 nebst ...d5. Gegen Ld3 ...Lg4 oder ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d6 5. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...Sc6, später ...e5. Das ist der Fianchetto-Königsinder.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Plan: Gegen Le3 oder Ld3 ...Sc6 und ...e5. Gegen Lc4 kommt der Gabeltrick ...Sxe4 nebst ...d5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. h3 Bg7 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Dd2 ...e5 oder ...c6 mit ...b5. Sonst ...Sc6 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 {Weiß will: einen ruhigen Aufbau, oft mit e4, Sf3, g3 und Lg2.} 1... Nf6 {Warum: Gegen seltene erste Züge spielst du deinen Aufbau: Sf6, g6, Lg7, 0-0 und d6. #Entwicklung} 2. e4 {Weiß will: doch noch das Zentrum mit e4.} 2... d6 {Warum: Deckt e5. Das ist dieselbe Stellung wie nach 1.e4 d6 2.d3 Sf6. #Zugumstellung Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.d3 Sf6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. a3 {Weiß will: das Feld b4 kontrollieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Weiß spielt sehr ruhig, also nimm dir das Zentrum: ...c5 und ...Sc6, später ...d5 oder ...d6 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. e3 g6 3. h3 Bg7 4. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Weiß spielt sehr ruhig, also nimm dir das Zentrum: ...c5 und ...Sc6, später ...d5 oder ...d6 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. e3 g6 3. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Weiß spielt sehr ruhig, also nimm dir das Zentrum: ...c5 und ...Sc6, später ...d5 oder ...d6 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. e3 g6 3. Be2 Bg7 4. Nd2 {Weiß will: entwickeln, ohne den c-Bauern zu blockieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Weiß spielt sehr ruhig, also nimm dir das Zentrum: ...c5 und ...Sc6, später ...d5 oder ...d6 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. e3 g6 3. Be2 Bg7 4. Bd2 {Weiß will: ruhig entwickeln.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Weiß spielt sehr ruhig, also nimm dir das Zentrum: ...c5 und ...Sc6, später ...d5 oder ...d6 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. e3 g6 3. Be2 Bg7 4. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Weiß spielt sehr ruhig, also nimm dir das Zentrum: ...c5 und ...Sc6, später ...d5 oder ...d6 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. Nf3 {Weiß will: entwickeln und schnell rochieren.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. e4 {Weiß will: einen Bauern ins Zentrum stellen.} 3... d6 {Warum: Deckt e5. Das ist dieselbe Stellung wie nach 1.e4 d6 2.Sf3 Sf6 3.d3 g6. #Zugumstellung Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Sf3 Sf6 3.d3 g6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. Nf3 g6 3. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Bg2 {Weiß will: den Läufer auf die lange Diagonale stellen und rochieren.} 4... O-O {Plan: ...d6, ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. Nf3 g6 3. Nbd2 {Weiß will: e4 vorbereiten.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. Nf3 g6 3. Nbd2 Bg7 4. e4 {Weiß will: das Zentrum mit e4 besetzen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d3 Nf6 2. Nf3 g6 3. Nbd2 Bg7 4. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...d6 oder ...d5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b4 {Weiß will: Raum am Damenflügel und den Läufer nach b2. Der Bauer b4 ist aber ungedeckt.} 1... Nf6 {Warum: Gegen seltene erste Züge spielst du deinen Aufbau: Sf6, g6, Lg7, 0-0 und d6. #Entwicklung} 2. Bb2 {Weiß will: mit dem Läufer auf deinen Königsflügel zielen.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2. Mit ...a5 fragst du den Bauern b4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b4 Nf6 2. Bb2 g6 3. e3 Bg7 4. c4 {Weiß will: Raum am Damenflügel und Kontrolle über d5.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2. Mit ...a5 fragst du den Bauern b4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b4 Nf6 2. Bb2 g6 3. c4 {Weiß will: Raum am Damenflügel und Kontrolle über d5.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 4... O-O {Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2. Mit ...a5 fragst du den Bauern b4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b4 Nf6 2. Bb2 g6 3. c4 Bg7 4. d4 {Weiß will: das Zentrum mit d4 besetzen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...Sc6 oder ...c6. Mit ...a5 fragst du den Bauern b4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b4 Nf6 2. Bb2 g6 3. c4 Bg7 4. Nc3 {Weiß will: den Springer zur Mitte entwickeln.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b4 Nf6 2. Bb2 g6 3. c4 Bg7 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2. Mit ...a5 fragst du den Bauern b4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b4 Nf6 2. Bb2 g6 3. Nf3 {Weiß will: entwickeln und schnell rochieren.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 4... O-O {Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2. Mit ...a5 fragst du den Bauern b4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. b4 Nf6 2. Bb2 g6 3. e4 {Weiß will: das Zentrum besetzen und den Springer f6 mit e5 vertreiben.} 3... Bg7 {Warum: Deckt den Springer f6 gegen den Läufer b2 und zielt selbst über die lange Diagonale. #Fianchetto} 4. e5 {Weiß will: den Springer vertreiben.} 4... Nd5 {Warum: Der Springer steht in der Mitte stark und greift b4 an. #Zentrum Plan: ...d6 greift e5 an. Der Springer d5 steht stark und zielt auf b4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. e3 Bg7 5. h4 {Weiß will: mit h4 und h5 deinen Königsflügel aufbrechen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen h5 greift ...c5 sofort im Zentrum an. Gegenangriff in der Mitte ist die Antwort auf den Flügelangriff.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qh5 {Weiß will: mit der Dame auf f7 zielen. Das ist zu früh.} 2... Nf6 {Warum: Entwickelt mit Tempo, denn der Springer greift die Dame an. #Entwicklung} 3. Qf3 {Weiß will: e4 decken und f7 anvisieren.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Bc4 {Weiß will: den Läufer auf f7 richten, den Punkt neben deinem König.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. d3 {Weiß will: e4 mit einem Bauern decken.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c6, ...Sbd7 und ...e5. Die frühe Dame wird später mit ...Lg4 gejagt.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qh5 Nf6 3. Qf3 g6 4. Bc4 Bg7 5. d4 {Weiß will: das Zentrum mit d4 besetzen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Auf e5 schlägst du ...dxe5. Sonst greift ...c5 den Bauern d4 an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qh5 Nf6 3. Qf3 g6 4. Bc4 Bg7 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Qh5 Nf6 3. Qh4 {Weiß will: die Dame wegziehen und e4 weiter im Blick behalten.} 3... e5 {Warum: Besetzt das Zentrum. Die weiße Dame steht weit weg und wird später gejagt. #Zentrum Plan: ...Le7, ...0-0 und ...Sc6. Du entwickelst, Weiß hat mit der Dame Zeit verloren.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. Nf3 g6 3. Bf4 Bg7 4. e3 d6 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 und ...e5, wie gegen den London-Aufbau. Mit ...Sh5 kannst du den Läufer f4 tauschen.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Nc3 g6 4. Bb5+ {Weiß will: dich zu einem Zug zwingen.} 4... c6 {Warum: Gegen Lb5+ spielst du ...c6. Der Läufer muss weg, später drückt ...b5 oder ...Da5. #Damenflügel Plan: Auf La4 oder Lc4 greift ...b5 den Läufer an. Danach ...Lg7 und ...0-0.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 oder ...Sc6, dann ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. h3 Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. h3 Bg7 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5, vorbereitet mit ...Sc6 oder ...Sbd7. Gegen Dd2 ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nc3 {Weiß will: entwickeln und sich zwischen d4 und e4 noch nicht festlegen.} 1... Nf6 {Warum: Gegen seltene erste Züge spielst du deinen Aufbau: Sf6, g6, Lg7, 0-0 und d6. #Entwicklung} 2. e4 {Weiß will: das Zentrum mit e4 besetzen.} 2... d6 {Warum: Deckt e5 und bringt dich in den Pirc. Das ist dieselbe Stellung wie nach 1.e4 d6 2.Sc3 Sf6. #Zugumstellung Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.Sc3 Sf6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nc3 Nf6 2. Nf3 {Weiß will: entwickeln und schnell rochieren.} 2... d5 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.Sf3 Sf6 2.Sc3 d5. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nc3 Nf6 2. d4 {Weiß will: das Zentrum mit d4. Das ist der Jobava- bzw. Veresov-Aufbau.} 2... d5 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.d4 Sf6 2.Sc3 d5. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Bf4 {Weiß will: den Läufer aktiv aufstellen und e5 kontrollieren.} 5... O-O {Plan: Gegen Dd2 ...c5 oder ...Lg4. Gegen Lc4 Gabeltrick ...Sxe4 nebst ...d5. Gegen Ld3 ...Lg4 oder ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Bf4 {Weiß will: den Läufer aktiv aufstellen und e5 kontrollieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...Sbd7 oder ...c5. Gegen e3 ist ...c5 gut.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. Qd2 {Weiß will: Lh6 und den Tausch deines Läufers g7, oft mit langer Rochade.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. O-O-O {Weiß will: lang rochieren und am Königsflügel stürmen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 öffnet Linien gegen den weißen König, auch nach Lh6 oder f3.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. Qd2 Bg7 5. Bh6 {Weiß will: deinen wichtigen Läufer g7 tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Nach Lxg7 schlägst du ...Kxg7. Sonst ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. Nc3 d5 4. Qd2 Bg7 5. f3 {Weiß will: e4 vorbereiten bzw. fest decken.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 gegen d4, egal ob Weiß lang rochiert oder Lh6 spielt.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. d5 {Weiß will: Raum gewinnen und den Springer später mit e4 und e5 jagen.} 2... g6 {Warum: Dein Königsinder-Aufbau. Weiß hat seinen Bauern früh festgelegt. #Fianchetto} 3. c4 {Weiß will: d5 stützen, das ist ein Königsinder mit früh festgelegtem Zentrum.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Nc3 {Weiß will: den Springer zur Mitte entwickeln.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, dann ...e6 oder ...c6 gegen d5. Du bist im Königsinder.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. d5 g6 3. Nc3 {Weiß will: den Springer zur Mitte entwickeln.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. e4 {Weiß will: das große Zentrum, wie im Königsinder.} 4... d6 {Warum: Stoppt e5. Du hast deinen Königsinder-Aufbau. #Zentrum Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.d4 Sf6 3.Sc3 g6 4.d5 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. d5 g6 3. Nc3 Bg7 4. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...c6. Auf Lxf6 schlägst du ...Lxf6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c4 {Weiß will: d5 kontrollieren, ein Aufbau wie im Englisch.} 2... Nf6 {Warum: Greift e4 an. #DruckE4} 3. Nc3 {Weiß will: e4 decken.} 3... c5 {Warum: Weiß hat d4 nicht gespielt. ...c5 nimmt ihm das Feld d4, dann folgen ...Sc6 und ...g6. #DruckD4 Plan: Dann folgen ...Sc6, ...g6 und ...Lg7. Gegen Sf3 auch ...e5 oder ...Lg4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c4 Nf6 3. d3 {Weiß will: e4 mit einem Bauern decken.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Nc3 {Weiß will: e4 decken und entwickeln.} 4... c5 {Warum: Weiß hat d4 nicht gespielt. ...c5 nimmt ihm das Feld d4. #DruckD4 Plan: ...Sc6 und ...Lg7. Gegen Sf3 ...Lg4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c4 Nf6 3. d3 g6 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... c5 {Warum: Weiß hat d4 nicht gespielt. ...c5 nimmt ihm das Feld d4. #DruckD4 Plan: ...Sc6 und ...0-0. Gegen Le3 greift ...Sg4 den Läufer an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c4 Nf6 3. d3 g6 4. Nf3 Bg7 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... c5 {Warum: Weiß hat d4 nicht gespielt. ...c5 nimmt ihm das Feld d4. #DruckD4 Plan: ...Sc6 und ...0-0, oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c4 Nf6 3. d3 g6 4. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5, dann ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c4 Nf6 3. d3 g6 4. h3 Bg7 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5, dann ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c4 Nf6 3. d3 g6 4. h3 Bg7 5. a3 {Weiß will: das Feld b4 kontrollieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d6 5. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... O-O {Plan: Gegen Dd2 greift ...Sg4 den Läufer e3 an. Sonst ...Sc6 oder ...Sbd7 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Be3 Bg7 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 oder ...Sc6, dann ...e5. Gegen Dd2 greift ...Sg4 den Läufer e3 an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Be3 Bg7 5. Ne2 {Weiß will: entwickeln, ohne den f-Bauern zu blockieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sc6 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Be3 Bg7 5. f3 {Weiß will: e4 vorbereiten bzw. fest decken.} 5... O-O {Plan: ...c6, ...Sbd7 und ...e5. Gegen Dd2 ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Be3 Bg7 5. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 5... O-O {Plan: ...e5, vorbereitet mit ...Sc6 oder ...Sbd7. Gegen Dd2 ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. g3 {Weiß will: den Läufer nach g2 stellen, das ist der Fianchetto-Aufbau.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Bg2 {Weiß will: den Läufer auf die lange Diagonale stellen und rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...Sc6 oder ...c5, später ...e5. Das ist der Fianchetto-Königsinder.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Bb5+ {Weiß will: dich zu einem Zug zwingen. Nach Lxd7 hätte er Figuren getauscht.} 2... c6 {Warum: Gegen Lb5+ ist ...c6 die einfache Regel: Der Läufer muss weg, und du hast Platz für die Dame. #Damenflügel Plan: Der Läufer muss weg. Nach La4 oder Lc4 folgen ...Sf6 und ...g6. Mit ...b5 kannst du den Läufer jagen.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O O-O 5. d3 {Weiß will: einen ruhigen Aufbau, e4 kann später kommen.} 5... d6 {Warum: Hält e5 unter Kontrolle und öffnet den Läufer c8. #Zentrum} 6. Nbd2 {Weiß will: e4 vorbereiten.} 6... e5 {Warum: Besetzt das Zentrum, solange Weiß nur ruhig aufbaut. #e5Hebel Plan: ...c5 oder ...Sc6, dazu ...Te8. Ein ruhiges Spiel.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O O-O 5. d3 d6 6. e4 {Weiß will: das Zentrum mit e4 besetzen.} 6... e5 {Warum: Ein Bauer im Zentrum, wie im Königsindischen Angriff spiegelverkehrt. #e5Hebel Plan: ...c5 oder ...Sc6, dazu ...Te8. Ein ruhiges Spiel.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O O-O 5. d3 d6 6. Nc3 {Weiß will: den Springer zur Mitte entwickeln.} 6... e5 {Warum: Besetzt das Zentrum, solange Weiß nur ruhig aufbaut. #e5Hebel Plan: ...c5 oder ...c6, dazu ...Te8.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Bb5+ {Weiß will: dich zu einem Zug zwingen.} 5... c6 {Warum: Gegen Lb5+ spielst du ...c6. Der Läufer muss zurück, und ...b5 oder ...Da5 bekommt Tempo. #Damenflügel Plan: Auf La4 jagst du den Läufer mit ...b5. Sonst ...0-0 und ...Lg4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Bg2 {Weiß will: den Läufer auf die lange Diagonale stellen und rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Sge2 ...e5, gegen Sf3 ...c5 oder ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bb5+ {Weiß will: dich zu einem Zug zwingen, bevor du g6 spielst.} 3... c6 {Warum: Gegen Lb5+ spielst du ...c6. Der Läufer muss weg, und nach La4 greift ...b5 ihn noch einmal an. #Damenflügel Plan: Auf La4 oder Lc4 ist e4 ungedeckt: ...Sxe4. Gegen Ld3 spielst du ...Sbd7 oder ...Lg4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. f3 {Weiß will: e4 vorbereiten, um mit großem Zentrum zu spielen.} 2... d5 {Warum: Verhindert e4. Kommt e4 trotzdem, nimmst du und f3 hat nur Löcher hinterlassen. #Zentrum} 3. e4 {Weiß will: einen Bauern opfern, um schnell zu entwickeln.} 3... dxe4 {Warum: Nimm den Bauern. #Zentrum} 4. Nc3 {Weiß will: ein Gambit, er gibt den Bauern für schnelle Entwicklung.} 4... exf3 {Warum: Nimm auch den zweiten Bauern. Weiß muss mit Sxf3 zurückschlagen und hat dann nur das Gambit-Spiel. #Zentrum Plan: Nach Sxf3 oder Dxf3 hast du einen Bauern mehr. Auf Dxf3 nimmst du auch d4 (...Dxd4). Auf Sxf3 folgen ...Lf5 oder ...g6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. f3 d5 3. e4 dxe4 4. fxe4 {Weiß will: das große Zentrum zurückhaben.} 4... e5 {Warum: Greift d4 an. Nach dxe5 tauschst du die Damen mit Schach, nach Sf3 nimmst du auf d4. #Zentrum Plan: Auf d5 schlägst du ...Sxe4. Auf dxe5 tauschst du die Damen mit Schach (...Dxd1+). Auf Sf3 nimmst du ...exd4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. f3 d5 3. Nc3 {Weiß will: e4 doch noch durchsetzen.} 3... c5 {Warum: Greift d4 an, bevor Weiß e4 spielen kann. #DruckD4 Plan: ...e6 oder ...Sc6. Spielt Weiß e4, nimmst du auf d4 (...cxd4).} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. f3 d5 3. Bg5 {Weiß will: den Springer f6 fesseln.} 3... c5 {Warum: Greift d4 an. Der Läufer g5 fehlt jetzt am Damenflügel. #DruckD4 Plan: Auf Lxf6 schlägst du ...gxf6: Du bekommst zwei Läufer und Druck auf d4. Sonst ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. f3 d5 3. e3 {Weiß will: d4 decken und erst dann e4.} 3... c5 {Warum: Greift d4 an. Der Läufer c1 steht hinter e3 eingesperrt. #DruckD4 Plan: ...Sc6 und ...g6. Auf dxc5 spielst du ...e5 mit großem Zentrum.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bg5 {Weiß will: den Springer fesseln, vergisst aber, e4 zu decken.} 3... Nxe4 {Warum: e4 ist nicht gedeckt, also nimm den Bauern. Der Läufer g5 kann e7 nicht schlagen, weil es gedeckt ist. #Zentrum Plan: Du hast einen Bauern mehr. Auf Lh4 jagt ...g5 den Läufer. Auf Sf3 schlägst du ...Sxg5. Auf Le3 folgen ...g6 und ...Lg7.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. Ng5 {Weiß will: f7 angreifen, vergisst aber, dass dein Springer e4 auf g5 schlagen kann.} 4... Nxg5 {Warum: Schlag den Springer, er ist ungedeckt. Du hast eine Figur mehr. #Entwicklung Plan: Du hast eine Figur mehr. Auf Lxf7+ schlägst du ...Sxf7. Gegen Dh5 hilft ...Se6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O O-O 5. d4 {Weiß will: das Zentrum mit d4 besetzen.} 5... d6 {Warum: Hält e5 unter Kontrolle und öffnet den Läufer c8. #Zentrum} 6. c4 {Weiß will: Raum am Damenflügel und Kontrolle über d5.} 6... Nbd7 *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O O-O 5. d4 d6 6. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 6... Nbd7 {Warum: Bereitet ...e5 vor, wie gegen den London-Aufbau. #e5Hebel Plan: ...e5, notfalls vorher ...Te8. Gegen Lg5 fragt ...h6 den Läufer.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O O-O 5. d4 d6 6. Re1 {Weiß will: den Turm auf die e-Linie stellen.} 6... Nbd7 {Warum: Bereitet ...e5 vor, wie gegen den London-Aufbau. #e5Hebel Plan: ...e5. Spielt Weiß e4, kommt ...e5 sofort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O O-O 5. d4 d6 6. b3 {Weiß will: den Läufer nach b2 stellen.} 6... c5 {Warum: Greift d4 an, bevor der Läufer b2 ihn deckt. #DruckD4 Plan: Nach Lb2 tauschst du ...cxd4, dann ...Sc6 und ...Lf5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. d5 {Weiß will: Raum gewinnen und e5 vorbereiten.} 5... O-O {Plan: ...c6 greift d5 an, dann ...Sbd7. Weiß hat seinen Bauern früh festgelegt.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. f3 {Weiß will: e4 vorbereiten bzw. fest decken.} 4... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.d4 Sf6 3.f3 g6 4.Ld3 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Bc2 {Weiß will: den Läufer behalten und d4 vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5, dazu ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bd3 g6 4. c3 Bg7 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bd3 g6 4. O-O {Weiß will: den König in Sicherheit bringen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Re1 {Weiß will: den Turm auf die e-Linie stellen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5. Auf e5 schlägst du ...dxe5. Auf Lc4 geht ...Sxe4 Txe4 d5 mit Gabel gegen Turm und Läufer.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bd3 g6 4. O-O Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Plan: ...c5 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bd3 g6 4. O-O Bg7 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5, dazu ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d6 5. Bf4 {Weiß will: den Läufer aktiv aufstellen und e5 kontrollieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...Sh5 gegen den Läufer f4. Gegen e4 ...Lg4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. Nf3 {Weiß will: entwickeln und schnell rochieren.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...h6 oder ...Sbd7 und ...e5. Auf Lxf6 schlägst du ...Lxf6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Nf3 Bg7 4. Bf4 {Weiß will: den Läufer aktiv aufstellen und e5 kontrollieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...Sbd7 und ...e5, wie gegen den London-Aufbau.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Nf3 Bg7 4. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...Sbd7 und ...e5, wie gegen den London-Aufbau.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Nf3 Bg7 4. Nbd2 {Weiß will: e4 vorbereiten.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5. Gegen e4 ...d6 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...Sbd7 und ...e5 oder ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. e3 Bg7 4. Bd3 {Weiß will: den Läufer auf deinen König richten und rochieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...c5 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. e3 Bg7 4. f4 {Weiß will: das Feld e5 kontrollieren und am Königsflügel Raum gewinnen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...c5, dann ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Bxf6 {Weiß will: den Springer abtauschen und deine Bauern stören.} 4... Bxf6 {Warum: Mit dem Läufer zurückschlagen. Du hast zwei Läufer und deine Bauern bleiben heil. #Läuferpaar Plan: Du hast zwei Läufer: ...d6, ...0-0 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Bg5 Bg7 4. Nd2 {Weiß will: entwickeln, ohne den c-Bauern zu blockieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen e4 ...d6 oder ...d5, danach ...Sc6 und ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Bg5 Bg7 4. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...h6 oder ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Bg5 Bg7 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... O-O {Plan: ...d6 und ...h6 oder ...Sbd7 und ...e5. Auf Lxf6 schlägst du ...Lxf6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Bf4 {Weiß will: den Läufer aktiv aufstellen und e5 kontrollieren.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 4... O-O {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.d4 Sf6 2.Lf4 g6 3.e3 Lg7 4.c3 0-0. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Bf4 Bg7 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... O-O {Plan: ...d6, ...Sbd7 und ...e5, wie gegen den London-Aufbau.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c3 g6 3. Bf4 Bg7 4. Nd2 {Weiß will: entwickeln, ohne den c-Bauern zu blockieren.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6, ...Sbd7 und ...e5, wie gegen den London-Aufbau.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. h3 {Weiß will: Lg4 verhindern.} 2... Nf6 {Warum: Greift e4 an. #DruckE4} 3. Nc3 {Weiß will: e4 decken und entwickeln.} 3... c5 {Warum: Weiß hat d4 nicht gespielt. ...c5 nimmt ihm das Feld d4, dann folgen ...Sc6 und ...g6. #DruckD4 Plan: Nach Sf3 folgen ...Sc6, ...g6 und ...Lg7.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. h3 Nf6 3. d3 {Weiß will: e4 mit einem Bauern decken.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. h3 Nf6 3. d3 g6 4. Nf3 Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. h3 Nf6 3. d3 g6 4. Nf3 Bg7 5. Nc3 {Weiß will: e4 decken und entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. h3 Nf6 3. d3 g6 4. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Qf3 {Weiß will: mit der Dame e4 decken und f7 anvisieren.} 5... O-O {Plan: ...Sbd7 und ...e5. Die Dame auf f3 steht im Weg.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. h3 Nf6 3. d3 g6 4. c3 Bg7 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Plan: ...c5 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. h3 Nf6 3. d3 g6 4. c3 Bg7 5. g4 {Weiß will: mit Bauern gegen deinen Königsflügel stürmen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5 und ...Sbd7. Die vorgeschobenen Bauern g4 und h3 lassen Löcher.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 {Weiß will: d4 vorbereiten, damit c3 den Bauern stützt.} 2... Nf6 {Warum: Greift e4 an. #DruckE4} 3. d3 {Weiß will: e4 mit einem Bauern decken.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. h3 {Weiß will: ...Lg4 und ...Sg4 verhindern.} 4... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.h3 Sf6 3.d3 g6 4.c3 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. d3 g6 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. d3 g6 4. Nf3 Bg7 5. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. d3 g6 4. Nf3 Bg7 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5 und ...Sc6. Gegen Dd2 greift ...Sg4 den Läufer e3 an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. d3 g6 4. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. d3 g6 4. Bg5 Bg7 5. Bxf6 {Weiß will: den Springer abtauschen und deine Bauern stören.} 5... Bxf6 {Warum: Mit dem Läufer zurückschlagen. Du hast zwei Läufer und deine Bauern bleiben heil. #Läuferpaar Plan: Du hast zwei Läufer: ...e5 und ...0-0, gegen Sf3 auch ...c5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. d3 g6 4. Bg5 Bg7 5. Nd2 {Weiß will: entwickeln, ohne den c-Bauern zu blockieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...h6, dazu ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Nf3 {Weiß will: entwickeln und schnell rochieren.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5. Auf e5 schlägst du ...dxe5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Nf3 g6 4. Be2 Bg7 5. d3 {Weiß will: e4 mit einem Bauern decken.} 5... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Nf3 g6 4. d4 {Weiß will: das große Zentrum, vergisst aber, e4 zu decken.} 4... Nxe4 {Warum: e4 ist ungedeckt, also nimm den Bauern. #Zentrum Plan: Du hast einen Bauern mehr. Gegen Ld3 oder Lc4 geht der Springer nach f6 zurück. Auf d5 spielst du ...c6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Nf3 g6 4. d3 {Weiß will: e4 mit einem Bauern decken.} 4... Bg7 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.e4 d6 2.c3 Sf6 3.d3 g6 4.Sf3 Lg7. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Bd3 {Weiß will: e4 mit dem Läufer decken.} 3... e5 {Warum: Ein Bauer im Zentrum. Weiß hat noch nicht d4 gespielt. #Zentrum Plan: Gegen Lc2 oder h3 nimmst du dir mit ...d5 das Zentrum. Gegen De2 ...Lg4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Qc2 {Weiß will: e4 mit der Dame decken.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. d4 {Weiß will: das Zentrum mit d4 besetzen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5. Gegen f4 sofort ...c5 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Qc2 g6 4. d4 Bg7 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 greift d4 an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Qc2 g6 4. d4 Bg7 5. f4 {Weiß will: das Feld e5 kontrollieren und am Königsflügel Raum gewinnen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Sf3 ...c5. Auf e5 springt der Springer nach d5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. c3 Nf6 3. Qc2 g6 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. d4 {Weiß will: das Zentrum mit d4 besetzen.} 5... O-O {Plan: ...c5 greift d4 an.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Bg5 {Weiß will: den Springer f6 fesseln, bevor Sc3 kommt.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. Nc3 {Weiß will: den Springer zur Mitte entwickeln.} 4... O-O {Plan: Gegen e3 ...c5. Gegen Sf3 oder e4 ...d6, dann bist du im Königsinder.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Bg5 Bg7 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... d6 {Warum: Hält e5 unter Kontrolle und öffnet den Läufer c8. #Zentrum} 5. Nc3 {Weiß will: den Springer zur Mitte entwickeln.} 5... h6 {Plan: Zugumstellung: Das ist dieselbe Stellung wie nach 1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.Sf3 d6 5.Lg5 h6. Spiel weiter wie dort.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Bg5 Bg7 4. Nf3 d6 5. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 5... h6 {Warum: Fragt den Läufer. Nach Lh4 kann ...g5 und ...Sh5 ihn tauschen. #Läuferjagd Plan: Auf Lh4 spielst du ...c5 oder ...g5 nebst ...Sh5. Auf Lxf6 schlägst du ...Lxf6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Bg5 Bg7 4. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...h6 und ...d6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. c4 g6 3. Bg5 Bg7 4. Bxf6 {Weiß will: den Springer abtauschen und deine Bauern stören.} 4... Bxf6 {Warum: Mit dem Läufer zurückschlagen. Du hast zwei Läufer und deine Bauern bleiben heil. #Läuferpaar Plan: ...c5 greift d4 an. Gegen e4 ist ...c5 besonders stark.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Nc3 g6 4. e5 {Weiß will: deinen Springer vertreiben.} 4... dxe5 {Warum: Nimm den Bauern. Bei frühem e5 gilt immer: ...dxe5. #Zentrum} 5. Nxe5 {Weiß will: den Springer in der Mitte aufstellen.} 5... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 6. d4 {Weiß will: das Zentrum mit d4 besetzen.} 6... O-O *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Nc3 g6 4. e5 dxe5 5. Nxe5 Bg7 6. Bc4 {Weiß will: den Läufer auf f7 richten, den Punkt neben deinem König.} 6... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sfd7 oder ...c5 greift den Springer e5 an. Achte auf f7: Läufer c4 und Springer e5 zielen beide dorthin.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. b3 {Weiß will: den Läufer nach b2 stellen.} 2... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 3. Bb2 {Weiß will: mit dem Läufer auf deinen Königsflügel zielen.} 3... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 4. e3 {Weiß will: den Läufer f1 freimachen und d4 stützen.} 4... O-O {Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2.} *
+
+[Event "Nebenlinien 2026-12"]
+1. Nf3 Nf6 2. b3 g6 3. Bb2 Bg7 4. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 4... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...d6 und ...e5: Der Bauer e5 sperrt die lange Diagonale des Läufers b2.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. h4 {Weiß will: mit h4 und h5 deinen Königsflügel sofort angreifen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be2 {Weiß will: h5 vorbereiten.} 5... c5 {Plan: Auf dxc5 holt ...Da5 den Bauern zurück. Auf d5 rochierst du. Auf h5 nimmst du ...cxd4.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. h4 Bg7 5. h5 {Weiß will: die h-Linie öffnen.} 5... Nxh5 {Warum: Nimm den Bauern. Der Springer ist durch g6 gedeckt: Nach Txh5 schlägst du ...gxh5 und hast einen Turm für einen Springer. #Königssicherheit Plan: Auf Txh5 schlägst du ...gxh5. Auf Le2 oder g4 geht der Springer zurück nach f6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Bg5 {Weiß will: den Springer f6 fesseln oder abtauschen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...h6. Gegen Dd2 sofort ...c5, denn dann scheitert ...h6 an Lxh6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Bg5 Bg7 5. Bxf6 {Weiß will: den Springer abtauschen und deine Bauern stören.} 5... Bxf6 {Warum: Mit dem Läufer zurückschlagen. Du hast zwei Läufer und deine Bauern bleiben heil. #Läuferpaar Plan: Du hast zwei Läufer: ...0-0, dann ...c5 oder ...e5.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Bg5 Bg7 5. c3 {Weiß will: d4 stützen und einen ruhigen Aufbau.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 fragt den Läufer, dann ...c5 oder ...Sc6.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Bg5 Bg7 5. Qd2 {Weiß will: Lh6 und den Tausch deines Läufers g7.} 5... c5 {Warum: Greift d4 sofort an. Gegen Dd2 ist ...h6 schlecht, weil Lxh6 den Bauern nimmt. #DruckD4 Plan: Auf d5 oder dxc5 nimmst du den Bauern e4 (...Sxe4). Auf c3 folgen ...Sc6 und ...0-0.} *
+
+[Event "Nebenlinien 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. Nc3 {Weiß will: den Springer e4 tauschen, um schneller zu entwickeln.} 4... Nxc3 {Warum: Tausch den Springer. Du behältst den Mehrbauern. #Entwicklung Plan: Du hast einen Bauern mehr: ...e6 oder ...g6 und ...Lg7, dann ...0-0.} *
+
+[Event "Nebenlinien 2026-12"]
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 d6 5. Be2 O-O {Plan: ...Sbd7 und ...e5, wie gegen den London-Aufbau. Mit ...Sh5 kannst du den Läufer f4 tauschen.} *
+

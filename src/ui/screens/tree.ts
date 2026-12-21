@@ -3,9 +3,10 @@ import { app } from '../../app';
 import type { RepLine } from '../../core/repertoire';
 import { cardIndices } from '../../core/session';
 import { cardId, isMastered } from '../../core/scheduler';
-import { esc, pct, sheet } from '../dom';
+import { esc, sheet } from '../dom';
 import { icon } from '../icons';
 import * as C from '../coach';
+import { lineFrequency } from '../../core/explorer';
 
 interface TNode { san: string; ply: number; fenAfter: string; children: TNode[]; lines: RepLine[] }
 
@@ -21,6 +22,15 @@ function buildTrie(lines: RepLine[]): TNode {
       n = k;
     });
   }
+  // Häufigste Züge zuerst (nach Partien deiner Stufe)
+  const freq = new Map<RepLine, number>();
+  const f = (l: RepLine) => { let v = freq.get(l); if (v === undefined) { v = lineFrequency(l.sans, l.fens, app.explorer, app.bucket, app.rep.color); freq.set(l, v); } return v; };
+  const sortRec = (n: TNode) => {
+    const w = new Map(n.children.map((c) => [c, c.lines.reduce((a, l) => a + f(l), 0)] as const));
+    n.children.sort((a, b) => w.get(b)! - w.get(a)!);
+    n.children.forEach(sortRec);
+  };
+  if (app.explorer) sortRec(root);
   return root;
 }
 
@@ -45,10 +55,10 @@ function renderNode(n: TNode, depth: number): string {
   const row = `<button class="tn-row" data-id="${id}">
       <span class="tn-moves">${esc(movesTxt)}</span>
       ${name ? `<span class="tn-name">${C.txt(name.name)}</span>` : ''}
-      <span class="tn-prog" title="${p.learned}/${p.total} gelernt"><i class="l" style="width:${pct(p.learned, p.total)}%"></i><i class="m" style="width:${pct(p.mastered, p.total)}%"></i></span>
+      <span class="tn-count ${p.learned === p.total ? 'full' : ''}" title="${p.learned} von ${p.total} Zügen gelernt">${p.learned}/${p.total}</span>
     </button>`;
   if (!cur.children.length) return `<li class="tn leaf">${row}</li>`;
-  return `<li class="tn"><details ${depth < 2 ? 'open' : ''}><summary>${row}</summary><ul>${cur.children.map((c) => renderNode(c, depth + 1)).join('')}</ul></details></li>`;
+  return `<li class="tn"><details ${depth < 1 ? 'open' : ''}><summary>${row}</summary><ul>${cur.children.map((c) => renderNode(c, depth + 1)).join('')}</ul></details></li>`;
 }
 
 export function treeScreen(root: HTMLElement, go: (to: string) => void, drillMode = false) {
@@ -58,8 +68,8 @@ export function treeScreen(root: HTMLElement, go: (to: string) => void, drillMod
   root.innerHTML = `
     <div class="page">
       <header class="hero small"><div>
-        <h1>${drillMode ? 'Drill' : 'Repertoire'}</h1>
-        <p>${drillMode ? 'Wähle eine Linie oder einen ganzen Zweig. Du spielst ihn am Stück, so oft du willst, ohne Zeitplan.' : `${rep.lines.length} Linien mit ${all.total} Zügen für dich. Tippe auf eine Zeile, um sie zu lernen oder zu üben.`}</p>
+        <h1>${drillMode ? 'Drill' : 'Alle Linien'}</h1>
+        <p>${drillMode ? 'Wähle einen gelernten Zweig. Du spielst ihn am Stück, so oft du willst.' : `${rep.lines.length} Linien, ${all.learned} von ${all.total} Zügen gelernt. Häufigste Züge stehen oben.`}</p>
       </div></header>
       <ul class="tree">${trie.children.map((c) => renderNode(c, 0)).join('')}</ul>
     </div>`;
@@ -71,14 +81,19 @@ export function treeScreen(root: HTMLElement, go: (to: string) => void, drillMod
       const plen = decodeURIComponent(b.dataset.id!).split('.').filter(Boolean).length;
       const name = app.nameOf(lines.length === 1 ? lines[0].fens : lines[0].fens.slice(0, plen + 1));
       const p = progressOf(lines);
-      const details = b.closest('details');
+      // Nur Zeilen mit Unterzweigen können auf-/zuklappen (sonst träfe es den Elternzweig)
+      const details = b.parentElement?.tagName === 'SUMMARY' ? b.closest('details') : null;
+      const unlearned = p.learned < p.total;
       sheet(`
         <h2>${name ? C.txt(name.name) : 'Variante'}</h2>
         <p class="muted">${esc(formatLine(lines.length === 1 ? lines[0].sans : lines[0].sans.slice(0, plen), C.n()))}${lines.length > 1 ? ` · ${lines.length} Linien in diesem Zweig` : ''}</p>
         <p>${p.learned} von ${p.total} Zügen gelernt, ${p.mastered} sitzen sicher (seit 7 Tagen und länger richtig).</p>
         <div class="stack-btns">
-          <button class="btn primary" id="a-drill">${icon('repeat')}<span>Drill</span></button>
-          <button class="btn" id="a-learn">${icon('learn')}<span>${p.learned < p.total ? 'Neu lernen' : 'Noch einmal zeigen'}</span></button>
+          ${unlearned
+            ? `<button class="btn primary" id="a-learn">${icon('learn')}<span>Lernen</span></button>
+               <button class="btn" id="a-drill">${icon('repeat')}<span>Drill${p.learned ? ' (nur Gelerntes)' : ''}</span></button>`
+            : `<button class="btn primary" id="a-drill">${icon('repeat')}<span>Drill</span></button>
+               <button class="btn" id="a-learn">${icon('learn')}<span>Noch einmal zeigen</span></button>`}
           ${details ? `<button class="btn ghost" id="a-toggle">${icon('down')}<span>${details.open ? 'Unterzweige ausblenden' : 'Unterzweige zeigen'}</span></button>` : ''}
         </div>`, (el, close) => {
         (el.querySelector('#a-drill') as HTMLElement).onclick = () => { close(); go(`#/drill/${b.dataset.id}`); };
