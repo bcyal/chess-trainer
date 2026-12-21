@@ -1,7 +1,7 @@
 import { notationHelp } from '../help';
 import { app } from '../../app';
 import { pickOpponentMove, type SparringMode } from '../../core/opponent';
-import { normFen } from '../../core/fen';
+import { fullFen, normFen } from '../../core/fen';
 import { cardId } from '../../core/scheduler';
 import { knownMistake, ruleHints, threats } from '../../core/analysis';
 import { detectStructure, GENERAL_RULE } from '../../core/structures';
@@ -17,11 +17,30 @@ import * as C from '../coach';
 import { Chess } from 'chess.js';
 
 const MODES: { id: SparringMode; name: string; text: string }[] = [
-  { id: 'rep', name: 'Nur meine Linien', text: 'Empfohlen. Weiß bleibt in deinen Linien und wählt so oft wie echte Spieler.' },
+  { id: 'rep', name: 'Nur meine Linien', text: 'Empfohlen. Weiß bleibt in deinen Linien, zuerst in denen, die du schon gelernt hast. Neue Züge werden nur gezeigt.' },
   { id: 'realistic', name: 'Realistisch', text: 'Weiß zieht wie echte Spieler deiner Stufe, auch seltene Züge, für die du noch keine Linie hast.' },
   { id: 'broad', name: 'Breit', text: 'Jeder Zug, den mindestens 1 % spielen, kommt gleich oft. Auch Seltenes.' },
   { id: 'weak', name: 'Schwächen', text: 'Weiß steuert die Stellungen an, in denen du oft danebenliegst.' },
 ];
+
+/** Bewertung in Worten aus deiner Sicht; cp aus Sicht von Weiß. */
+function evalSentence(cpWhite: number): string {
+  const mate = Math.abs(cpWhite) >= 50000;
+  const num = (Math.abs(cpWhite) / 100).toFixed(1).replace('.', ',');
+  const mineCp = app.rep.color === 'w' ? cpWhite : -cpWhite;
+  const who = mineCp >= 0 ? 'Du stehst' : 'Weiß steht';
+  const a = Math.abs(mineCp);
+  return mate ? (mineCp > 0 ? 'Du kannst mattsetzen.' : 'Weiß kann mattsetzen.')
+    : a < 50 ? 'Die Stellung ist ausgeglichen.' : a < 150 ? `${who} etwas besser (${num}).` : a < 400 ? `${who} klar besser (${num}).` : `${who} auf Gewinn (${num}).`;
+}
+
+const LENGTHS: { id: 'opening' | 'full'; name: string; text: string }[] = [
+  { id: 'opening', name: 'Nur Eröffnung', text: 'Empfohlen. Endet 5 Züge nach deinem Repertoire, dann siehst du, wo du gut standst und wo es gekippt ist.' },
+  { id: 'full', name: 'Ganze Partie', text: 'Spiel bis zum Matt oder Remis. Beenden kannst du jederzeit.' },
+];
+
+/** Wie viele Halbzüge nach dem Repertoire „Nur Eröffnung“ noch weiterspielt */
+const OPENING_EXTRA_PLIES = 10;
 
 export function bandText(r: number) { const b = app.bucket; return `${b}–${b + 199}`; }
 
@@ -30,11 +49,16 @@ export function sparringSetup(root: HTMLElement, go: (to: string) => void) {
   const hasData = !!app.explorer;
   root.innerHTML = `
     <div class="page">
-      <header class="hero small"><div><h1>Sparring</h1><p>Ganze Partie ab Zug 1. Nach deinem Repertoire übernimmt der Computer.</p></div></header>
+      <header class="hero small"><div><h1>Sparring</h1><p>Teste dein Gelerntes in einer Partie ab Zug 1. Nach deinem Repertoire übernimmt der Computer.</p></div></header>
       <section class="card">
         <h2>Gegner</h2>
         <div class="seg grid2" role="radiogroup" id="sp-mode">${MODES.map((m) => `<button role="radio" aria-checked="${m.id === s.sparringMode}" data-m="${m.id}">${m.name}</button>`).join('')}</div>
         <p class="muted" id="sp-mtext">${esc(MODES.find((m) => m.id === s.sparringMode)!.text)}</p>
+      </section>
+      <section class="card">
+        <h2>Länge</h2>
+        <div class="seg" role="radiogroup" id="sp-len">${LENGTHS.map((l) => `<button role="radio" aria-checked="${l.id === s.sparringLength}" data-l="${l.id}">${l.name}</button>`).join('')}</div>
+        <p class="muted" id="sp-ltext">${esc(LENGTHS.find((l) => l.id === s.sparringLength)!.text)}</p>
       </section>
       <button class="btn primary xl" id="sp-go">${icon('play')}<span>Partie starten</span></button>
       <section class="card row-card">
@@ -47,6 +71,11 @@ export function sparringSetup(root: HTMLElement, go: (to: string) => void) {
     await app.saveSettings({ sparringMode: b.dataset.m as SparringMode });
     root.querySelectorAll('#sp-mode button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     root.querySelector('#sp-mtext')!.textContent = MODES.find((m) => m.id === b.dataset.m)!.text;
+  }));
+  root.querySelectorAll<HTMLButtonElement>('#sp-len button').forEach((b) => (b.onclick = async () => {
+    await app.saveSettings({ sparringLength: b.dataset.l as 'opening' | 'full' });
+    root.querySelectorAll('#sp-len button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    root.querySelector('#sp-ltext')!.textContent = LENGTHS.find((l) => l.id === b.dataset.l)!.text;
   }));
   (root.querySelector('#sp-set') as HTMLElement).onclick = () => go('#/settings');
   (root.querySelector('#sp-go') as HTMLElement).onclick = () => go('#/sparring/play');
@@ -158,6 +187,11 @@ export class Sparring {
         this.finish(res);
         return;
       }
+      if (!this.inBook && app.settings.sparringLength === 'opening' && this.bookUntil !== null
+        && this.sans.length - this.bookUntil >= OPENING_EXTRA_PLIES && chess.turn() !== my) {
+        this.finish('Eröffnung geschafft');
+        return;
+      }
       const fen = normFen(chess.fen());
       const ply = this.sans.length;
 
@@ -166,7 +200,7 @@ export class Sparring {
         await sleep(app.settings.autoplayMs + 150);
         if (!this.alive) return;
         if (this.inBook) {
-          const choice = pickOpponentMove(fen, rep, app.explorer, app.bucket, app.settings.sparringMode, (f) => this.weak.get(cardId(rep.id, f)) ?? 0);
+          const choice = pickOpponentMove(fen, rep, app.explorer, app.bucket, app.settings.sparringMode, (f) => this.weak.get(cardId(rep.id, f)) ?? 0, Math.random, (f) => !!app.card(f));
           if (!choice) { this.leaveBook('end'); continue; }
           this.push(choice.san);
           this.score();
@@ -269,6 +303,8 @@ export class Sparring {
   }
 
   private lastVerdict = '';
+  /** Bewertete eigene Züge nach dem Buch (für die Auswertung am Ende) */
+  private freeLog: { ply: number; san: string; uci: string; b: string; best: string; bestUci: string }[] = [];
   private evalGen = 0;
   private evalWords = 'Die Stellung ist ausgeglichen.';
 
@@ -326,11 +362,7 @@ export class Sparring {
     const lab = bar.querySelector('span') as HTMLElement;
     lab.textContent = num;
     lab.className = cpWhite >= 0 ? 'w' : 'b';
-    const mineCp = app.rep.color === 'w' ? cpWhite : -cpWhite;
-    const who = mineCp >= 0 ? 'Du stehst' : 'Weiß steht';
-    const a = Math.abs(mineCp);
-    this.evalWords = mate ? (mineCp > 0 ? 'Du kannst mattsetzen.' : 'Weiß droht Matt.')
-      : a < 50 ? 'Die Stellung ist ausgeglichen.' : a < 150 ? `${who} etwas besser (${num}).` : a < 400 ? `${who} klar besser (${num}).` : `${who} auf Gewinn (${num}).`;
+    this.evalWords = evalSentence(cpWhite);
     bar.title = this.evalWords;
   }
   /** Dasselbe als eine Zeile, sobald Weiß geantwortet hat. */
@@ -396,6 +428,8 @@ export class Sparring {
     const why = lvl.bad ? ruleHints(fullBefore, uci).slice(0, 1).map((h) => `<p>${esc(h)}</p>`).join('') : '';
     this.lastSlim = C.slimLine(lvl.cls, lvl.ic, `<b>${esc(C.moveLabel(ply, san))}</b> · ${lvl.b}${better ? ` · besser ${esc(C.moveLabel(ply, bestSan))}` : ''}`);
     this.lastVerdict = `<div class="cc ${lvl.cls}"><div class="cc-ic">${icon(lvl.ic)}</div><div class="cc-b">${head(`<span class="badge ${lvl.bad ? 'bad' : lvl.cls === 'good' ? 'good' : ''}">${lvl.b}</span>`)}${better}${why}<p class="muted">${stand}</p></div></div>`;
+    const showBest = best.uci !== uci && loss >= 40 && !!bestSan;
+    this.freeLog.push({ ply, san, uci, b: lvl.b, best: showBest ? bestSan : '', bestUci: showBest ? best.uci : '' });
     if (lvl.bad) { this.board.flash('bad'); sound.bad(); }
     if (!lvl.bad) {
       if (lvl.b === 'Ungenau') this.after.inacc++; else this.after.good++;
@@ -410,6 +444,7 @@ export class Sparring {
       undo.onclick = () => {
         this.lastVerdict = ''; this.lastSlim = '';
         if (lvl.b === 'Fehler') this.after.mistake--; else this.after.blunder--;
+        this.freeLog.pop();
         done(true);
       };
       on.onclick = () => done(false);
@@ -450,6 +485,55 @@ export class Sparring {
     }
   }
 
+  /** Was nach dem Buch nicht gut war, mit besserem Zug */
+  private badMoves() { return this.freeLog.filter((x) => x.b !== 'Bester Zug' && x.b !== 'Guter Zug').slice(0, 6); }
+
+  private reviewList(tappable = false): string {
+    const bad = this.badMoves();
+    if (!bad.length) return this.freeLog.length ? '<p>Nach dem Repertoire hast du keinen Fehler gemacht.</p>' : '';
+    const item = (x: (typeof bad)[number]) => `<b>${esc(C.moveLabel(x.ply, x.san))}</b>: ${esc(x.b)}${x.best ? `, besser <b>${esc(C.moveLabel(x.ply, x.best))}</b>` : ''}`;
+    if (tappable) {
+      return `<div class="rv-list">${bad.map((x, i) => `<button class="rv-item" type="button" data-k="${i}">${item(x)}</button>`).join('')}</div>`;
+    }
+    return `<p>Hier ist es gekippt:</p><ul class="plan-list">${bad.map((x) => `<li>${item(x)}</li>`).join('')}</ul>`;
+  }
+
+  /** Stellung vor einem Fehler zeigen: rot = gespielt, grün = besser. */
+  private showMistake(k: number) {
+    const x = this.badMoves()[k];
+    if (!x) return;
+    const hist = this.board.chess.history({ verbose: true });
+    const c = new Chess(fullFen(app.rep.rootFen));
+    for (const m of hist.slice(0, x.ply)) c.move(m.san);
+    const last = hist[x.ply - 1];
+    this.board.peek(c.fen(), last ? [last.from, last.to] : undefined);
+    this.board.cg.setAutoShapes([
+      { orig: x.uci.slice(0, 2) as never, dest: x.uci.slice(2, 4) as never, brush: 'bad' },
+      ...(x.bestUci ? [{ orig: x.bestUci.slice(0, 2) as never, dest: x.bestUci.slice(2, 4) as never, brush: 'good' }] : []),
+    ]);
+    const chips = this.$('#s-moves');
+    chips.querySelectorAll('.chip.peek').forEach((e) => e.classList.remove('peek'));
+    const chip = chips.querySelector<HTMLElement>(`.chip[data-i="${x.ply - 1}"]`);
+    chip?.classList.add('peek');
+    if (chip) C.centerChip(chips, '.chip.peek');
+    this.root.querySelectorAll('.rv-item').forEach((e, i) => e.classList.toggle('on', i === k));
+  }
+
+  /** Nach dem Ende: Brett bleibt, Züge antippen zum Nachspielen. */
+  private reviewMode(done: () => void) {
+    const hasBad = this.badMoves().length > 0;
+    this.coach(C.slimLine('book', 'compass', hasBad
+      ? '<b>Partie ansehen:</b> Tippe auf einen Fehler. Rot = dein Zug, grün = besser. Oder tippe auf einen Zug in der Leiste.'
+      : '<b>Partie ansehen:</b> Tippe auf einen Zug in der Leiste. Der Balken zeigt, wie die Stellung da war.') + this.reviewList(true));
+    this.root.querySelectorAll<HTMLElement>('.rv-item').forEach((b) => (b.onclick = () => this.showMistake(Number(b.dataset.k))));
+    const prevUnpeek = this.board.onUnpeek;
+    this.board.onUnpeek = () => { prevUnpeek?.(); this.root.querySelectorAll('.rv-item.on').forEach((e) => e.classList.remove('on')); };
+    const end = this.$('#s-end');
+    end.classList.remove('hidden');
+    end.innerHTML = `${icon('check')}<span>Fertig</span>`;
+    end.onclick = done;
+  }
+
   private openingSummary(): string {
     const until = `Repertoire bis Zug ${Math.max(1, Math.ceil((this.bookUntil ?? this.sans.length) / 2))}.`;
     const neu = this.shown === 1 ? '1 Zug war neu für dich' : `${this.shown} Züge waren neu für dich`;
@@ -470,15 +554,18 @@ export class Sparring {
       <h2>${esc(result)}</h2>
       <p>${this.openingSummary()}</p>
       ${this.bookUntil !== null ? `<p>Danach: ${[this.after.good ? `${this.after.good}× gut` : '', this.after.inacc ? `${this.after.inacc}× ungenau` : '', this.after.mistake ? `${this.after.mistake}× Fehler` : '', this.after.blunder ? `${this.after.blunder}× grober Fehler` : ''].filter(Boolean).join(', ') || 'keine Züge bewertet'}.</p>` : ''}
+      ${this.liveCp !== null && this.bookUntil !== null ? `<p>Stellung am Ende: <b>${esc(evalSentence(this.liveCp))}</b></p>` : ''}
+      ${this.reviewList()}
       ${this.levelMsg ? `<p class="note good">${esc(this.levelMsg)}</p>` : ''}
       ${dev ? `<div class="card inset" id="dev">
         <p>Weiß spielte <b>${esc(C.moveLabel(devPly, dev.san))}</b>${dev.share ? ` (${Math.round(dev.share * 100)} % deiner Stufe)` : ''}. Darauf hast du noch keine Antwort.</p>
         <p id="sug"><span class="shimmer">Der Computer sucht die beste Antwort …</span></p>
       </div>` : ''}
-      <div class="row"><button class="btn primary" id="again">${icon('repeat')}<span>Neue Partie</span></button><button class="btn ghost" id="close">Fertig</button></div>
+      <div class="row wrap"><button class="btn primary" id="again">${icon('repeat')}<span>Neue Partie</span></button><button class="btn ghost" id="look">Partie ansehen</button><button class="btn ghost" id="close">Fertig</button></div>
     `, (el, close) => {
       const done = () => { close(); this.destroy(); this.onExit(); };
       (el.querySelector('#close') as HTMLElement).onclick = done;
+      (el.querySelector('#look') as HTMLElement).onclick = () => { close(); this.reviewMode(done); };
       (el.querySelector('#again') as HTMLElement).onclick = () => { close(); this.destroy(); this.root.innerHTML = ''; new Sparring(this.root, this.onExit); };
       if (dev) this.fillSuggestion(el, dev, devPly);
     });

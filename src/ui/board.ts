@@ -75,7 +75,7 @@ export class Board {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'peek-back';
-      b.textContent = 'Zurück zur Partie';
+      b.textContent = 'Zur Partie';
       b.onclick = () => this.unpeek();
       frame.appendChild(b);
       frame.classList.add('peeking');

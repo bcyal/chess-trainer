@@ -20,6 +20,8 @@ export interface Settings {
   dailyNewLimit: number;
   autoplayMs: number;
   sparringMode: SparringMode;
+  /** Sparring: nur Eröffnung (endet 5 Züge nach dem Repertoire) oder ganze Partie */
+  sparringLength: 'opening' | 'full';
   sound: boolean;
   repId: string;
   sparringWindow: boolean[];
@@ -46,6 +48,7 @@ export const DEFAULTS: Settings = {
   dailyNewLimit: 10,
   autoplayMs: 400,
   sparringMode: 'rep',
+  sparringLength: 'opening',
   sound: true,
   repId: 'kid-black',
   sparringWindow: [],

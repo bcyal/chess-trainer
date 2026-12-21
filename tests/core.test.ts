@@ -244,6 +244,13 @@ describe('Gegner nach Rating', () => {
       expect(r.positions[normFen(c2.fen())]?.moves.some((m) => m.by === 'me')).toBe(true);
     }
   });
+  it('Repertoire-Modus: gelernte Linien zuerst', () => {
+    const fD4 = fenAfter('1. d4');
+    for (let i = 0; i < 200; i++) {
+      const c = pickOpponentMove(root, r, ex, 1200, 'rep', undefined, Math.random, (f) => f === fD4)!;
+      expect(c.san).toBe('d4');
+    }
+  });
   it('ohne Daten: Repertoire-Züge', () => {
     const c = pickOpponentMove(root, r, undefined, 1200, 'realistic')!;
     expect(r.positions[root].moves.filter((m) => m.by === 'opp').map((m) => m.san)).toContain(c.san);

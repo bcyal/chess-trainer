@@ -30,6 +30,8 @@ export function pickOpponentMove(
   mode: SparringMode,
   weakness: (fenAfter: string) => number = () => 0,
   rng: () => number = Math.random,
+  /** „Nur meine Linien“: Stellung nach dem weißen Zug, deren Antwort schon gelernt ist → bevorzugen */
+  learned: (fenAfter: string) => boolean = () => false,
 ): OpponentChoice | null {
   const pos = rep.positions[fen];
   const book = new Map((pos?.moves ?? []).map((m) => [m.uci, m]));
@@ -41,8 +43,14 @@ export function pickOpponentMove(
       return !!to && !!rep.positions[to]?.moves.some((x) => x.by === 'me');
     };
     cands = cands.filter((m) => answered(m.uci));
+    // Gelerntes zuerst: gibt es weiße Züge, auf die du die Antwort schon gelernt hast, nur unter diesen wählen
+    const toOf = (uci: string) => book.get(uci)?.to ?? afterMove(fen, uci);
+    const known = cands.filter((m) => { const t = toOf(m.uci); return !!t && learned(t); });
+    if (known.length) cands = known;
     if (!cands.length) {
-      const opp = (pos?.moves ?? []).filter((m) => m.by === 'opp' && answered(m.uci));
+      let opp = (pos?.moves ?? []).filter((m) => m.by === 'opp' && answered(m.uci));
+      const knownOpp = opp.filter((m) => learned(m.to));
+      if (knownOpp.length) opp = knownOpp;
       if (!opp.length) return null;
       const m = opp[Math.floor(rng() * opp.length)];
       return { uci: m.uci, san: m.san, share: 0, inBook: true, source: 'repertoire', candidates: [] };

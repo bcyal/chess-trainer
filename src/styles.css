@@ -472,5 +472,10 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .chip[data-i] { cursor: pointer; }
 .chip.peek { border-color: var(--sky); color: var(--ink); background: #7cc4ff22; }
 .board-frame.peeking .board { filter: saturate(.7) brightness(.92); }
-.peek-back { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 5; min-height: 44px; padding: 0 18px; border: 1px solid #7cc4ff88; border-radius: 22px; background: rgba(20, 17, 15, .88); color: var(--ink); font: 650 15px/1 var(--font); box-shadow: 0 6px 20px #0008; cursor: pointer; white-space: nowrap; }
+.peek-back { position: absolute; right: 6px; top: 6px; z-index: 5; min-height: 36px; padding: 0 12px; border: 1px solid #7cc4ff88; border-radius: 18px; background: rgba(20, 17, 15, .9); color: var(--ink); font: 650 13.5px/1 var(--font); box-shadow: 0 4px 14px #0008; cursor: pointer; white-space: nowrap; }
+.peek-back::before { content: '↩ '; }
 .evalbar.busy { opacity: .45; }
+.rv-list { display: grid; gap: 6px; }
+.rv-item { display: block; width: 100%; min-height: 44px; padding: 10px 14px; text-align: left; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; }
+.rv-item b { color: var(--ink); }
+.rv-item.on { border-color: var(--sky); background: #7cc4ff1a; }
