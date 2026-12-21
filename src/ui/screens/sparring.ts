@@ -17,7 +17,7 @@ import * as C from '../coach';
 import { Chess } from 'chess.js';
 
 const MODES: { id: SparringMode; name: string; text: string }[] = [
-  { id: 'rep', name: 'Nur meine Linien', text: 'Empfohlen. Weiß bleibt in deinen Linien, zuerst in denen, die du schon gelernt hast. Neue Züge werden nur gezeigt.' },
+  { id: 'rep', name: 'Nur meine Linien', text: 'Empfohlen. Weiß bleibt in deinen Linien, zuerst in denen, die du schon gelernt hast. Neue Stellungen probierst du erst selbst.' },
   { id: 'realistic', name: 'Realistisch', text: 'Weiß zieht wie echte Spieler deiner Stufe, auch seltene Züge, für die du noch keine Linie hast.' },
   { id: 'broad', name: 'Breit', text: 'Jeder Zug, den mindestens 1 % spielen, kommt gleich oft. Auch Seltenes.' },
   { id: 'weak', name: 'Schwächen', text: 'Weiß steuert die Stellungen an, in denen du oft danebenliegst.' },
@@ -92,6 +92,18 @@ export class Sparring {
   private hits = 0;
   /** Repertoire-Züge, die neu waren und nur gezeigt wurden (zählen nicht) */
   private shown = 0;
+  /** Neue Stellungen, deren Zug du selbst gefunden hast (jetzt gelernt) */
+  private found = 0;
+
+  /** In wie vielen anderen gelernten Stellungen du denselben Zug spielst (z. B. O-O) */
+  private knownElsewhere(san: string, fen: string): number {
+    let n = 0;
+    for (const c of app.cards.values()) {
+      if (c.repId !== app.rep.id || c.fen === fen) continue;
+      if (app.rep.positions[c.fen]?.moves.some((m) => m.by === 'me' && m.san === san)) n++;
+    }
+    return n;
+  }
   private tries = 0;
   private deviation: Deviation | null = null;
   private suggestion: Promise<string | undefined> | null = null;
@@ -245,11 +257,22 @@ export class Sparring {
       const pos = rep.positions[fen];
       const expected = this.inBook ? (pos?.moves.filter((m) => m.by === 'me') ?? []) : [];
       if (this.inBook && !expected.length) { this.leaveBook('end'); continue; }
-      // Noch nie gelernt: zeigen statt bewerten
+      // Noch nie gelernt: erst selbst probieren lassen, Zug nur auf Wunsch oder nach Fehlversuch zeigen
       const fresh = this.inBook && !app.card(fen);
-      if (fresh) {
+      let revealed = false;
+      const reveal = (note = '') => {
+        revealed = true;
         this.board.arrows([uciToArrow(expected[0].uci, 'good')]);
-        this.coach(C.learnCard(ply, expected[0].san, expected[0].expl, 'Neu für dich') + lastOppSlim);
+        this.coach(lastOppSlim + note + C.learnCard(ply, expected[0].san, expected[0].expl, 'Neu für dich'));
+      };
+      if (fresh) {
+        const known = this.knownElsewhere(expected[0].san, fen);
+        this.coach(lastOppSlim + `<div class="cc soft"><div class="cc-ic">${icon('bulb')}</div><div class="cc-b">
+          <div class="cc-h"><b>Neue Stellung: versuch's selbst</b></div>
+          <p>${known ? `Den passenden Zug hast du schon in ${known === 1 ? 'einer anderen Stellung' : `${known} anderen Stellungen`} gelernt. ` : ''}Findest du ihn, gilt er als gelernt.</p>
+          <button class="hint-btn try-hint" id="s-hint" type="button">${icon('bulb')}<span>Zug zeigen</span></button></div></div>`);
+        const hb = this.root.querySelector<HTMLElement>('#s-hint');
+        if (hb) hb.onclick = () => reveal();
       }
       const t0 = performance.now();
       let first = true;
@@ -271,14 +294,19 @@ export class Sparring {
           const ms = performance.now() - t0;
           this.sans.push(mv.san); this.fens.push(normFen(this.board.fen)); this.moves();
           this.board.arrows([]);
-          if (fresh) this.shown++;
+          const selfFound = fresh && first && !revealed;
+          if (selfFound) {
+            this.found++;
+            this.board.flash('good'); sound.good(); buzz(15);
+            await app.introduce(fen, true, ms);
+          } else if (fresh) this.shown++;
           if (first && !fresh) {
             this.hits++; this.tries++;
             this.board.flash('good'); sound.good(); buzz(15);
             await app.grade(fen, true, ms, 'sparring');
             await this.growth(true);
           }
-          this.coach(C.goodCard(ply, mv.san, hit.expl, fresh ? 'Neu gelernt' : first ? 'Richtig' : 'Jetzt richtig') + lastOppSlim);
+          this.coach(C.goodCard(ply, mv.san, hit.expl, selfFound ? 'Selbst gefunden' : fresh ? 'Neu für dich' : first ? 'Richtig' : 'Jetzt richtig') + lastOppSlim);
           this.score();
           break;
         }
@@ -289,6 +317,15 @@ export class Sparring {
           this.score();
         }
         first = false;
+        if (fresh) {
+          // Neue Stellung, falsch geraten: nicht bewerten, sondern zeigen
+          this.board.flash('bad'); sound.bad();
+          await sleep(700);
+          if (!this.alive) return;
+          this.board.undo();
+          reveal(C.slimLine('opp', 'bulb', `<b>${esc(C.moveLabel(ply, mv.san))}</b> ist nicht dein Repertoire-Zug. So geht's:`));
+          continue;
+        }
         this.board.flash('bad'); sound.bad(); buzz([30, 40, 30]);
         const mistake = knownMistake(pos, uci);
         this.coach(C.badCard(ply, mv.san, expected.map((m) => m.san), mistake, mistake ? [] : ruleHints(fen, uci)));
@@ -537,10 +574,12 @@ export class Sparring {
   private openingSummary(): string {
     const until = `Repertoire bis Zug ${Math.max(1, Math.ceil((this.bookUntil ?? this.sans.length) / 2))}.`;
     const neu = this.shown === 1 ? '1 Zug war neu für dich' : `${this.shown} Züge waren neu für dich`;
+    const self = this.found ? ` <b>${this.found} neue ${this.found === 1 ? 'Stellung' : 'Stellungen'} selbst gelöst</b>, jetzt gelernt.` : '';
     if (this.tries) {
-      return `Eröffnung: <b>${this.hits} von ${this.tries}</b> gelernten Zügen auf Anhieb richtig${this.shown ? `, ${neu} (nur gezeigt)` : ''}. ${until}`;
+      return `Eröffnung: <b>${this.hits} von ${this.tries}</b> gelernten Zügen auf Anhieb richtig${this.shown ? `, ${neu} (gezeigt)` : ''}.${self} ${until}`;
     }
-    if (this.shown) return `Eröffnung: ${neu} und ${this.shown === 1 ? 'wurde' : 'wurden'} nur gezeigt, nicht bewertet. Lerne die Linie, dann zählt sie hier. ${until}`;
+    if (this.shown) return `Eröffnung: ${neu} und ${this.shown === 1 ? 'wurde' : 'wurden'} gezeigt. Lerne die Linie, dann zählt sie hier.${self} ${until}`;
+    if (this.found) return `Eröffnung:${self} ${until}`;
     return `Eröffnung: Weiß hat dein Repertoire früh verlassen. ${until}`;
   }
 
