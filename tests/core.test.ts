@@ -382,3 +382,14 @@ describe('Drohungen', () => {
     expect(threats(fenAfter('1. d4 Nf6 2. c4 g6'))).toEqual([]);
   });
 });
+
+import { planItems } from '../src/core/plantext';
+describe('Plantext', () => {
+  it('zerlegt in Punkte und formuliert „Auf X“ um', () => {
+    expect(planItems('Auf d5 spielst du ...a5 und ...Sa6. Auf dxe5 schlägst du ...dxe5. Gegen e3 ...c5.')).toEqual([
+      'Spielt Weiß d5, spielst du ...a5 und ...Sa6.', 'Spielt Weiß dxe5, schlägst du ...dxe5.', 'Gegen e3: ...c5.']);
+    expect(planItems('...c5 und ...Sc6. Auf La4 oder Lc4 greift ...b5 den Läufer an.')).toEqual([
+      'Spiel ...c5 und ...Sc6.', 'Spielt Weiß La4 oder Lc4, greift ...b5 den Läufer an.']);
+    expect(planItems('Druck auf e4, z. B. mit ...Te8.')).toHaveLength(1);
+  });
+});

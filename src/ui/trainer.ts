@@ -99,7 +99,7 @@ export class Trainer {
     });
     const el = this.$('#t-moves');
     el.innerHTML = chips.join('');
-    el.querySelector('.cur')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    C.centerChip(el);
   }
 
   private coach(htmlStr: string) { const el = this.$('#t-coach'); el.innerHTML = htmlStr; el.scrollTop = 0; }

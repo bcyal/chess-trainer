@@ -29,6 +29,8 @@ export interface Settings {
   moveWords: boolean;
   /** iPhone: Ton auch im Lautlos-Modus */
   ignoreMute: boolean;
+  /** Sparring: Balken neben dem Brett, wie du laut Computer stehst */
+  evalBar: boolean;
   /** Stand der Einstellungen (für einmalige Umstellungen) */
   v: number;
 }
@@ -50,6 +52,7 @@ export const DEFAULTS: Settings = {
   coords: 'all',
   moveWords: true,
   ignoreMute: true,
+  evalBar: true,
   v: 2,
 };
 

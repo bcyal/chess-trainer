@@ -1,5 +1,6 @@
 import { app } from '../app';
 import { showSan, textToNotation, formatLine, moveWords, moveWho } from '../core/notation';
+import { planItems } from '../core/plantext';
 import type { Explanation, Mistake } from '../core/repertoire';
 import { esc } from './dom';
 import { icon } from './icons';
@@ -50,7 +51,8 @@ export function oppCard(ply: number, s: string, e?: Explanation, extra = ''): st
 
 /** Kompakte Zeile für den letzten weißen Zug (unter der eigenen Karte). */
 export function oppLine(ply: number, s: string, e?: Explanation): string {
-  return `<div class="cc opp slim"><div class="cc-ic">${icon('pawnW')}</div><div class="cc-b"><p><b>${esc(moveLabel(ply, s))}</b>${e?.short ? ` · <span class="lbl">Weiß will:</span> ${txt(e.short)}` : ''}</p></div></div>`;
+  const w = !e?.short && app.settings.moveWords ? ` · ${esc(moveWords(s))}` : '';
+  return `<div class="cc opp slim"><div class="cc-ic">${icon('pawnW')}</div><div class="cc-b"><p><span class="lbl">Weiß:</span> <b>${esc(moveLabel(ply, s))}</b>${w}${e?.short ? ` · <span class="lbl">will</span> ${txt(e.short)}` : ''}</p></div></div>`;
 }
 
 export function promptCard(text: string, sub = ''): string {
@@ -125,7 +127,30 @@ export async function engineVerdict(fenBefore: string, wrongUci: string, rightUc
   }
 }
 
+export function planList(plan: string): string {
+  const items = planItems(plan);
+  if (items.length < 2) return `<p>${txt(plan)}</p>`;
+  return `<ul class="plan-list">${items.map((i) => `<li>${txt(i)}</li>`).join('')}</ul>`;
+}
+
 export function planCard(plan?: string, title = 'Plan ab hier'): string {
   if (!plan) return '';
-  return `<div class="cc plan"><div class="cc-ic">${icon('flag')}</div><div class="cc-b"><div class="cc-h"><b>${esc(title)}</b></div><p>${txt(plan)}</p></div></div>`;
+  return `<div class="cc plan"><div class="cc-ic">${icon('flag')}</div><div class="cc-b"><div class="cc-h"><b>${esc(title)}</b></div>${planList(plan)}</div></div>`;
+}
+
+/** Einzeilige Statuszeile (z. B. Bewertung des letzten eigenen Zugs). */
+export function slimLine(cls: string, ic: string, html: string): string {
+  return `<div class="cc slim ${cls}"><div class="cc-ic">${icon(ic)}</div><div class="cc-b"><p>${html}</p></div></div>`;
+}
+
+/**
+ * Zugleiste waagrecht so scrollen, dass der aktuelle Zug in der Mitte steht.
+ * Bewusst ohne scrollIntoView: das scrollt in Safari auch die ganze Seite mit.
+ */
+export function centerChip(el: HTMLElement, sel = '.cur') {
+  const cur = el.querySelector<HTMLElement>(sel);
+  if (!cur) return;
+  const a = el.getBoundingClientRect(), b = cur.getBoundingClientRect();
+  const left = el.scrollLeft + (b.left - a.left) - (el.clientWidth - b.width) / 2;
+  el.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
 }

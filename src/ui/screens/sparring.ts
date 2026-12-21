@@ -92,7 +92,8 @@ export class Sparring {
         </header>
         <div class="t-progress book"><i id="s-bar"></i></div>
         <div class="t-main">
-          <div class="board-frame"><div class="board" id="s-board"></div></div>
+          <div class="board-frame${app.settings.evalBar ? ' has-eval' : ''}">${app.settings.evalBar
+            ? `<button class="evalbar${app.rep.color === 'w' ? ' flip' : ''}" id="s-eval" type="button" aria-label="Bewertung"><i style="height:50%"></i><span></span></button>` : ''}<div class="board" id="s-board"></div></div>
           <aside class="t-side">
             <div class="moves scroll" id="s-moves"></div>
             <div class="coach" id="s-coach" aria-live="polite"></div>
@@ -108,11 +109,13 @@ export class Sparring {
     this.$('#s-back').onclick = () => { this.destroy(); this.onExit(); };
     this.$('#s-help').onclick = () => notationHelp();
     this.$('#s-end').onclick = () => this.finish('Partie beendet');
+    const ev = this.root.querySelector<HTMLElement>('#s-eval');
+    if (ev) ev.onclick = () => toast(`Computer: ${this.evalWords}`, 'info', 3500);
     this.board.set(app.rep.rootFen);
     this.fens = [normFen(this.board.fen)];
   }
 
-  private coach(h: string) { this.$('#s-coach').innerHTML = h; }
+  private coach(h: string) { const c = this.$('#s-coach'); c.innerHTML = h; c.scrollTop = 0; }
   private score() {
     this.$('#s-score').textContent = this.tries ? `Buch ${this.hits}/${this.tries}` : '';
     this.$('#s-score').title = 'Repertoire-Züge auf Anhieb richtig';
@@ -121,8 +124,9 @@ export class Sparring {
   }
   private moves() {
     const el = this.$('#s-moves');
+    this.evalNow();
     el.innerHTML = this.sans.map((s, i) => `<span class="chip ${i === this.sans.length - 1 ? 'cur' : ''} ${this.bookUntil !== null && i >= this.bookUntil ? 'off' : ''}">${esc(C.moveLabel(i, s))}</span>`).join('');
-    el.querySelector('.cur')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    C.centerChip(el);
   }
   private bookUntil: number | null = null;
 
@@ -174,7 +178,7 @@ export class Sparring {
           }
           if (!hasAnswer) {
             this.deviation = { path: this.sans.slice(0, -1), fen, san: choice.san, share: choice.share, reason: choice.inBook ? 'end' : 'white' };
-            this.leaveBook(choice.inBook ? 'end' : 'white', oppHtml);
+            this.leaveBook(choice.inBook ? 'end' : 'white', oppSlim);
             continue;
           }
           lastOppSlim = oppSlim;
@@ -188,9 +192,10 @@ export class Sparring {
           const m = legal.find((x) => x.from + x.to + (x.promotion ?? '') === uci) ?? legal[Math.floor(Math.random() * legal.length)];
           this.push(m.san);
           const warn = threats(this.board.fen);
-          this.coach(this.bookNote
-            + (warn.length ? `<div class="cc bad"><div class="cc-ic">${icon('zap')}</div><div class="cc-b"><div class="cc-h"><b>Achtung</b></div><p>${warn.map(esc).join(' ')}</p></div></div>` : '')
-            + C.promptCard('Dein Zug', this.planLine()) + C.oppLine(ply, m.san) + this.lastVerdict);
+          this.coach(this.bookNote + this.lastSlim + C.oppLine(ply, m.san)
+            + (warn.length ? C.slimLine('bad', 'zap', `<b>Achtung:</b> ${warn.map(esc).join(' ')}`) : '')
+            + `<p class="your-move">${icon('target')}Dein Zug</p>`
+            + (this.bookNote ? this.planFull() : this.planDetails()));
         }
         continue;
       }
@@ -216,7 +221,7 @@ export class Sparring {
           this.bookNote = '';
           const again = await this.judge(fullBefore, mv.from + mv.to + (mv.promotion ?? ''), ply, mv.san);
           if (!this.alive) return;
-          if (again) { this.board.undo(); this.sans.pop(); this.fens.pop(); this.moves(); this.coach(C.promptCard('Dein Zug', 'Versuch einen besseren Zug.')); continue; }
+          if (again) { this.board.undo(); this.sans.pop(); this.fens.pop(); this.moves(); this.evalNow(); this.coach(`<p class="your-move">${icon('target')}Dein Zug: Versuch einen besseren.</p>` + this.planDetails()); continue; }
           break;
         }
         const uci = mv.from + mv.to + (mv.promotion ?? '');
@@ -256,22 +261,68 @@ export class Sparring {
   }
 
   private lastVerdict = '';
+  private evalGen = 0;
+  private evalWords = 'Die Stellung ist ausgeglichen.';
 
-  /** Aktueller Plan als kurze Zeile (Struktur kann sich während der Partie ändern). */
-  private planLine(): string {
-    const p = this.plan();
-    return `<b>Plan${p.name ? ` (${esc(p.name)})` : ''}:</b> ${C.txt(p.text)}`;
+  /** Stellung kurz bewerten (Balken). Nach eigenem Zug im freien Spiel macht das judge() mit. */
+  private evalNow() {
+    if (!app.settings.evalBar || !this.board) return;
+    const c = this.board.chess;
+    if (!this.inBook && c.turn() !== app.rep.color) return;
+    const gen = ++this.evalGen, fen = this.board.fen, turn = c.turn();
+    engine.analyse(fen, { movetime: 300 }).then((r) => {
+      if (!this.alive || gen !== this.evalGen || !r.lines[0]) return;
+      this.showEval(turn === 'w' ? r.lines[0].cp : -r.lines[0].cp);
+    }).catch(() => undefined);
   }
 
-  /** Plan der zuletzt erreichten Repertoire-Stellung; sonst Bauernstruktur; sonst allgemeine Regel. */
-  private plan(): { name: string; text: string } {
+  /** Balken setzen; cp aus Sicht von Weiß. */
+  private showEval(cpWhite: number) {
+    const bar = this.root.querySelector<HTMLElement>('#s-eval');
+    if (!bar) return;
+    this.evalGen++;
+    const w = 1 / (1 + Math.exp(-0.00368208 * cpWhite));
+    (bar.firstElementChild as HTMLElement).style.height = `${Math.round(Math.max(0.04, Math.min(0.96, w)) * 1000) / 10}%`;
+    const mate = Math.abs(cpWhite) >= 50000;
+    const num = mate ? 'M' : (Math.abs(cpWhite) / 100).toFixed(1).replace('.', ',');
+    const lab = bar.querySelector('span') as HTMLElement;
+    lab.textContent = num;
+    lab.className = cpWhite >= 0 ? 'w' : 'b';
+    const mineCp = app.rep.color === 'w' ? cpWhite : -cpWhite;
+    const who = mineCp >= 0 ? 'Du stehst' : 'Weiß steht';
+    const a = Math.abs(mineCp);
+    this.evalWords = mate ? (mineCp > 0 ? 'Du kannst mattsetzen.' : 'Weiß droht Matt.')
+      : a < 50 ? 'Die Stellung ist ausgeglichen.' : a < 150 ? `${who} etwas besser (${num}).` : a < 400 ? `${who} klar besser (${num}).` : `${who} auf Gewinn (${num}).`;
+    bar.title = this.evalWords;
+  }
+  /** Dasselbe als eine Zeile, sobald Weiß geantwortet hat. */
+  private lastSlim = '';
+
+  private planFull(): string {
+    const p = this.plan();
+    return C.planCard(p.text, p.title);
+  }
+
+  /** Plan zum Aufklappen, damit „Dein Zug“ und der Zug von Weiß ohne Scrollen sichtbar bleiben. */
+  private planDetails(): string {
+    const p = this.plan();
+    return `<details class="more plan-more"><summary>${esc(p.title)}</summary>${C.planList(p.text)}</details>`;
+  }
+
+  /**
+   * Plan der zuletzt erreichten Repertoire-Stellung, aber nur in den ersten Zügen nach dem Buch
+   * (danach passt er oft nicht mehr zur Stellung); sonst Bauernstruktur; sonst allgemeine Regel.
+   */
+  private plan(): { title: string; text: string } {
     const until = this.bookUntil ?? this.fens.length - 1;
-    for (let i = Math.min(until, this.fens.length - 1); i >= 0; i--) {
-      const p = app.rep.positions[this.fens[i]]?.plan;
-      if (p && !p.startsWith('Zugumstellung')) return { name: '', text: p };
+    if (this.sans.length - until <= 10) {
+      for (let i = Math.min(until, this.fens.length - 1); i >= 0; i--) {
+        const p = app.rep.positions[this.fens[i]]?.plan;
+        if (p && !p.startsWith('Zugumstellung')) return { title: 'Dein Plan aus der Eröffnung', text: p };
+      }
     }
     const st = detectStructure(normFen(this.board.fen));
-    return st ? { name: st.name, text: st.rule } : { name: '', text: GENERAL_RULE };
+    return st ? { title: `Plan: ${st.name}`, text: st.rule } : { title: 'Faustregel', text: GENERAL_RULE };
   }
 
   /**
@@ -292,7 +343,8 @@ export class Sparring {
       }
     } catch { /* Computer nicht verfügbar */ }
     if (!this.alive) return false;
-    if (!best || mine === null) { this.lastVerdict = ''; return false; }
+    if (!best || mine === null) { this.lastVerdict = ''; this.lastSlim = ''; return false; }
+    this.showEval(app.rep.color === 'b' ? -mine : mine);
     const loss = Math.max(0, Math.min(1000, best.cp - mine));
     let bestSan = '';
     try { bestSan = new Chess(fullBefore).move({ from: best.uci.slice(0, 2), to: best.uci.slice(2, 4), promotion: (best.uci[4] as 'q') ?? 'q' }).san; } catch { /* egal */ }
@@ -304,6 +356,7 @@ export class Sparring {
       : { cls: 'bad', ic: 'x', b: 'Grober Fehler', bad: true };
     const better = best.uci !== uci && loss >= 40 && bestSan ? `<p>Besser war <b>${esc(C.moveLabel(ply, bestSan))}</b>.</p>` : '';
     const why = lvl.bad ? ruleHints(fullBefore, uci).slice(0, 1).map((h) => `<p>${esc(h)}</p>`).join('') : '';
+    this.lastSlim = C.slimLine(lvl.cls, lvl.ic, `<b>${esc(C.moveLabel(ply, san))}</b> · ${lvl.b}${better ? ` · besser ${esc(C.moveLabel(ply, bestSan))}` : ''}`);
     this.lastVerdict = `<div class="cc ${lvl.cls}"><div class="cc-ic">${icon(lvl.ic)}</div><div class="cc-b">${head(`<span class="badge ${lvl.bad ? 'bad' : lvl.cls === 'good' ? 'good' : ''}">${lvl.b}</span>`)}${better}${why}<p class="muted">${stand}</p></div></div>`;
     if (lvl.bad) { this.board.flash('bad'); sound.bad(); }
     if (!lvl.bad) {
@@ -317,7 +370,7 @@ export class Sparring {
       const done = (v: boolean) => { undo.classList.add('hidden'); on.classList.add('hidden'); end.classList.remove('hidden'); res(v); };
       end.classList.add('hidden'); undo.classList.remove('hidden'); on.classList.remove('hidden');
       undo.onclick = () => {
-        this.lastVerdict = '';
+        this.lastVerdict = ''; this.lastSlim = '';
         if (lvl.b === 'Fehler') this.after.mistake--; else this.after.blunder--;
         done(true);
       };
@@ -345,18 +398,12 @@ export class Sparring {
     this.bookUntil = this.sans.length - (reason === 'white' ? 1 : 0);
     this.moves();
     this.bar();
-    const name = app.nameOf(this.fens);
     const head = reason === 'white' ? 'Neuer Zug von Weiß: ab hier freies Spiel' : 'Ab hier: freies Spiel';
-    const text = reason === 'white'
-      ? 'Darauf hast du noch keine Linie. Der Computer spielt Weiß und bewertet deine Züge.'
-      : 'Dein Repertoire ist zu Ende. Der Computer spielt Weiß und bewertet deine Züge.';
-    this.bookNote = `<div class="cc book"><div class="cc-ic">${icon('compass')}</div><div class="cc-b">
-      <div class="cc-h"><b>${head}</b></div>
-      <p>${text}</p>
-      <p>${this.planLine()}</p>
-      ${name ? `<p class="muted">${C.txt(name.name)}</p>` : ''}
-    </div></div>`;
-    this.coach(this.bookNote + oppHtml);
+    this.bookNote = C.slimLine('book', 'compass', reason === 'white'
+      ? '<b>Neuer Zug von Weiß:</b> freies Spiel, der Computer bewertet.'
+      : '<b>Repertoire zu Ende:</b> freies Spiel, der Computer bewertet.');
+    const mine = this.board.chess.turn() === app.rep.color;
+    this.coach(this.bookNote + oppHtml + (mine ? `<p class="your-move">${icon('target')}Dein Zug</p>` : '') + this.planFull());
     toast(head, 'info', 2500);
     sound.check();
     if (reason === 'white' && this.board.chess.turn() === app.rep.color) {
