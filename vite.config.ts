@@ -4,8 +4,12 @@ import { VitePWA } from 'vite-plugin-pwa';
 // Für GitHub Pages: BASE_PATH=/chess-trainer/ (setzt der Workflow automatisch)
 const base = process.env.BASE_PATH || '/';
 
+// Sichtbare Versionsnummer (Datum + Uhrzeit des Builds, deutsche Zeit)
+const BUILD = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+
 export default defineConfig({
   base,
+  define: { __BUILD__: JSON.stringify(BUILD) },
   server: { host: true },
   build: { target: 'es2022', chunkSizeWarningLimit: 1200 },
   test: { include: ['tests/**/*.test.ts'] },

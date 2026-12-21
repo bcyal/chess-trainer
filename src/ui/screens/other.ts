@@ -134,6 +134,7 @@ export function settingsScreen(root: HTMLElement) {
       <section class="card">
         <h2>Über die App</h2>
         <p class="muted small">Eigene Lern-App, keine Konten, keine Kosten. Daten: Lichess Opening Explorer und lichess-org/chess-openings (CC0). Brett: chessground (GPL-3.0), Regeln: chess.js (BSD-2), Wiederholung: ts-fsrs (MIT), Engine: Stockfish 19 (GPL-3.0). Figuren: cburnett (GPL).</p>
+        <p class="muted small">Version vom ${__BUILD__}</p>
         <button class="btn danger ghost" id="reset">Alles zurücksetzen</button>
       </section>
     </div>`;

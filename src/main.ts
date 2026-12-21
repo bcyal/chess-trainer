@@ -72,7 +72,11 @@ function addBack(from: string) {
   (page.querySelector('.crumb') as HTMLElement).onclick = () => go(target);
 }
 
+/** Wartende neue Version (wird beim nächsten ruhigen Seitenwechsel geladen). */
+let pendingUpdate: (() => void) | null = null;
+
 function route() {
+  if (pendingUpdate) { const u = pendingUpdate; pendingUpdate = null; u(); return; }
   const from = lastHash;
   lastHash = location.hash || '#/';
   active?.destroy();
@@ -243,9 +247,21 @@ async function start() {
   route();
   keys();
   if (!app.cards.size) welcome();
+  // Updates: beim Öffnen, beim Zurückkehren in die App und stündlich nachsehen.
+  // Neue Version sofort laden, außer mitten in Lernen/Sparring: dann beim nächsten Seitenwechsel.
   registerSW({
-    onNeedRefresh() { toast('Neue Version verfügbar. Beim nächsten Öffnen ist sie aktiv.'); },
+    onNeedReload() {
+      pendingUpdate = () => location.reload();
+      if (!document.body.classList.contains('focus')) pendingUpdate();
+      else toast('Neue Version da. Sie wird geladen, sobald du hier fertig bist.');
+    },
     onOfflineReady() { toast('Bereit für offline.', 'good'); },
+    onRegisteredSW(_url, r) {
+      if (!r) return;
+      const check = () => { if (navigator.onLine) r.update().catch(() => undefined); };
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      setInterval(check, 60 * 60 * 1000);
+    },
   });
 }
 
