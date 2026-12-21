@@ -497,3 +497,247 @@
 [Event "Lücken 2026-12"]
 1. d4 Nf6 2. Nf3 g6 3. e3 Bg7 4. Nc3 O-O 5. Bc4 {Weiß will: den Läufer aktiv auf die Diagonale Richtung f7 stellen.} 5... d5 {Warum: Der Bauer d5 greift den Läufer c4 an und hält e4 auf. Laut Stockfish ist das hier am stärksten. #Zentrum Plan: Der Läufer c4 muss weichen. Danach ...c5 gegen d4 und ...Sc6.} *
 
+
+[Event "Pirc 2026-12"]
+1. e4 {Weiß will: mit dem Königsbauern das Zentrum besetzen und Läufer und Dame freimachen.} 1... d6 {Warum: Der Pirc-Aufbau. Du spielst d6, Sf6, g6, Lg7 und 0-0, also dieselben Ideen wie im Königsinder. #Zentrum} 2. d4 {Weiß will: das große Zentrum mit Bauern auf e4 und d4.} 2... Nf6 {Warum: Greift e4 an. Weiß muss den Bauern decken, meist mit Sc3. #DruckE4} 3. Nc3 {Weiß will: e4 mit dem Springer decken. Das ist die Hauptlinie.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Bc4 {Weiß will: den Läufer auf f7 richten, den Punkt neben deinem König.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gabeltrick: ...Sxe4! Nach Sxe4 greift ...d5 Läufer und Springer zugleich an und du gewinnst die Figur zurück. Sonst ...c6 und ...Lg4.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. e5 {Weiß will: deinen Springer vertreiben und Raum gewinnen.} 5... dxe5 {Warum: Nimm den Bauern, sonst setzt sich e5 fest. #Zentrum} 6. dxe5 {Weiß will: mit dem Bauern zurückschlagen. Die Damen stehen sich gegenüber.} 6... Qxd1+ {Warum: Damentausch mit Schach. Ohne Damen ist der Bauer e5 nur schwer zu halten. #Endspiel} 7. Nxd1 {Weiß will: mit dem Springer zurückschlagen und die Rochade behalten.} 7... Ng4 {Warum: Greift den Bauern e5 an. Zusammen mit dem Läufer g7 sind es schon zwei Angreifer. #Zentrum Plan: Hol dir den Bauern e5: ...Sc6 bringt einen weiteren Angreifer. Deckt Weiß mit Lf4, bleibt e5 ein Ziel. Auf h3 nimmst du ...Sxe5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. e5 dxe5 6. Nxe5 {Weiß will: mit dem Springer zurückschlagen und ihn in der Mitte aufstellen.} 6... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Du stehst bequem: ...c5 oder ...Sbd7 greift den Springer e5 an. Das weiße Zentrum ist weg.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Ld3 fragt ...h6 den Läufer. Gegen Dd2 lieber ...c6 oder ...Lg4, denn dort scheitert ...h6 an Lxh6. Spielt Weiß Lc4, kommt der Gabeltrick ...Sxe4 nebst ...d5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Bd3 {Weiß will: e4 mit dem Läufer decken und rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Spiel ...Sc6 oder ...Lg4 und dann ...e5. Gegen Le3 hilft ...Sg4, das den Läufer angreift.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Dd2 sofort ...c5 oder ...c6 mit ...b5. Gegen Ld3 ...Sc6 und ...e5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5 {Weiß will: den Springer f6 fesseln und später mit Dd2 und Lh6 deinen Läufer tauschen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Plan: Gegen Ld3 fragt ...h6 den Läufer. Gegen Dd2 lieber ...c6 oder ...Lg4, denn dort scheitert ...h6 an Lxh6. Spielt Weiß Lc4, kommt der Gabeltrick ...Sxe4 nebst ...d5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5 Bg7 5. e5 {Weiß will: den gefesselten Springer vertreiben.} 5... dxe5 {Warum: Nimm den Bauern. Der Springer f6 ist dann nicht mehr bedroht. #Zentrum} 6. dxe5 {Weiß will: mit dem Bauern zurückschlagen und den Springer erneut angreifen.} 6... Qxd1+ {Warum: Damentausch mit Schach. So hat Weiß keinen Angriff mehr. #Endspiel} 7. Rxd1 {Weiß will: mit dem Turm schlagen. Er steht jetzt auf der offenen d-Linie.} 7... Nfd7 {Warum: Der Springer weicht aus und greift e5 an. Auf f6 stand er im Weg des Läufers g7. #Zentrum Plan: Auf Sd5 schlägst du sofort ...Lxe5, sonst springt der Springer nach c7. Danach ...Sb6 oder ...c6 und ...Sc6 gegen e5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5 Bg7 5. e5 dxe5 6. dxe5 Qxd1+ 7. Nxd1 {Weiß will: mit dem Springer zurückschlagen.} 7... Ng4 {Warum: Greift den Bauern e5 an, der Läufer g7 hilft mit. #Zentrum Plan: Der Bauer e5 ist schwach: ...Sc6 und ...Sgxe5. Spielt Weiß f4, vertreibt ...h6 erst den Läufer g5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5 Bg7 5. Bxf6 {Weiß will: den Springer tauschen, damit e4 sicherer steht.} 5... Bxf6 {Warum: Mit dem Läufer zurückschlagen. Du hast jetzt zwei Läufer und deine Bauern bleiben heil. #Läuferpaar Plan: Mit zwei Läufern spielst du ...c6, ...Sd7 und ...0-0, später ...e5. Der Läufer f6 kann über g7 zurück auf die lange Diagonale.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. e5 {Weiß will: deinen Springer sofort vertreiben.} 3... dxe5 {Warum: Nimm den Bauern. Nach dxe5 tauschst du die Damen mit Schach. #Zentrum} 4. dxe5 {Weiß will: zurückschlagen. Jetzt stehen sich die Damen auf der offenen d-Linie gegenüber.} 4... Qxd1+ {Warum: Damentausch mit Schach. Der weiße König muss schlagen und kann nicht mehr rochieren. #Endspiel} 5. Kxd1 {Weiß will: zurückschlagen. Der König steht jetzt auf d1.} 5... Ng4 {Warum: Greift den Bauern e5 an, der nicht mehr zu halten ist. #Zentrum Plan: Hol dir den Bauern e5 mit ...Sxe5 oder ...Sc6. Weiß kann nicht mehr rochieren, du stehst klar besser.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 {Weiß will: erst entwickeln, d4 kommt oft später.} 2... Nf6 {Warum: Greift e4 an. Deckt Weiß ihn nicht, nimmst du ihn. #DruckE4} 3. Nc3 {Weiß will: e4 decken. d4 kommt oft im nächsten Zug.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. d4 {Weiß will: das große Zentrum. Das ist dieselbe Stellung wie nach 2.d4 Sf6 3.Sc3 g6 4.Sf3.} 4... Bg7 {Plan: Als Nächstes ...0-0, dann ...c6 oder ...Sc6 und ...e5. Steht ein weißer Läufer auf c4 und der Springer auf c3, prüfe den Gabeltrick: ...Sxe4, nach Sxe4 folgt ...d5 und du gewinnst die Figur zurück.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Nc3 g6 4. Bc4 {Weiß will: den Läufer auf f7 richten, den Punkt neben deinem König.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. d3 {Weiß will: e4 mit einem Bauern decken.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6. Gegen Lg5 fragt ...h6 den Läufer.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Nc3 g6 4. Bc4 Bg7 5. Ng5 {Weiß will: mit Springer und Läufer zusammen auf f7 drücken.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 vertreibt den Springer. Auf Sxf7 schlägst du ...Txf7: Für Springer und Läufer bekommt Weiß nur Turm und Bauer, das ist gut für dich.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Nc3 g6 4. Bc4 Bg7 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen d4 kommt der Gabeltrick: ...Sxe4, nach Sxe4 folgt ...d5. Gegen d3 oder Te1 ...Sc6 oder ...Lg4 und später ...e5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Nc3 g6 4. Bc4 Bg7 5. d4 {Weiß will: das Zentrum mit d4 verstärken.} 5... O-O {Plan: Gabeltrick: ...Sxe4! Nach Sxe4 greift ...d5 Läufer und Springer zugleich an und du gewinnst die Figur zurück. Sonst ...c6 und ...Lg4.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 {Weiß will: entwickeln und f7 anvisieren, vergisst aber, e4 zu decken.} 3... Nxe4 {Warum: e4 ist nicht gedeckt, also nimm den Bauern. Der Springer kann danach nach f6 zurück. #Zentrum} 4. d3 {Weiß will: den Springer e4 vertreiben und schnell entwickeln. Dafür gibt er einen Bauern.} 4... Nf6 {Warum: Der Springer geht zurück auf sein bestes Feld. Du hast einen Bauern mehr. #Entwicklung} 5. Ng5 {Weiß will: mit Springer und Läufer zusammen f7 angreifen. Dafür hat er den Bauern gegeben.} 5... d5 {Warum: Sperrt den Läufer c4 von f7 ab und greift ihn an. #Zentrum Plan: Du hast einen Bauern mehr. Nach Lb3 entwickelst du ...Lg4 oder ...Lf5 und ...e6. Auf Lb5+ deckst du mit ...c6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. d3 Nf6 5. Bg5 {Weiß will: den Springer f6 fesseln, als Ausgleich für den Bauern.} 5... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto Plan: Du hast einen Bauern mehr: ...Lg7 und ...0-0. Nimmt Weiß auf f6, schlägst du mit dem e-Bauern zurück (...exf6).} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. d3 Nf6 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 6. Ng5 {Weiß will: mit Springer und Läufer zusammen f7 angreifen.} 6... d5 {Warum: Sperrt den Läufer c4 von f7 ab und greift ihn an. #Zentrum Plan: Du hast einen Bauern mehr. Nach Lb3 folgen ...Lg7 und ...0-0. Auf Lb5+ deckst du mit ...c6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. d3 Nf6 5. O-O g6 6. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 6... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto Plan: Du hast einen Bauern mehr: ...h6 fragt den Läufer, dann ...0-0.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. d3 Nf6 5. O-O g6 6. Re1 {Weiß will: den Turm auf die e-Linie stellen.} 6... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto Plan: Du hast einen Bauern mehr: ...0-0 und ...h6. Kommt Sg5, rochierst du einfach.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. O-O {Weiß will: schnell rochieren und mit Te1 auf der e-Linie spielen.} 4... Nf6 {Warum: Der Springer geht zurück auf sein bestes Feld. Du hast einen Bauern mehr. #Entwicklung Plan: Du hast einen Bauern mehr: ...g6, ...Lg7 und ...0-0. Kommt Sg5, sperrt ...d5 den Läufer.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. Qe2 {Weiß will: den Springer e4 angreifen und sich den Bauern zurückholen.} 4... Nf6 {Warum: Der Springer geht zurück auf sein bestes Feld. Du hast einen Bauern mehr. #Entwicklung} 5. Ng5 {Weiß will: mit Springer und Läufer zusammen f7 angreifen.} 5... d5 {Warum: Sperrt den Läufer c4 von f7 ab und greift ihn an. #Zentrum Plan: Du hast einen Bauern mehr. Nach Lb3 entwickelst du ...Lg4 oder ...Lf5 und ...e6. Auf Lb5+ deckst du mit ...c6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. Bc4 Nxe4 4. Qe2 Nf6 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto Plan: Du hast einen Bauern mehr: ...Lg7 und ...0-0. Kommt Sg5, sperrt ...d5 den Läufer.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 {Weiß will: den Läufer früh auf f7 richten, den schwächsten Punkt neben deinem König.} 2... Nf6 {Warum: Greift e4 an und entwickelt. Der Läufer c4 deckt e4 nicht. #DruckE4} 3. d3 {Weiß will: e4 mit einem Bauern decken und den Läufer auf c4 lassen.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Ng5 {Weiß will: mit Springer und Läufer zusammen auf f7 drücken.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 vertreibt den Springer, dann ...c5 oder ...c6 und ...d5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Nf3 Bg7 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6: Du spielst um Raum am Damenflügel. Gegen Sc3 auch ...Lg4.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Nf3 Bg7 5. Nc3 {Weiß will: e4 decken und den Springer zur Mitte entwickeln.} 5... O-O {Plan: ...c5 und ...Sc6. Gegen Lg5 fragt ...h6 den Läufer.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Nf3 Bg7 5. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 fragt den Läufer, dann ...c6 oder ...Sc6. Gegen Dd2 erst ...c6, sonst kostet ...h6 wegen Lxh6 den Bauern.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Plan: ...h6 fragt den Läufer, dann ...c6 oder ...Sc6. Gegen Dd2 erst ...c6, sonst kostet ...h6 wegen Lxh6 den Bauern.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Bg5 Bg7 5. Bxf6 {Weiß will: den Springer tauschen, der e4 angreift.} 5... Bxf6 {Warum: Mit dem Läufer zurückschlagen. Du hast jetzt zwei Läufer und deine Bauern bleiben heil. #Läuferpaar Plan: Mit zwei Läufern spielst du ...c5, ...Sc6 und ...0-0. Der Läufer f6 zielt auf b2.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Bg5 Bg7 5. Nc3 {Weiß will: e4 decken und den Springer zur Mitte entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 fragt den Läufer, dann ...c6 und ...Sbd7. Gegen Dd2 erst ...c6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Bg5 Bg7 5. Qf3 {Weiß will: mit der Dame f7 angreifen und e4 decken.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 fragt den Läufer, dann ...c6 und ...Sbd7. Die Dame auf f3 ist später ein Ziel für ...Lg4.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. Bg5 Bg7 5. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6. ...h6 fragt den Läufer, sobald es passt.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. h3 {Weiß will: Lg4 und Sg4 verhindern.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...c6 mit ...b5: Gegenspiel am Damenflügel gegen den Läufer c4.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. h3 Bg7 5. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...b6 und ...Lb7. Gegen Se2 ist ...d5 gut.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. d3 g6 4. h3 Bg7 5. Nc3 {Weiß will: e4 decken und den Springer zur Mitte entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6, Raum am Damenflügel.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Nc3 {Weiß will: e4 mit dem Springer decken.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Plan: Als Nächstes ...0-0, dann ...c5 oder ...Sc6. Spielt Weiß d4, kommt der Gabeltrick ...Sxe4 nebst ...d5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Nc3 g6 4. d3 {Weiß will: e4 mit einem Bauern decken.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Plan: ...c5 und ...Sc6. Gegen Lg5 fragt ...h6 den Läufer.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Nc3 g6 4. d3 Bg7 5. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 5... O-O {Plan: ...h6 fragt den Läufer, dann ...c6 und ...Sbd7. Gegen Dd2 erst ...c6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Nc3 g6 4. d4 {Weiß will: das Zentrum mit d4 verstärken.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Plan: Gabeltrick: ...Sxe4! Nach Sxe4 greift ...d5 Läufer und Springer zugleich an und du gewinnst die Figur zurück. Sonst ...c6 und ...Lg4.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Nc3 g6 4. d4 Bg7 5. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gabeltrick: ...Sxe4! Nach Sxe4 folgt ...d5. Sonst ...c6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Nf3 {Weiß will: entwickeln, vergisst aber, e4 zu decken. Das ist dieselbe Stellung wie nach 2.Sf3 Sf6 3.Lc4.} 3... Nxe4 {Plan: Weiß hat e4 nicht gedeckt. Nach d3 geht der Springer zurück nach f6, du hast einen Bauern mehr.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Qf3 {Weiß will: mit Dame und Läufer zusammen f7 angreifen. Die Dame deckt auch e4.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. d3 {Weiß will: e4 mit einem Bauern decken.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 5... O-O {Plan: ...h6 fragt den Läufer, dann ...c6 und ...Sbd7. Die Dame auf f3 ist später ein Ziel für ...Lg4.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Qf3 g6 4. d3 Bg7 5. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Die frühe Dame ist ein Ziel: ...Sbd7, ...c6 und ...e5, später jagst du sie mit ...Lg4.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Qf3 g6 4. h3 {Weiß will: Lg4 und Sg4 verhindern.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. g4 {Weiß will: mit Bauern gegen deinen König stürmen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Auf g5 springt der Springer nach h5 (...Sh5). Der Bauernsturm hat nur Löcher gemacht. Gegen d3 ...Sc6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Qf3 g6 4. h3 Bg7 5. d3 {Weiß will: e4 mit einem Bauern decken.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c6, ...Sbd7 und ...e5. Die Dame auf f3 steht dann im Weg.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Qf3 g6 4. h3 Bg7 5. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7, ...c6 und ...e5. Die Dame auf f3 steht dann im Weg.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Qf3 g6 4. d4 {Weiß will: das Zentrum mit d4 verstärken.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. e5 {Weiß will: deinen Springer vertreiben.} 5... dxe5 {Warum: Nimm den Bauern. Damit öffnet sich die d-Linie. #Zentrum} 6. dxe5 {Weiß will: den Springer f6 weiter angreifen. Achtung: ...Sfd7?? scheitert an Dxf7 matt.} 6... Bg4 {Warum: Greift die Dame an, bevor sie f7 schlagen kann. Die d-Linie ist offen, deine Dame zielt auf d1. #Entwicklung Plan: Falle: Geht die Dame nach f4 oder schlägt sie auf b7, setzt ...Dd1 matt! Nach Dd3 tauschst du die Damen (...Dxd3) und holst dir dann e5.} (6... Nfd7?? {Fehler: Der Springer f6 versperrte der Dame den Weg nach f7. Zieht er weg, setzt Dxf7 matt.} 7. Qxf7#) *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Bc4 Nf6 3. Qf3 g6 4. d4 Bg7 5. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 oder ...c5. Auf e5 schlägst du ...dxe5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 {Weiß will: drei Bauern im Zentrum (d4, e4, f4) und dann e5.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Ld3 ...Sc6 oder ...Sa6 und dann ...c5 bzw. ...e5. Gegen Lc4 kommt ...Sxe4 nebst ...d5. Auf e5 schlägst du ...dxe5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. e5 {Weiß will: deinen Springer vertreiben und mit den Bauern Raum gewinnen.} 5... Nfd7 {Warum: Der Springer weicht aus. Gleich greift ...c5 das Zentrum von der Seite an. #DruckD4} 6. Nf3 {Weiß will: d4 und e5 mit dem Springer stützen.} 6... c5 {Warum: Greift d4 an. Weiß hat viele Bauern vorgeschoben, die jetzt schwer zu decken sind. #DruckD4 Plan: Druck auf d4 und e5: ...cxd4, ...Sc6 und ...0-0. Nimmt Weiß auf c5 (dxc5), antwortest du ...dxe5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 Bg7 5. e5 Nfd7 6. Bc4 {Weiß will: f7 anvisieren und e6 vorbereiten.} 6... c5 {Warum: Greift d4 an, das Zentrum bekommt Risse. #DruckD4 Plan: Auf e6 schlägst du mit dem f-Bauern (...fxe6). Auf Sf3 nimmst du ...cxd4. Danach ...Sc6 und ...0-0.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5 Bg7 5. Qd2 {Weiß will: Lh6 und den Tausch deines wichtigen Läufers g7.} 5... h6 {Warum: Fragt den Läufer. Weiß muss sich entscheiden, wohin er geht. #Läuferjagd} 6. Be3 {Weiß will: den Läufer behalten und weiter auf h6 zielen.} 6... Ng4 {Warum: Greift den Läufer e3 an. Mit ...Sxe3 bekommst du das Läuferpaar. #Läuferpaar Plan: Bleibt der Läufer auf e3, nimm ihn mit ...Sxe3 und du hast das Läuferpaar. Geht er nach f4, folgen ...Sc6 und ...e5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5 Bg7 5. Qd2 h6 6. Bf4 {Weiß will: Lxh6 vorbereiten.} 6... c6 {Warum: Bereitet ...b5 vor. Du spielst am Damenflügel, statt passiv zu warten. #Damenflügel Plan: ...b5, ...Sbd7 und ...Lb7: Gegenspiel am Damenflügel, gerade wenn Weiß lang rochiert.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5 Bg7 5. Qd2 h6 6. Bh4 {Weiß will: die Fesselung auf f6 halten.} 6... g5 {Warum: Löst die Fesselung. Der Läufer muss nach g3, und ...Sh5 kann ihn dort abtauschen. #Läuferjagd Plan: Nach Lg3 tauscht ...Sh5 den Läufer ab. Danach ...c6 und ...Sd7, dein König bleibt erst noch in der Mitte.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 {Weiß will: Dd2 und Lh6, um deinen Läufer g7 zu tauschen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. f3 {Weiß will: e4 fest decken und später mit g4 und h4 angreifen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Dd2 sofort ...c5 oder ...e5: Angriff im Zentrum ist die beste Antwort auf Bauernstürme am Flügel.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 {Weiß will: Lh6 und den Läufertausch, oft mit langer Rochade.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Gegen Lh6 spielst du ...e5 und lässt den Läufertausch zu. Rochiert Weiß lang, greifst du mit ...c6 und ...b5 an. Gegen f3 ...c5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 {Weiß will: e4 mit dem Läufer decken.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. f4 {Weiß will: mit f4 viel Raum, das Ziel ist e5.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5 oder ...c5: Weiß hat f4 gezogen, jetzt sind e4 und d4 angreifbar.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Nf3 {Weiß will: entwickeln und schnell rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 oder ...Sc6, dann ...e5, wie gegen den London-Aufbau. Mit ...a5 sicherst du dir das Feld c5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Nf3 Bg7 5. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 oder ...Sc6, dann ...e5, wie gegen den London-Aufbau.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. c4 {Weiß will: noch mehr Raum. Die Bauern c4, d4 und e4 sind wie im Königsinder.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nc3 {Weiß will: e4 decken und den Springer zur Mitte entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Wie im Königsinder: ...Sc6 oder ...c5 bzw. ...e5. Gegen Le3 greift ...Sg4 den Läufer an.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. c4 Bg7 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: Wie im Königsinder: ...Lg4 oder ...Sc6 und ...e5.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Ne2 {Weiß will: entwickeln, ohne den f-Bauern zu blockieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5, vorbereitet mit ...Sbd7 oder ...Sc6. Gegen c4 ist ...Sc6 gut.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. Ne2 Bg7 5. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5, vorbereitet mit ...Sbd7 oder ...Sc6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Ne2 {Weiß will: entwickeln, ohne den f-Bauern zu blockieren.} 5... O-O {Plan: ...e5, vorbereitet mit ...Sbd7 oder ...Sc6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. c3 Bg7 5. f4 {Weiß will: mit f4 viel Raum, das Ziel ist e5.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 gegen d4, später ...Sc6. Weiß hat f4 gezogen, das Zentrum wird angreifbar.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. c3 Bg7 5. Nf3 {Weiß will: entwickeln und schnell rochieren.} 5... O-O {Plan: ...Sbd7 oder ...Sc6, dann ...e5, wie gegen den London-Aufbau.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. d4 Nf6 3. Bd3 g6 4. c3 Bg7 5. h3 {Weiß will: Lg4 und Sg4 verhindern.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...Sbd7 und ...e5. Weiß hat Zeit für h3 verbraucht.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 {Weiß will: e4 mit einem Bauern decken, ein ruhiger Aufbau.} 3... g6 {Warum: Platz für den Läufer auf g7, dein Königsinder-Aufbau. #Fianchetto} 4. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. O-O {Weiß will: den König in Sicherheit bringen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5 und ...Sc6, wie gegen den Königsindischen Angriff.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Be2 Bg7 5. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5, dazu ...Sc6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Be2 Bg7 5. Nc3 {Weiß will: e4 decken und den Springer zur Mitte entwickeln.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...e5 oder ...c5, dazu ...Sc6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Nc3 {Weiß will: e4 decken und den Springer zur Mitte entwickeln.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... O-O {Plan: ...e5 oder ...c5, dazu ...Sc6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Nc3 Bg7 5. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 fragt den Läufer, dann ...c5. Gegen Dd2 sofort ...c5. Auf Lxf6 schlägst du ...Lxf6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Nc3 Bg7 5. Be3 {Weiß will: Dd2 und Lh6.} 5... e5 {Warum: Gegen den ruhigen Aufbau setzt du einen Bauern ins Zentrum, wie im Königsinder. #e5Hebel Plan: ...0-0 und ...c5 oder ...c6. Gegen Dd2 greift ...Sg4 den Läufer e3 an.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Nc3 Bg7 5. Bd2 {Weiß will: später Dc1 und Lh6, um deinen Läufer zu tauschen.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 oder ...e5, dazu ...Sc6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. g3 {Weiß will: den Läufer auf die lange Diagonale stellen.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Bg2 {Weiß will: den Läufer auf die lange Diagonale stellen und rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...c5 und ...Sc6, später ...e5, ein ruhiges Spiel ohne Risiko.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Bg5 {Weiß will: den Springer f6 fesseln oder tauschen, der e4 angreift.} 4... Bg7 {Warum: Der Läufer zielt über die lange Diagonale ins Zentrum. #Fianchetto} 5. Nc3 {Weiß will: e4 decken und den Springer zur Mitte entwickeln.} 5... O-O {Plan: ...h6 fragt den Läufer, dann ...c5. Gegen Dd2 sofort ...c5. Auf Lxf6 schlägst du ...Lxf6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Bg5 Bg7 5. Be2 {Weiß will: ruhig entwickeln und kurz rochieren.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 fragt den Läufer, dann ...c5 und ...Sc6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Bg5 Bg7 5. Bxf6 {Weiß will: den Springer tauschen, der e4 angreift.} 5... Bxf6 {Warum: Mit dem Läufer zurückschlagen. Du hast jetzt zwei Läufer und deine Bauern bleiben heil. #Läuferpaar Plan: Mit zwei Läufern spielst du ...c5, ...Sc6 und ...0-0.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. d3 g6 4. Bg5 Bg7 5. c3 {Weiß will: d4 stützen bzw. vorbereiten.} 5... O-O {Warum: König in Sicherheit, dein Aufbau steht. #Königssicherheit Plan: ...h6 und ...c5. Auf Lxf6 schlägst du ...Lxf6.} *
+
+[Event "Pirc 2026-12"]
+1. e4 d6 2. Nf3 Nf6 3. e5 {Weiß will: deinen Springer sofort vertreiben.} 3... dxe5 {Warum: Nimm den Bauern, dann ist Weiß sein Zentrum los. #Zentrum} 4. Nxe5 {Weiß will: den Springer stark in der Mitte aufstellen.} 4... Nbd7 {Warum: Bietet den Tausch des starken Springers e5 an. #Entwicklung Plan: Tausch den Springer ab (...Sxe5 bzw. auf Sxd7 ...Lxd7), dann ...g6, ...Lg7 und ...0-0.} *
+

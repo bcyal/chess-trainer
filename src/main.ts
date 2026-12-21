@@ -4,6 +4,8 @@ import './styles.css';
 import { registerSW } from 'virtual:pwa-register';
 import { app } from './app';
 import { planReview, nextLearnLine, introducedToday } from './core/session';
+import { lineFrequency } from './core/explorer';
+import type { RepLine } from './core/repertoire';
 import { nextDueText } from './core/scheduler';
 import { Trainer, type Item } from './ui/trainer';
 import { Sparring, sparringSetup } from './ui/screens/sparring';
@@ -49,7 +51,9 @@ function learnItems(skip: Set<string>, prefix?: string): Item[] | null {
   const rep = app.rep;
   const repLines = prefix ? linesByPrefix(prefix) : rep.lines;
   const sub = { ...rep, lines: repLines };
-  const n = nextLearnLine(sub, app.cards, skip);
+  // Ohne Auswahl: die Linie zuerst, die in Partien deiner Stufe am häufigsten vorkommt
+  const weight = prefix ? undefined : (l: RepLine) => lineFrequency(l.sans, l.fens, app.explorer, app.bucket, rep.color);
+  const n = nextLearnLine(sub, app.cards, skip, weight);
   if (!n) return null;
   skip.add(n.line.id);
   const stopAt = n.line.sans.length - 1;

@@ -42,14 +42,21 @@ export function planReview(rep: Repertoire, dueIds: Set<string>, max = 1000): Pl
   return plans;
 }
 
-/** Nächste Linie mit neuen (noch nicht eingeführten) Karten, in Repertoire-Reihenfolge. */
-export function nextLearnLine(rep: Repertoire, known: Map<string, CardState>, skip: Set<string> = new Set()): { line: RepLine; newIdx: number[] } | null {
+/**
+ * Nächste Linie mit neuen Karten. Mit weight: die wichtigste zuerst (z. B. wie oft man sie in Partien
+ * der eigenen Stufe erreicht); sonst in Repertoire-Reihenfolge.
+ */
+export function nextLearnLine(rep: Repertoire, known: Map<string, CardState>, skip: Set<string> = new Set(), weight?: (l: RepLine) => number): { line: RepLine; newIdx: number[] } | null {
+  let best: { line: RepLine; newIdx: number[]; w: number } | null = null;
   for (const line of rep.lines) {
     if (skip.has(line.id)) continue;
     const newIdx = cardIndices(rep, line).filter((i) => !known.has(cardId(rep.id, line.fens[i])));
-    if (newIdx.length) return { line, newIdx };
+    if (!newIdx.length) continue;
+    if (!weight) return { line, newIdx };
+    const w = weight(line);
+    if (!best || w > best.w) best = { line, newIdx, w };
   }
-  return null;
+  return best && { line: best.line, newIdx: best.newIdx };
 }
 
 /** Wie viele Karten wurden heute neu eingeführt (für das Tageslimit)? */

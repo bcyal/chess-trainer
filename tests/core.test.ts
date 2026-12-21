@@ -9,7 +9,7 @@ import { autoGrade, newCardState, rate, introduce, isDue, Rating, State, cardId,
 import { planReview, nextLearnLine, cardIndices, expectedMoves } from '../src/core/session';
 import { pickOpponentMove, weightedIndex } from '../src/core/opponent';
 import { movesFor, bucketFor, type ExplorerData } from '../src/core/explorer';
-import { coverage } from '../src/core/coverage';
+import { coverage, gameCoverage } from '../src/core/coverage';
 import { STRUCTURES, detectStructure, exampleFen } from '../src/core/structures';
 import { applyGrowth, chesscomToLichess } from '../src/core/rating';
 import { mergeData, type ExportFile } from '../src/core/sync';
@@ -169,6 +169,10 @@ describe('Sessions', () => {
     expect(n.line.sans[0]).toBe('d4');
     expect(n.newIdx[0]).toBe(1);
   });
+  it('Lernen: mit Gewichtung zuerst die häufigste Linie', () => {
+    const n = nextLearnLine(r, new Map(), new Set(), (l) => (l.sans[0] === 'e4' ? 2 : 1))!;
+    expect(n.line.sans[0]).toBe('e4');
+  });
   it('Review: deckt alle fälligen Karten mit wenigen Linien ab', () => {
     const due = new Set(myPositions(r).map((p) => cardId(r.id, p.fen)));
     const plan = planReview(r, due);
@@ -253,12 +257,19 @@ describe('Gegner nach Rating', () => {
 describe('Lücken-Finder', () => {
   const r = rep();
   it('findet ungedeckte häufige Züge und berechnet die Abdeckung', () => {
-    const ex = fakeExplorer(r.rootFen, { 1200: [['e2e4', 'e4', 600], ['d2d4', 'd4', 300], ['g1f3', 'Nf3', 100]] });
+    const ex = fakeExplorer(r.rootFen, { 1200: [['a2a3', 'a3', 600], ['d2d4', 'd4', 300], ['g1f3', 'Nf3', 100]] });
     const c = coverage(r, ex, 1200);
     expect(c.relevant).toBe(3);
     expect(c.covered).toBe(2);
-    expect(c.gaps[0].san).toBe('e4');
+    expect(c.gaps[0].san).toBe('a3');
     expect(c.percent).toBeCloseTo(66.7, 0);
+  });
+  it('Partien-Abdeckung: gewichtet nach Häufigkeit', () => {
+    const ex = fakeExplorer(r.rootFen, { 1200: [['e2e4', 'e4', 600], ['d2d4', 'd4', 300], ['a2a3', 'a3', 100]] });
+    const g = gameCoverage(r, ex, 1200);
+    expect(g.percent).toBeCloseTo(90, 0);
+    expect(g.gaps[0].san).toBe('a3');
+    expect(g.gaps[0].prob).toBeCloseTo(0.1, 2);
   });
   it('erkennt Lichess-Rochaden (e1h1) und Zugumstellungen als gedeckt', () => {
     const reti = fenAfter('1.Nf3 Nf6 2.g3 g6 3.Bg2 Bg7');

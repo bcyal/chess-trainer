@@ -1,6 +1,6 @@
 import { app } from '../../app';
 import { repStats, streak, accuracy, tagMastery } from '../../core/stats';
-import { coverage } from '../../core/coverage';
+import { gameCoverage } from '../../core/coverage';
 import { introducedToday } from '../../core/session';
 import { esc, pct, whenText } from '../dom';
 import { icon } from '../icons';
@@ -22,7 +22,7 @@ export function home(root: HTMLElement, go: (to: string) => void) {
   const newToday = Math.max(0, Math.min(app.settings.dailyNewLimit - today, st.newLeft));
   const sk = streak(app.logs);
   const acc = accuracy(app.logs);
-  const cov = app.explorer ? coverage(rep, app.explorer, app.bucket) : null;
+  const cov = app.explorer ? gameCoverage(rep, app.explorer, app.bucket) : null;
   const tags = tagMastery(rep, app.cards).slice(0, 8);
   const hour = new Date().getHours();
   const greet = hour < 11 ? 'Guten Morgen' : hour < 18 ? 'Hallo' : 'Guten Abend';
@@ -67,7 +67,7 @@ export function home(root: HTMLElement, go: (to: string) => void) {
     <section class="card">
       <div class="card-h"><h2>Repertoire-Stand</h2><a href="#/coverage" class="link">Lücken${icon('chev')}</a></div>
       ${cov ? `<div class="meter"><i style="width:${cov.percent}%"></i></div>
-        <p class="muted">Auf <b class="accent">${cov.percent} %</b> der Weiß-Züge, die Spieler deiner Stufe auf Lichess oft spielen, hat das Repertoire eine Antwort.</p>`
+        <p class="muted">In <b class="accent">${Math.round(cov.percent)} %</b> der Partien deiner Stufe hat dein Repertoire bis Zug 6 (oder bis zum Plan) auf jeden weißen Zug eine Antwort.</p>`
       : `<p class="muted">Noch keine Lichess-Statistik vorhanden.</p>`}
     </section>
 

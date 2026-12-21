@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { Chess } from 'chess.js';
 import type { Repertoire } from '../src/core/repertoire';
 import { oppPositions } from '../src/core/repertoire';
-import { coverage } from '../src/core/coverage';
+import { coverage, gameCoverage } from '../src/core/coverage';
 import { bucketFor, type ExplorerData } from '../src/core/explorer';
 import { formatLine } from '../src/core/notation';
 import { fullFen, normFen } from '../src/core/fen';
@@ -38,13 +38,14 @@ for (const f of fens) {
 client.save();
 const data: ExplorerData = { fetchedAt: new Date().toISOString(), speeds: ['blitz', 'rapid'], buckets: BUCKETS, positions };
 const cov = coverage(rep, data, bucket);
-console.log(`Abdeckung Stufe ${bucket}: ${cov.percent} % (${cov.covered}/${cov.relevant}), ${cov.gaps.length} Lücken`);
+const game = gameCoverage(rep, data, bucket);
+console.log(`Partien vorbereitet (Stufe ${bucket}): ${game.percent} %; Zug-Abdeckung ${cov.percent} % (${cov.covered}/${cov.relevant})`);
 
 // Vorschläge für die wichtigsten Lücken
 const engine = new NodeEngine('single');
 const rows: string[] = [];
 let n = 0;
-for (const g of cov.gaps) {
+for (const g of game.gaps) {
   n++;
   const line = formatLine([...g.path, g.san], 'en');
   const pctW = Math.round((g.white / g.games) * 100), pctD = Math.round((g.draws / g.games) * 100), pctB = 100 - pctW - pctD;
@@ -60,9 +61,9 @@ for (const g of cov.gaps) {
       const exTxt = m ? `, ${Math.round((games / Math.max(1, ex.total)) * 100)} % gespielt, Schwarz ${Math.round((m[4] / Math.max(1, games)) * 100)} %` : '';
       return `${san} (${(-r.cp / 100 >= 0 ? '+' : '') + (-r.cp / 100).toFixed(2)} für Schwarz${exTxt})`;
     }).join('; ');
-    process.stdout.write(`\r  Vorschläge: ${n}/${Math.min(top, cov.gaps.length)}`);
+    process.stdout.write(`\r  Vorschläge: ${n}/${Math.min(top, game.gaps.length)}`);
   }
-  rows.push(`| ${n} | ${line} | **${g.san}** | ${(g.share * 100).toFixed(1)} % | ${g.games} | ${pctW}/${pctD}/${pctB} | ${sug} |`);
+  rows.push(`| ${n} | ${line} | **${g.san}** | ${(g.prob * 100).toFixed(2)} % | ${(g.share * 100).toFixed(1)} % | ${g.games} | ${pctW}/${pctD}/${pctB} | ${sug} |`);
 }
 client.save();
 engine.quit();
@@ -72,14 +73,18 @@ const md = `# Lücken-Bericht (Stufe ${bucket}–${bucket + 199}, Blitz + Rapid)
 
 Stand: ${new Date().toLocaleString('de-DE')}
 
-**Abdeckung: ${cov.percent} %** (${cov.covered} von ${cov.relevant} Weiß-Zügen bis Zug 10 mit mindestens 2 % Häufigkeit haben eine geübte Antwort).
+**Partien vorbereitet: ${game.percent} %** (Anteil der Partien der Stufe, in denen das Repertoire bis Zug 6 oder bis zum Plan auf jeden weißen Zug antwortet; davon ${game.planPercent} % bis zum Plan).
+
+Zug-Abdeckung (alt): ${cov.percent} % (${cov.covered} von ${cov.relevant} Weiß-Zügen bis Zug 10 mit mindestens 2 % Häufigkeit).
+
+Lücken sortiert nach Anteil der Partien, in denen sie vorkommen.
 
 So geht es weiter: Für jede Lücke eine Antwort wählen (Vorschlag unten: Stockfish Tiefe ${depth}, dazu wie oft und wie erfolgreich Schwarz sie in deiner Stufe spielt), mit Erklärung im Kommentarformat in \`data/repertoires/kid-black.pgn\` eintragen, dann \`npm run data\`, \`npm run explorer\` und diesen Bericht neu erzeugen.
 
 Ergebnis = Weiß gewinnt / Remis / Schwarz gewinnt in Prozent.
 
-| Nr | Stellung | Lücke | Häufigkeit | Partien | Ergebnis W/R/S | Vorschläge für Schwarz |
-|---:|---|---|---:|---:|---|---|
+| Nr | Stellung | Lücke | Anteil Partien | in der Stellung | Partien | Ergebnis W/R/S | Vorschläge für Schwarz |
+|---:|---|---|---:|---:|---:|---|---|
 ${rows.join('\n')}
 `;
 writeFileSync(join(ROOT, 'coverage.md'), md);

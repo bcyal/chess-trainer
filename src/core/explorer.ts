@@ -23,6 +23,18 @@ export interface MoveStat { uci: string; san: string; games: number; share: numb
  * Zugstatistik einer Stellung für eine Stufe. Unter `minGames` Partien werden die Nachbarstufen dazugenommen.
  * share = Partien des Zugs / alle Partien der Stellung.
  */
+/** Wie oft erreicht man das Ende einer Linie in Partien der Stufe? Produkt der Anteile der Gegnerzüge. */
+export function lineFrequency(sans: string[], fens: string[], data: ExplorerData | undefined, bucket: number, myColor: 'w' | 'b'): number {
+  let p = 1;
+  for (let i = 0; i < sans.length; i++) {
+    if (fens[i].split(' ')[1] === myColor) continue;
+    const { moves, total } = movesFor(data, fens[i], bucket);
+    const m = moves.find((x) => x.san === sans[i]);
+    p *= m ? m.share : total ? 0.005 : 0.05;
+  }
+  return p;
+}
+
 export function movesFor(data: ExplorerData | undefined, fen: string, bucket: number, minGames = 50): { total: number; moves: MoveStat[]; buckets: number[] } {
   const pos = data?.positions[fen];
   if (!pos) return { total: 0, moves: [], buckets: [] };
