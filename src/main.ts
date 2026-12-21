@@ -12,7 +12,7 @@ import { home } from './ui/screens/home';
 import { treeScreen, linesByPrefix } from './ui/screens/tree';
 import { plansScreen, coverageScreen, settingsScreen } from './ui/screens/other';
 import { icon } from './ui/icons';
-import { esc, sheet, toast, whenText, closeAllSheets } from './ui/dom';
+import { esc, sheet, toast, whenText, closeAllSheets, sleep } from './ui/dom';
 import { unlockAudio } from './ui/sound';
 import { notationHelp } from './ui/help';
 
@@ -74,6 +74,36 @@ function addBack(from: string) {
 
 /** Wartende neue Version (wird beim nächsten ruhigen Seitenwechsel geladen). */
 let pendingUpdate: (() => void) | null = null;
+
+/**
+ * Notbremse für hängende Updates: Ist auf dem Server eine andere Version als hier,
+ * und hat der Service Worker nach 20 s noch nicht neu geladen, Offline-Speicher leeren und neu laden.
+ * Der Lernfortschritt liegt in IndexedDB und bleibt erhalten.
+ */
+let versionChecking = false;
+async function versionCheck() {
+  if (versionChecking || import.meta.env.DEV) return;
+  versionChecking = true;
+  try {
+    const r = await fetch(`${import.meta.env.BASE_URL}version.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) return;
+    const { build } = await r.json() as { build: string };
+    if (!build || build === __BUILD__) return;
+    // pro Server-Version nur ein Versuch (sonst Endlosschleife, falls Safari noch eine alte Seite zwischenspeichert)
+    if (localStorage.getItem('hardReset') === build) return;
+    await sleep(20000);
+    const hard = async () => {
+      localStorage.setItem('hardReset', build);
+      const regs = await navigator.serviceWorker?.getRegistrations?.() ?? [];
+      await Promise.all(regs.map((g) => g.unregister()));
+      if ('caches' in window) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+      // Abfrage-Parameter umgeht den HTTP-Zwischenspeicher für index.html
+      location.replace(`${location.pathname}?v=${encodeURIComponent(build)}${location.hash}`);
+    };
+    pendingUpdate = () => { void hard(); };
+    if (!document.body.classList.contains('focus')) pendingUpdate();
+  } catch { /* offline: egal */ } finally { versionChecking = false; }
+}
 
 function route() {
   if (pendingUpdate) { const u = pendingUpdate; pendingUpdate = null; u(); return; }
@@ -258,9 +288,10 @@ async function start() {
     onOfflineReady() { toast('Bereit für offline.', 'good'); },
     onRegisteredSW(_url, r) {
       if (!r) return;
-      const check = () => { if (navigator.onLine) r.update().catch(() => undefined); };
+      const check = () => { if (navigator.onLine) { r.update().catch(() => undefined); void versionCheck(); } };
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
       setInterval(check, 60 * 60 * 1000);
+      void versionCheck();
     },
   });
 }
