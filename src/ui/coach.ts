@@ -8,6 +8,7 @@ import { evalText, lossVerdict } from '../core/analysis';
 import { engine } from '../engine/engine';
 import { Chess } from 'chess.js';
 import { fullFen } from '../core/fen';
+import type { Board } from './board';
 
 export const n = () => app.settings.notation;
 export const san = (s: string) => showSan(s, n());
@@ -153,4 +154,26 @@ export function centerChip(el: HTMLElement, sel = '.cur') {
   const a = el.getBoundingClientRect(), b = cur.getBoundingClientRect();
   const left = el.scrollLeft + (b.left - a.left) - (el.clientWidth - b.width) / 2;
   el.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+}
+
+/**
+ * Zugleiste: Tippen auf einen gespielten Zug zeigt die Stellung danach.
+ * Tippen auf den letzten Zug, aufs Brett oder „Zurück zur Partie“ zeigt wieder die echte Stellung.
+ */
+export function bindPeek(el: HTMLElement, board: Board, startFen: () => string) {
+  const clear = () => el.querySelectorAll('.chip.peek').forEach((c) => c.classList.remove('peek'));
+  el.onclick = (e) => {
+    const chip = (e.target as HTMLElement).closest<HTMLElement>('.chip[data-i]');
+    if (!chip) return;
+    const i = Number(chip.dataset.i);
+    const hist = board.chess.history({ verbose: true });
+    if (i >= hist.length - 1) { board.unpeek(); return; }
+    const c = new Chess(fullFen(startFen()));
+    for (const m of hist.slice(0, i + 1)) c.move(m.san);
+    const last = hist[i];
+    board.peek(c.fen(), [last.from, last.to]);
+    clear();
+    chip.classList.add('peek');
+  };
+  board.onUnpeek = clear;
 }

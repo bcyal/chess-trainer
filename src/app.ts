@@ -38,7 +38,7 @@ export interface Settings {
 export type CoordMode = 'all' | 'edge' | 'off';
 
 export const DEFAULTS: Settings = {
-  notation: 'de',
+  notation: 'en',
   rating: DEFAULT_RATING,
   ratingNote: '',
   lichessName: '',
@@ -53,7 +53,7 @@ export const DEFAULTS: Settings = {
   moveWords: true,
   ignoreMute: true,
   evalBar: true,
-  v: 2,
+  v: 3,
 };
 
 interface RepIndexEntry { id: string; name: string; color: string; file: string }
@@ -89,6 +89,8 @@ class App {
     this.settings = { ...DEFAULTS, ...stored };
     // v2: neuer Standard-Gegner „Repertoire“ (bleibt in deinen Linien)
     if (!stored.v) { this.settings.sparringMode = 'rep'; this.settings.v = 2; }
+    // v3: englische Abkürzungen (N B R Q K) als Standard, auf Wunsch des Nutzers
+    if ((stored.v ?? 0) < 3) { this.settings.notation = 'en'; this.settings.v = 3; await store.setKv('settings', this.settings); }
     if (/Duolingo/.test(this.settings.ratingNote)) this.settings.ratingNote = '';
     if (!this.reps.has(this.settings.repId)) this.settings.repId = this.index[0]?.id;
     this.customLines = await store.getKv<CustomLine[]>('customLines', []);

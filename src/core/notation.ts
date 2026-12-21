@@ -26,7 +26,12 @@ export function showSan(san: string, n: Notation): string {
 
 /** Figurenbuchstaben in Fließtext ersetzen, z. B. "...Nc6" → "...Sc6". */
 export function textToNotation(text: string, n: Notation): string {
-  if (n === 'en') return text;
+  if (n === 'en') {
+    // Erklärungen sind meist mit deutschen Buchstaben geschrieben (Sxe4, Lg5, 0-0) → englisch
+    return text.replace(/(^|[\s(.\-–/,;:„"'])([SLTDK])(x?[a-h]?[1-8]?x?[a-h][1-8])/g, (_, pre, p, rest) => pre + DE_TO_EN[p] + rest)
+      .replace(/(^|[^\d-])0-0-0(?![\d-])/g, '$1O-O-O')
+      .replace(/(^|[^\d-])0-0(?![\d-])/g, '$1O-O');
+  }
   return text.replace(/(^|[\s(.\-–/,;:„"'])([NBRQK])(x?[a-h]?[1-8]?x?[a-h][1-8])/g, (_, pre, p, rest) => pre + EN_TO_DE[p] + rest)
     .replace(/\bO-O-O\b/g, '0-0-0')
     .replace(/\bO-O\b/g, '0-0');

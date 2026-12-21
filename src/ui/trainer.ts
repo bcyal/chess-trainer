@@ -76,7 +76,9 @@ export class Trainer {
     this.$('#t-back').onclick = () => { this.destroy(); this.onExit(); };
     this.$('#t-help').onclick = () => notationHelp();
     this.$('#t-hint').onclick = () => this.hint?.();
+    C.bindPeek(this.$('#t-moves'), this.board, () => this.lineStart);
   }
+  private lineStart = '';
 
   private $(s: string) { return this.root.querySelector(s) as HTMLElement; }
   private hint: (() => void) | null = null;
@@ -95,7 +97,7 @@ export class Trainer {
       if (askCur && i === upto) return `<span class="chip cur mine ask pulse" title="Dein Zug">?</span>`;
       const hidden = i > upto;
       const cls = ['chip', i === upto ? 'cur' : '', hidden ? 'future' : '', mark?.i === i ? mark.cls : '', line.fens[i].split(' ')[1] === app.rep.color ? 'mine' : ''].join(' ');
-      return `<span class="${cls}">${hidden ? '·' : esc(C.moveLabel(i, s))}</span>`;
+      return `<span class="${cls}"${hidden ? '' : ` data-i="${i}" role="button"`}>${hidden ? '·' : esc(C.moveLabel(i, s))}</span>`;
     });
     const el = this.$('#t-moves');
     el.innerHTML = chips.join('');
@@ -134,6 +136,7 @@ export class Trainer {
     const rep = app.rep;
     const { line, stopAt, phase } = item;
     const mine = new Set(cardIndices(rep, line));
+    this.lineStart = line.fens[0];
     this.board.set(line.fens[0]);
     this.coach(C.promptCard(phase === 'show' ? 'Neue Linie' : 'Los geht’s', phase === 'show' ? 'Der grüne Pfeil zeigt deinen Zug. Lies, warum, und spiel ihn nach.' : 'Jetzt ohne Pfeil: Spiel deine Züge aus dem Kopf. Weiß zieht von selbst.'));
     let errors = 0;

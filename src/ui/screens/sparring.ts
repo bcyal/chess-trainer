@@ -61,6 +61,8 @@ export class Sparring {
   private sans: string[] = [];
   private fens: string[] = [];
   private hits = 0;
+  /** Repertoire-Züge, die neu waren und nur gezeigt wurden (zählen nicht) */
+  private shown = 0;
   private tries = 0;
   private deviation: Deviation | null = null;
   private suggestion: Promise<string | undefined> | null = null;
@@ -113,6 +115,7 @@ export class Sparring {
     if (ev) ev.onclick = () => toast(`Computer: ${this.evalWords}`, 'info', 3500);
     this.board.set(app.rep.rootFen);
     this.fens = [normFen(this.board.fen)];
+    C.bindPeek(this.$('#s-moves'), this.board, () => app.rep.rootFen);
   }
 
   private coach(h: string) { const c = this.$('#s-coach'); c.innerHTML = h; c.scrollTop = 0; }
@@ -125,7 +128,7 @@ export class Sparring {
   private moves() {
     const el = this.$('#s-moves');
     this.evalNow();
-    el.innerHTML = this.sans.map((s, i) => `<span class="chip ${i === this.sans.length - 1 ? 'cur' : ''} ${this.bookUntil !== null && i >= this.bookUntil ? 'off' : ''}">${esc(C.moveLabel(i, s))}</span>`).join('');
+    el.innerHTML = this.sans.map((s, i) => `<span class="chip ${i === this.sans.length - 1 ? 'cur' : ''} ${this.bookUntil !== null && i >= this.bookUntil ? 'off' : ''}" data-i="${i}" role="button">${esc(C.moveLabel(i, s))}</span>`).join('');
     C.centerChip(el);
   }
   private bookUntil: number | null = null;
@@ -230,6 +233,7 @@ export class Sparring {
           const ms = performance.now() - t0;
           this.sans.push(mv.san); this.fens.push(normFen(this.board.fen)); this.moves();
           this.board.arrows([]);
+          if (fresh) this.shown++;
           if (first && !fresh) {
             this.hits++; this.tries++;
             this.board.flash('good'); sound.good(); buzz(15);
@@ -412,6 +416,16 @@ export class Sparring {
     }
   }
 
+  private openingSummary(): string {
+    const until = `Repertoire bis Zug ${Math.max(1, Math.ceil((this.bookUntil ?? this.sans.length) / 2))}.`;
+    const neu = this.shown === 1 ? '1 Zug war neu für dich' : `${this.shown} Züge waren neu für dich`;
+    if (this.tries) {
+      return `Eröffnung: <b>${this.hits} von ${this.tries}</b> gelernten Zügen auf Anhieb richtig${this.shown ? `, ${neu} (nur gezeigt)` : ''}. ${until}`;
+    }
+    if (this.shown) return `Eröffnung: ${neu} und ${this.shown === 1 ? 'wurde' : 'wurden'} nur gezeigt, nicht bewertet. Lerne die Linie, dann zählt sie hier. ${until}`;
+    return `Eröffnung: Weiß hat dein Repertoire früh verlassen. ${until}`;
+  }
+
   private finish(result: string) {
     if (!this.alive || this.finished) return;
     this.finished = true;
@@ -420,7 +434,7 @@ export class Sparring {
     const devPly = dev ? dev.path.length : 0;
     sheet(`
       <h2>${esc(result)}</h2>
-      <p>Eröffnung: <b>${this.hits} von ${this.tries}</b> Repertoire-Zügen auf Anhieb richtig. Repertoire bis Zug ${Math.ceil((this.bookUntil ?? this.sans.length) / 2)}.</p>
+      <p>${this.openingSummary()}</p>
       ${this.bookUntil !== null ? `<p>Danach: ${[this.after.good ? `${this.after.good}× gut` : '', this.after.inacc ? `${this.after.inacc}× ungenau` : '', this.after.mistake ? `${this.after.mistake}× Fehler` : '', this.after.blunder ? `${this.after.blunder}× grober Fehler` : ''].filter(Boolean).join(', ') || 'keine Züge bewertet'}.</p>` : ''}
       ${this.levelMsg ? `<p class="note good">${esc(this.levelMsg)}</p>` : ''}
       ${dev ? `<div class="card inset" id="dev">

@@ -467,3 +467,9 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .plan-more summary { margin: 0; }
 .bk-plan { margin-top: 6px; }
 .bk-plan > b { font-size: 14.5px; }
+
+/* --- Frühere Züge ansehen --- */
+.chip[data-i] { cursor: pointer; }
+.chip.peek { border-color: var(--sky); color: var(--ink); background: #7cc4ff22; }
+.board-frame.peeking .board { filter: saturate(.7) brightness(.92); }
+.peek-back { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 5; min-height: 44px; padding: 0 18px; border: 1px solid #7cc4ff88; border-radius: 22px; background: rgba(20, 17, 15, .88); color: var(--ink); font: 650 15px/1 var(--font); box-shadow: 0 6px 20px #0008; cursor: pointer; white-space: nowrap; }

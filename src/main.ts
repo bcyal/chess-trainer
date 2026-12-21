@@ -180,7 +180,7 @@ function route() {
         ${group('Nachschlagen', [
           ['#/tree', 'tree', 'Alle Linien', `Deine ${rep.lines.length} Linien als Baum`],
           ['#/plans', 'compass', 'Pläne', 'Was tun, wenn die Züge aus dem Kopf zu Ende sind'],
-          ['#/help', 'help', 'Züge lesen', 'Was 6...e5 und Sf3 bedeuten'],
+          ['#/help', 'help', 'Züge lesen', app.settings.notation === 'de' ? 'Was 6...e5 und Sf3 bedeuten' : 'Was 6...e5 und Nf3 bedeuten'],
         ])}
         ${group('App', [
           ['#/settings', 'gear', 'Einstellungen', 'Stufe, Feldnamen, Ton, Laptop ↔ iPhone'],

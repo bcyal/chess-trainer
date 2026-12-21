@@ -4,7 +4,7 @@ import { gameCoverage } from '../../core/coverage';
 import { introducedToday } from '../../core/session';
 import { esc, pct, whenText } from '../dom';
 import { icon } from '../icons';
-import { tagName } from '../coach';
+import { tagName, txt } from '../coach';
 import { bandText } from './sparring';
 
 function ring(p: number, label: string, sub: string) {
@@ -48,7 +48,7 @@ export function home(root: HTMLElement, go: (to: string) => void) {
       <div class="hero-t">
         <p class="eyebrow">${esc(greet)}</p>
         <h1>${esc(rep.name)}</h1>
-        <p class="muted">Gegen 1.d4/c4/Sf3 Königsinder, gegen 1.e4 Pirc</p>
+        <p class="muted">${txt('Gegen 1.d4/c4/Nf3 Königsinder, gegen 1.e4 Pirc')}</p>
         <p class="muted">Stufe ${esc(bandText(app.settings.rating))} · ${st.learned} von ${st.total} Zügen gelernt</p>
       </div>
       ${ring(st.total ? st.learned / st.total : 0, `${pct(st.learned, st.total)} %`, 'gelernt')}

@@ -14,6 +14,11 @@ export class Board {
   chess = new Chess();
   private onUserMove: ((m: Move) => void) | null = null;
   private wrap: HTMLElement;
+  /** Früheren Zug ansehen: gespeicherter Zustand der echten Stellung */
+  private peekSaved: { shapes: DrawShape[]; lastMove?: Key[] } | null = null;
+  private peekBtn: HTMLButtonElement | null = null;
+  /** Wird aufgerufen, wenn das Ansehen endet (z. B. um die Zugleiste zu aktualisieren). */
+  onUnpeek: (() => void) | null = null;
 
   constructor(el: HTMLElement, opts: { orientation?: 'white' | 'black'; viewOnly?: boolean; coords?: 'all' | 'edge' | 'off' } = {}) {
     this.wrap = el;
@@ -48,12 +53,77 @@ export class Board {
         } as any,
       },
     });
+    // Tippen aufs Brett beim Ansehen eines früheren Zugs: zurück zur Partie
+    el.addEventListener('pointerdown', (e) => {
+      if (!this.peekSaved) return;
+      e.preventDefault(); e.stopPropagation();
+      this.unpeek();
+    }, { capture: true });
   }
 
   get fen() { return this.chess.fen(); }
+  get peeking() { return !!this.peekSaved; }
+
+  /** Eine frühere Stellung zeigen, ohne die Partie zu ändern. */
+  peek(fen: string, lastMove?: [string, string]) {
+    const c = new Chess(fullFen(fen));
+    if (!this.peekSaved) {
+      this.peekSaved = { shapes: [...this.cg.state.drawable.autoShapes], lastMove: this.cg.state.lastMove };
+      const frame = (this.wrap.closest('.board-frame') ?? this.wrap.parentElement) as HTMLElement;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'peek-back';
+      b.textContent = 'Zurück zur Partie';
+      b.onclick = () => this.unpeek();
+      frame.appendChild(b);
+      frame.classList.add('peeking');
+      this.peekBtn = b;
+    }
+    this.cg.selectSquare(null);
+    this.cg.set({
+      fen: c.fen().split(' ')[0],
+      turnColor: c.turn() === 'w' ? 'white' : 'black',
+      lastMove: lastMove as Key[] | undefined,
+      check: c.inCheck(),
+      movable: { color: undefined, dests: new Map() },
+    });
+    this.cg.setAutoShapes([]);
+  }
+
+  /** Zurück zur echten Stellung der Partie. */
+  unpeek(restore = true) {
+    const s = this.peekSaved;
+    if (!s) return;
+    this.peekSaved = null;
+    this.peekBtn?.parentElement?.classList.remove('peeking');
+    this.peekBtn?.remove();
+    this.peekBtn = null;
+    if (restore) {
+      this.cg.set({
+        fen: this.chess.fen().split(' ')[0],
+        turnColor: this.chess.turn() === 'w' ? 'white' : 'black',
+        lastMove: s.lastMove,
+        check: this.chess.inCheck(),
+      });
+      this.cg.setAutoShapes(s.shapes);
+      if (this.onUserMove) this.enableMoves();
+    }
+    this.onUnpeek?.();
+  }
+
+  private enableMoves() {
+    const color = this.chess.turn() === 'w' ? 'white' : 'black';
+    const dests = new Map<Key, Key[]>();
+    for (const m of this.chess.moves({ verbose: true })) {
+      const k = m.from as Key;
+      dests.set(k, [...(dests.get(k) ?? []), m.to as Key]);
+    }
+    this.cg.set({ turnColor: color, movable: { color, dests } });
+  }
 
   /** Stellung setzen (ohne Animation, ohne Ton). */
   set(fen: string, lastMove?: [string, string]) {
+    this.unpeek(false);
     this.chess.load(fullFen(fen));
     this.cg.set({
       fen: this.chess.fen().split(' ')[0],
@@ -67,6 +137,7 @@ export class Board {
 
   /** Zug auf dem Brett ausführen (Gegner oder vorgespielt), mit Animation und Holzklang. */
   play(san: string): Move {
+    this.unpeek();
     const m = this.chess.move(san);
     this.cg.move(m.from as Key, m.to as Key);
     this.syncAfter(m);
@@ -76,13 +147,7 @@ export class Board {
 
   /** Den Menschen ziehen lassen. Gibt den Zug zurück, sobald er gemacht wurde. */
   waitForMove(): Promise<Move> {
-    const color = this.chess.turn() === 'w' ? 'white' : 'black';
-    const dests = new Map<Key, Key[]>();
-    for (const m of this.chess.moves({ verbose: true })) {
-      const k = m.from as Key;
-      dests.set(k, [...(dests.get(k) ?? []), m.to as Key]);
-    }
-    this.cg.set({ turnColor: color, movable: { color, dests } });
+    if (!this.peekSaved) this.enableMoves();
     this.wrap.dataset.waiting = '1'; // für Tests: das Brett wartet auf einen Zug
     return new Promise((res) => { this.onUserMove = res; });
   }
@@ -129,6 +194,7 @@ export class Board {
 
   /** Letzten Zug zurücknehmen (z. B. falscher Zug wird zurückgenommen). */
   undo() {
+    this.unpeek();
     const m = this.chess.undo();
     if (!m) return;
     this.cg.set({ fen: this.chess.fen().split(' ')[0], turnColor: this.chess.turn() === 'w' ? 'white' : 'black', check: this.chess.inCheck() });
@@ -142,6 +208,7 @@ export class Board {
       ...a.map((x) => ({ orig: x.from as Key, dest: x.to as Key, brush: x.brush })),
       ...marks.map((m) => ({ orig: m.sq as Key, brush: m.brush })),
     ];
+    if (this.peekSaved) { this.peekSaved.shapes = shapes; return; }
     this.cg.setAutoShapes(shapes);
   }
 
