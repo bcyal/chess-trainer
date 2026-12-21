@@ -54,14 +54,14 @@ export function home(root: HTMLElement, go: (to: string) => void) {
     </div>
 
     <section class="card">
-      <div class="card-h"><h2>Auf alles gefasst</h2><a href="#/coverage" class="link">Lücken ansehen${icon('chev')}</a></div>
+      <div class="card-h"><h2>Repertoire-Stand</h2><a href="#/coverage" class="link">Lücken${icon('chev')}</a></div>
       ${cov ? `<div class="meter"><i style="width:${cov.percent}%"></i></div>
-        <p class="muted"><b class="accent">${cov.percent} %</b> der Weiß-Züge bis Zug 10, die in deiner Stufe mindestens 2 % der Partien ausmachen, haben eine geübte Antwort. ${cov.gaps.length ? `${cov.gaps.length} Lücken offen.` : 'Keine Lücken.'}</p>`
-      : `<p class="muted">Die Abdeckung erscheint, sobald die Lichess-Statistik geholt ist (<code>npm run explorer</code>).</p>`}
+        <p class="muted">Auf <b class="accent">${cov.percent} %</b> der Weiß-Züge, die Spieler deiner Stufe auf Lichess oft spielen, hat das Repertoire eine Antwort.</p>`
+      : `<p class="muted">Noch keine Lichess-Statistik vorhanden.</p>`}
     </section>
 
     <section class="card">
-      <div class="card-h"><h2>Deine Ideen</h2><a href="#/plans" class="link">Pläne${icon('chev')}</a></div>
+      <div class="card-h"><h2>Gelernt nach Thema</h2><a href="#/plans" class="link">Pläne${icon('chev')}</a></div>
       <div class="bars">${tags.map((t) => `<div class="bar-row"><span>${esc(tagName(t.tag))}</span><div class="bar"><i class="l" style="width:${pct(t.learned, t.total)}%"></i><i class="m" style="width:${pct(t.mastered, t.total)}%"></i></div><em>${t.mastered}/${t.total}</em></div>`).join('')}</div>
       <p class="legend"><i class="m"></i>sicher (≥ 7 Tage) <i class="l"></i>gelernt</p>
     </section>

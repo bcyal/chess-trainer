@@ -149,17 +149,31 @@ function route() {
     case 'coverage': coverageScreen(view); break;
     case 'settings': settingsScreen(view); break;
     case 'help': history.replaceState(null, '', '#/more'); setNav('#/more'); route(); notationHelp(); break;
-    case 'more':
-      view.innerHTML = `<div class="page"><header class="hero small"><div><h1>Mehr</h1></div></header>
-        <div class="menu">${[
-          ['#/tree', 'tree', 'Repertoire-Baum', `${rep.lines.length} Linien mit Fortschritt`],
-          ['#/drill', 'repeat', 'Drill', 'Eine Variante, bis sie sitzt'],
-          ['#/plans', 'compass', 'Pläne', 'Sechs Bauernstrukturen'],
-          ['#/coverage', 'shield', 'Lücken-Finder', 'Worauf du noch keine Antwort hast'],
-          ['#/help', 'help', 'Wie lese ich Züge?', 'Notation einfach erklärt, z. B. 6...e5'],
-          ['#/settings', 'gear', 'Einstellungen', 'Niveau, Feldnamen, Ton, Export/Import'],
-        ].map(([to, ic, t, s]) => `<a class="menu-i" href="${to}">${icon(ic)}<div><b>${t}</b><span>${s}</span></div>${icon('chev')}</a>`).join('')}</div></div>`;
+    case 'more': {
+      const due = app.dueIds().size;
+      const group = (h: string, items: string[][]) => `<h2 class="menu-h">${h}</h2><div class="menu">${items.map(([to, ic, t, s]) =>
+        `<a class="menu-i" href="${to}">${icon(ic)}<div><b>${t}</b><span>${s}</span></div>${icon('chev')}</a>`).join('')}</div>`;
+      view.innerHTML = `<div class="page"><header class="hero small"><div><h1>Alles auf einen Blick</h1></div></header>
+        ${group('Üben', [
+          ['#/learn', 'learn', 'Lernen', 'Neue Züge mit Erklärung, dann aus dem Kopf nachspielen'],
+          ['#/review', 'review', 'Wiederholen', due ? `${due} fällig · Gelerntes kurz vor dem Vergessen abfragen` : 'Gelerntes kurz vor dem Vergessen abfragen'],
+          ['#/drill', 'repeat', 'Drill', 'Eine Variante am Stück, so oft du willst'],
+          ['#/sparring', 'sword', 'Sparring', 'Ganze Partie gegen Weiß auf deinem Niveau'],
+        ])}
+        ${group('Nachschlagen', [
+          ['#/tree', 'tree', 'Repertoire', `Alle ${rep.lines.length} Linien als Baum`],
+          ['#/plans', 'compass', 'Pläne', 'Was tun, wenn die Züge aus dem Kopf zu Ende sind'],
+          ['#/help', 'help', 'Züge lesen', 'Was 6...e5 und Sf3 bedeuten'],
+        ])}
+        ${group('Repertoire-Stand', [
+          ['#/coverage', 'shield', 'Lücken', 'Häufige Weiß-Züge ohne Antwort (Lichess-Statistik)'],
+        ])}
+        ${group('App', [
+          ['#/settings', 'gear', 'Einstellungen', 'Niveau, Feldnamen, Ton, Laptop ↔ iPhone'],
+        ])}
+      </div>`;
       break;
+    }
     default:
       go('#/');
   }

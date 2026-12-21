@@ -2,6 +2,8 @@ import { app, DEFAULTS, type CoordMode } from '../../app';
 import { notationHelp, testSound } from '../help';
 import { STRUCTURES, exampleFen } from '../../core/structures';
 import { coverage } from '../../core/coverage';
+import { Chess } from 'chess.js';
+import { fullFen } from '../../core/fen';
 import { formatLine } from '../../core/notation';
 import { fetchLichessRating, fetchChesscomRating } from '../../core/rating';
 import type { ExportFile } from '../../core/sync';
@@ -34,25 +36,47 @@ export function plansScreen(root: HTMLElement) {
 
 export function coverageScreen(root: HTMLElement) {
   const rep = app.rep;
+  const head = (p: string) => `<header class="hero small"><div><h1>Lücken</h1><p>${p}</p></div></header>`;
   if (!app.explorer) {
-    root.innerHTML = `<div class="page"><header class="hero small"><div><h1>Lücken-Finder</h1><p>Noch keine Lichess-Statistik vorhanden. Am Laptop im Projektordner <code>npm run explorer</code> ausführen und die App neu bauen.</p></div></header></div>`;
+    root.innerHTML = `<div class="page">${head('Noch keine Lichess-Statistik vorhanden.')}</div>`;
     return;
   }
   const cov = coverage(rep, app.explorer, app.bucket);
   const fetched = app.explorer.fetchedAt ? new Date(app.explorer.fetchedAt).toLocaleDateString('de-DE') : '';
+  const gaps = cov.gaps.slice(0, 60);
   root.innerHTML = `
     <div class="page">
-      <header class="hero small"><div><h1>Lücken-Finder</h1><p>Welche Weiß-Züge bis Zug 10 kommen in deiner Stufe (${esc(bandText(app.settings.rating))}) in mindestens 2 % der Partien vor, ohne dass du eine geübte Antwort hast?</p></div></header>
-      <section class="card big-stat"><b>${cov.percent} %</b><div><p>abgedeckt: ${cov.covered} von ${cov.relevant} häufigen Weiß-Zügen</p><div class="meter"><i style="width:${cov.percent}%"></i></div><p class="muted">Lichess Blitz + Rapid, Stand ${esc(fetched)}. Claude schließt diese Lücken Session für Session (<code>npm run coverage</code> schreibt coverage.md).</p></div></section>
-      <ol class="gaps">${cov.gaps.slice(0, 60).map((g) => {
-        const total = g.white + g.draws + g.black || 1;
-        return `<li class="gap">
-          <div class="gap-h"><span class="gap-path">${esc(formatLine([...g.path, g.san], C.n()))}</span><b>${Math.round(g.share * 100)} %</b></div>
-          <div class="wdl" title="Weiß / Remis / Schwarz"><i class="w" style="width:${(g.white / total) * 100}%"></i><i class="d" style="width:${(g.draws / total) * 100}%"></i><i class="b" style="width:${(g.black / total) * 100}%"></i></div>
-          <p class="muted">${g.games.toLocaleString('de-DE')} Partien · Schwarz gewinnt ${Math.round((g.black / total) * 100)} %</p>
-        </li>`;
+      ${head(`Was Weiß auf Lichess in deiner Stufe (${esc(bandText(app.settings.rating))}) oft spielt, wofür das Repertoire aber noch keine Antwort hat. Deine eigenen Partien zählen hier nicht.`)}
+      <section class="card cov-stat"><p><b>${cov.percent} %</b> abgedeckt · ${cov.covered} von ${cov.relevant} häufigen Weiß-Zügen</p><div class="meter"><i style="width:${cov.percent}%"></i></div><p class="muted small">Du musst hier nichts tun, neue Antworten kommen mit Updates. Quelle: Lichess Blitz + Rapid${fetched ? `, Stand ${esc(fetched)}` : ''}.</p></section>
+      <ol class="gaps">${gaps.map((g, i) => {
+        const before = g.path.length ? formatLine(g.path, C.n()) : '';
+        const mv = formatLine([...g.path, g.san], C.n()).split(' ').pop();
+        return `<li><button class="gap" data-i="${i}">
+          <span class="gap-path">${before ? `Nach ${esc(before)}` : 'Erster Zug'}</span>
+          <span class="gap-m">Weiß spielt <b>${esc(mv ?? g.san)}</b></span>
+          <span class="gap-s"><b>${Math.round(g.share * 100)} %</b>der Partien</span>
+        </button></li>`;
       }).join('')}</ol>
     </div>`;
+  root.querySelectorAll<HTMLElement>('.gap').forEach((el) => {
+    el.onclick = () => {
+      const g = gaps[Number(el.dataset.i)];
+      const c = new Chess(fullFen(g.fen));
+      const m = c.move(g.san);
+      const total = g.white + g.draws + g.black || 1;
+      sheet(`
+        <h2>Weiß spielt ${esc(formatLine([...g.path, g.san], C.n()).split(' ').pop() ?? g.san)}</h2>
+        <p class="muted">${esc(g.path.length ? formatLine([...g.path, g.san], C.n()) : formatLine([g.san], C.n()))}</p>
+        <div class="mini board-frame gap-board"><div class="board" id="gap-b"></div></div>
+        <p class="muted small">${g.games.toLocaleString('de-DE')} Partien in deiner Stufe · Weiß gewinnt ${Math.round((g.white / total) * 100)} %, Schwarz ${Math.round((g.black / total) * 100)} %</p>
+        <button class="btn primary xl" id="close">Schließen</button>
+      `, (sh, close) => {
+        const b = new Board(sh.querySelector('#gap-b') as HTMLElement, { viewOnly: true, coords: app.settings.coords, orientation: 'black' });
+        b.set(c.fen(), m ? [m.from, m.to] : undefined);
+        (sh.querySelector('#close') as HTMLElement).onclick = close;
+      });
+    };
+  });
 }
 
 export function settingsScreen(root: HTMLElement) {
