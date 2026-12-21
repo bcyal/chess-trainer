@@ -1,0 +1,199 @@
+import '@lichess-org/chessground/assets/chessground.base.css';
+import '@lichess-org/chessground/assets/chessground.cburnett.css';
+import './styles.css';
+import { registerSW } from 'virtual:pwa-register';
+import { app } from './app';
+import { planReview, nextLearnLine, introducedToday } from './core/session';
+import { nextDueText } from './core/scheduler';
+import { Trainer, type Item } from './ui/trainer';
+import { Sparring, sparringSetup } from './ui/screens/sparring';
+import { home } from './ui/screens/home';
+import { treeScreen, linesByPrefix } from './ui/screens/tree';
+import { plansScreen, coverageScreen, settingsScreen } from './ui/screens/other';
+import { icon } from './ui/icons';
+import { esc, sheet, toast } from './ui/dom';
+import { unlockAudio } from './ui/sound';
+
+const NAV = [
+  { to: '#/', name: 'Start', ic: 'home' },
+  { to: '#/learn', name: 'Lernen', ic: 'learn' },
+  { to: '#/review', name: 'Wiederholen', ic: 'review' },
+  { to: '#/sparring', name: 'Sparring', ic: 'sword' },
+  { to: '#/more', name: 'Mehr', ic: 'dots' },
+];
+
+const view = document.getElementById('view')!;
+const nav = document.getElementById('nav')!;
+let active: { destroy(): void } | null = null;
+
+function go(to: string) { if (location.hash === to) route(); else location.hash = to; }
+
+function setNav(hash: string) {
+  const due = app.dueIds().size;
+  const base = '#/' + (hash.split('/')[1] ?? '');
+  const cur = ['#/tree', '#/plans', '#/coverage', '#/settings', '#/drill'].includes(base) ? '#/more' : base === '#/' ? '#/' : base;
+  nav.innerHTML = NAV.map((n) => `<a href="${n.to}" class="${n.to === cur ? 'on' : ''}" ${n.to === cur ? 'aria-current="page"' : ''}>
+    ${icon(n.ic)}<span>${n.name}</span>${n.to === '#/review' && due ? `<em>${due > 99 ? '99+' : due}</em>` : ''}</a>`).join('');
+}
+
+function fullscreen(on: boolean) { document.body.classList.toggle('focus', on); }
+
+function emptyState(title: string, text: string, actions: { to: string; label: string; ic: string; primary?: boolean }[], ic = 'check') {
+  view.innerHTML = `<div class="page empty"><div class="empty-ic">${icon(ic)}</div><h1>${esc(title)}</h1><p>${text}</p>
+    <div class="stack-btns">${actions.map((a) => `<a class="btn ${a.primary ? 'primary' : ''}" href="${a.to}">${icon(a.ic)}<span>${esc(a.label)}</span></a>`).join('')}</div></div>`;
+}
+
+function learnItems(skip: Set<string>, prefix?: string): Item[] | null {
+  const rep = app.rep;
+  const repLines = prefix ? linesByPrefix(prefix) : rep.lines;
+  const sub = { ...rep, lines: repLines };
+  const n = nextLearnLine(sub, app.cards, skip);
+  if (!n) return null;
+  skip.add(n.line.id);
+  const stopAt = n.line.sans.length - 1;
+  return [{ line: n.line, stopAt, phase: 'show' }, { line: n.line, stopAt, phase: 'quiz' }];
+}
+
+function route() {
+  active?.destroy();
+  active = null;
+  const hash = location.hash || '#/';
+  const [, page, arg] = hash.split('/');
+  setNav(hash);
+  fullscreen(false);
+  window.scrollTo(0, 0);
+  const back = () => go('#/');
+  const rep = app.rep;
+
+  switch (page) {
+    case '':
+    case undefined:
+      home(view, go);
+      break;
+    case 'learn': {
+      const today = introducedToday([...app.cards.values()].filter((c) => c.repId === rep.id));
+      const left = app.settings.dailyNewLimit - today;
+      if (left <= 0 && !arg && location.search !== '?more') {
+        emptyState('Tagesziel erreicht', `Du hast heute ${today} neue Stellungen gelernt. Morgen früh kommen sie zur ersten Wiederholung. Mehr am Tag macht das Behalten schwerer.`, [
+          { to: '#/review', label: 'Wiederholen', ic: 'review', primary: true },
+          { to: '#/learn/+', label: 'Trotzdem eine Linie', ic: 'learn' },
+        ], 'trophy');
+        break;
+      }
+      const skip = new Set<string>();
+      const prefix = arg && arg !== '+' ? arg : undefined;
+      let items = learnItems(skip, prefix);
+      if (!items && prefix) {
+        // alles schon gelernt: die Linie(n) noch einmal zeigen
+        const ls = linesByPrefix(prefix);
+        items = ls.flatMap((l) => [{ line: l, stopAt: l.sans.length - 1, phase: 'show' as const }, { line: l, stopAt: l.sans.length - 1, phase: 'quiz' as const }]);
+      }
+      if (!items?.length) {
+        emptyState('Alles gelernt', 'Jede Stellung deines Repertoires ist eingeführt. Neue Linien kommen über den Lücken-Finder oder aus dem Sparring dazu.', [
+          { to: '#/review', label: 'Wiederholen', ic: 'review', primary: true }, { to: '#/sparring', label: 'Sparring', ic: 'sword' }]);
+        break;
+      }
+      fullscreen(true);
+      active = new Trainer(view, 'learn', items, back, () => {
+        const t = introducedToday([...app.cards.values()].filter((c) => c.repId === rep.id));
+        if (!prefix && t >= app.settings.dailyNewLimit) return null;
+        return prefix ? null : learnItems(skip);
+      });
+      break;
+    }
+    case 'review': {
+      const due = app.dueIds();
+      if (!due.size) {
+        const next = [...app.cards.values()].filter((c) => c.repId === rep.id).sort((a, b) => a.fsrs.due.localeCompare(b.fsrs.due))[0];
+        emptyState('Nichts fällig', next ? `Die nächste Wiederholung ist <b>${esc(nextDueText(next))}</b> fällig. Nutze die Zeit für neue Stellungen oder eine Sparring-Partie.` : 'Lerne zuerst ein paar Stellungen, dann plant die App die Wiederholungen.', [
+          { to: '#/learn', label: 'Neu lernen', ic: 'learn', primary: true }, { to: '#/sparring', label: 'Sparring', ic: 'sword' }, { to: '#/drill', label: 'Drill', ic: 'repeat' }]);
+        break;
+      }
+      fullscreen(true);
+      const plan = planReview(rep, due);
+      active = new Trainer(view, 'review', plan.map((p) => ({ line: p.line, stopAt: p.stopAt, phase: 'review' as const })), back);
+      break;
+    }
+    case 'drill': {
+      if (!arg) { treeScreen(view, go, true); break; }
+      const ls = linesByPrefix(arg);
+      if (!ls.length) { go('#/drill'); break; }
+      fullscreen(true);
+      const shuffled = [...ls].sort(() => Math.random() - 0.5);
+      active = new Trainer(view, 'drill', shuffled.map((l) => ({ line: l, stopAt: l.sans.length - 1, phase: 'drill' as const })), () => go('#/drill'));
+      break;
+    }
+    case 'sparring':
+      if (arg === 'play') { fullscreen(true); active = new Sparring(view, () => go('#/sparring')); }
+      else sparringSetup(view, go);
+      break;
+    case 'tree': treeScreen(view, go); break;
+    case 'plans': plansScreen(view); break;
+    case 'coverage': coverageScreen(view); break;
+    case 'settings': settingsScreen(view); break;
+    case 'more':
+      view.innerHTML = `<div class="page"><header class="hero small"><div><h1>Mehr</h1></div></header>
+        <div class="menu">${[
+          ['#/tree', 'tree', 'Repertoire-Baum', `${rep.lines.length} Linien mit Fortschritt`],
+          ['#/drill', 'repeat', 'Drill', 'Eine Variante, bis sie sitzt'],
+          ['#/plans', 'compass', 'Pläne', 'Sechs Bauernstrukturen'],
+          ['#/coverage', 'shield', 'Lücken-Finder', 'Worauf du noch keine Antwort hast'],
+          ['#/settings', 'gear', 'Einstellungen', 'Niveau, Notation, Export/Import'],
+        ].map(([to, ic, t, s]) => `<a class="menu-i" href="${to}">${icon(ic)}<div><b>${t}</b><span>${s}</span></div>${icon('chev')}</a>`).join('')}</div></div>`;
+      break;
+    default:
+      go('#/');
+  }
+}
+
+/** Tastenkürzel am Laptop: Enter/Leertaste = Weiter, H = Tipp, Esc = zurück */
+function keys() {
+  window.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+    const click = (sel: string) => { const b = document.querySelector<HTMLElement>(sel); if (b && !b.classList.contains('hidden') && b.offsetParent) { e.preventDefault(); b.click(); } };
+    if (e.key === 'Enter' || e.key === ' ') click('.sheet #close, #t-next');
+    else if (e.key === 'h' || e.key === 'H') click('#t-hint');
+    else if (e.key === 'Escape') { const bg = document.querySelector<HTMLElement>('.sheet-bg'); if (bg) bg.click(); else click('#t-back, #s-back'); }
+  });
+}
+
+/** Beim allerersten Start: kurz erklären, wie die App funktioniert. */
+async function welcome() {
+  const { getKv, setKv } = await import('./storage/db');
+  if (await getKv('welcomed', false)) return;
+  sheet(`
+    <h2>Willkommen</h2>
+    <p class="muted">Dein eigener Eröffnungstrainer für den Königsinder mit Schwarz.</p>
+    <div class="steps">
+      <div>${icon('learn')}<p><b>Lernen</b> Ein grüner Pfeil zeigt deinen Zug, darunter steht warum. Danach spielst du die Linie aus dem Gedächtnis.</p></div>
+      <div>${icon('review')}<p><b>Wiederholen</b> Die App legt dir jede Stellung genau dann wieder vor, wenn du sie fast vergessen hättest.</p></div>
+      <div>${icon('sword')}<p><b>Sparring</b> Weiß zieht wie echte Gegner auf deinem Niveau. Wenn er dein Repertoire verlässt, sagt dir die App den Plan.</p></div>
+    </div>
+    <p class="muted">Ziehen geht per Wischen oder Tippen-Tippen. Dein Niveau: ${esc(String(app.settings.rating))}, änderbar unter Mehr → Einstellungen.</p>
+    <button class="btn primary xl" id="close">Los geht’s</button>
+  `, (el, close) => { (el.querySelector('#close') as HTMLElement).onclick = close; });
+  await setKv('welcomed', true);
+}
+
+async function start() {
+  unlockAudio();
+  const splash = document.getElementById('splash-msg');
+  try {
+    await app.load((m) => { if (splash) splash.textContent = m; });
+  } catch (e) {
+    if (splash) splash.textContent = `Laden fehlgeschlagen: ${(e as Error).message}`;
+    return;
+  }
+  document.body.classList.add('ready');
+  window.addEventListener('hashchange', route);
+  app.on(() => { if (!active) setNav(location.hash || '#/'); });
+  route();
+  keys();
+  if (!app.cards.size) welcome();
+  registerSW({
+    onNeedRefresh() { toast('Neue Version verfügbar. Beim nächsten Öffnen ist sie aktiv.'); },
+    onOfflineReady() { toast('Bereit für offline.', 'good'); },
+  });
+}
+
+start();

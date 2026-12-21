@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.local
+# werden von "npm run data" erzeugt
+public/engine/
+public/data/openings.json
+public/data/rep-*.json
+public/data/repertoires.json
+# Notizen für Claude-Skripte
+scripts/_*.ts

@@ -1,0 +1,31 @@
+{
+  "name": "chess-trainer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run data && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data": "tsx scripts/build-data.ts",
+    "explorer": "tsx scripts/fetch-explorer.ts",
+    "coverage": "tsx scripts/coverage.ts",
+    "check:engine": "tsx scripts/check-engine.ts"
+  },
+  "dependencies": {
+    "@lichess-org/chessground": "^10.5.0",
+    "chess.js": "^1.4.0",
+    "idb": "^8.0.4",
+    "stockfish": "^19.0.2",
+    "ts-fsrs": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

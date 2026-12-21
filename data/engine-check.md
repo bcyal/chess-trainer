@@ -1,0 +1,106 @@
+# Stockfish-Prüfung (Tiefe 16)
+
+Stand: 21.12.2026, 12:39:58. Probleme: 0
+
+## Königsindisch (Schwarz) (kid-black.pgn)
+
+| Stellung (FEN) | Zug | Art | Verlust ggü. Bestem (cp) | Stockfish-Bester | Status |
+|---|---|---|---:|---|---|
+| `rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -` | Nf6 | Repertoire | -2 | Nf6 | ok |
+| `rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -` | g6 | Repertoire | 21 | e6 | ok |
+| `rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -` | Bg7 | Repertoire | 29 | d5 | ok |
+| `rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq -` | d6 | Repertoire | 7 | O-O | ok |
+| `rnbqk2r/ppppppbp/5np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq -` | Nxe4 | Fehlervariante | 508 | O-O | ok |
+| `rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq -` | O-O | Repertoire | -1 | O-O | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP2BPPP/R1BQK2R b KQ -` | e5 | Repertoire | -1 | e5 | ok |
+| `rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQ1RK1 b - -` | Nc6 | Repertoire | 2 | Nc6 | ok |
+| `r1bq1rk1/ppp2pbp/2np1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - -` | Ne7 | Repertoire | 4 | Ne7 | ok |
+| `r1bq1rk1/ppp2pbp/2np1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - -` | Na5 | Fehlervariante | 388 | Ne7 | ok |
+| `r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N5/PP2BPPP/R1BQNRK1 b - -` | Nd7 | Repertoire | -4 | a5 | ok |
+| `r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N5/PP2BPPP/R1BQNRK1 b - -` | Nh5 | Fehlervariante | 77 | a5 | ok |
+| `r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - -` | f5 | Repertoire | -3 | f5 | ok |
+| `r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - -` | c5 | Fehlervariante | 66 | f5 | ok |
+| `r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2N1BP2/PP2B1PP/R2QNRK1 b - -` | f4 | Repertoire | -3 | f4 | ok |
+| `r1bq1rk1/pppnn1bp/3p2p1/3Pp3/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 b - -` | g5 | Repertoire | 5 | g5 | ok |
+| `r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N5/PP1NBPPP/R1BQ1RK1 b - -` | a5 | Repertoire | 1 | a5 | ok |
+| `r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N5/PP1NBPPP/R1BQ1RK1 b - -` | Nh5 | Fehlervariante | 111 | a5 | ok |
+| `r1bq1rk1/1pp1npbp/3p1np1/p2Pp3/2P1P3/P1N5/1P1NBPPP/R1BQ1RK1 b - -` | Nd7 | Repertoire | -2 | Nd7 | ok |
+| `r1bq1rk1/1pp1npbp/3p1np1/p2Pp3/2P1P3/P1N5/1P1NBPPP/R1BQ1RK1 b - -` | b5 | Fehlervariante | 304 | Nd7 | ok |
+| `r1bq1rk1/ppp1npbp/3p1np1/3Pp3/1PP1P3/2N2N2/P3BPPP/R1BQ1RK1 b - -` | Nh5 | Repertoire | 6 | a5 | ok |
+| `r1bq1rk1/ppp1npbp/3p2p1/3Pp2n/1PP1P3/2N2N2/P3BPPP/R1BQR1K1 b - -` | f5 | Repertoire | 1 | a5 | ok |
+| `rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ -` | a5 | Repertoire | 5 | a5 | ok |
+| `rnbq1rk1/1pp2pbp/3p1np1/p2Pp1B1/2P1P3/2N2N2/PP2BPPP/R2QK2R b KQ -` | h6 | Repertoire | 1 | h6 | ok |
+| `rnbq1rk1/1pp2pbp/3p1np1/p2Pp1B1/2P1P3/2N2N2/PP2BPPP/R2QK2R b KQ -` | Nxe4 | Fehlervariante | 656 | h6 | ok |
+| `rnbq1rk1/1pp2pb1/3p1npp/p2Pp3/2P1P2B/2N2N2/PP2BPPP/R2QK2R b KQ -` | Na6 | Repertoire | 4 | Na6 | ok |
+| `rnbq1rk1/ppp2pbp/3p1np1/4P3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ -` | dxe5 | Repertoire | -12 | dxe5 | ok |
+| `rnbQ1rk1/ppp2pbp/5np1/4p3/2P1P3/2N2N2/PP2BPPP/R1B1K2R b KQ -` | Rxd8 | Repertoire | -3 | Rxd8 | ok |
+| `rnbr2k1/ppp2pbp/5np1/4p1B1/2P1P3/2N2N2/PP2BPPP/R3K2R b KQ -` | Re8 | Repertoire | 3 | Re8 | ok |
+| `rnbr2k1/ppp2pbp/5np1/4p1B1/2P1P3/2N2N2/PP2BPPP/R3K2R b KQ -` | Nc6 | Fehlervariante | 102 | Re8 | ok |
+| `rnbr2k1/ppp2pbp/5np1/4p1B1/2P1P3/2N2N2/PP2BPPP/R3K2R b KQ -` | h6 | Fehlervariante | 132 | Re8 | ok |
+| `rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N1BN2/PP2BPPP/R2QK2R b KQ -` | Ng4 | Repertoire | 14 | exd4 | ok |
+| `rnbq1rk1/ppp2pbp/3p2p1/4p1B1/2PPP1n1/2N2N2/PP2BPPP/R2QK2R b KQ -` | f6 | Repertoire | 4 | f6 | ok |
+| `rnbq1rk1/ppp2pbp/3p2p1/4p1B1/2PPP1n1/2N2N2/PP2BPPP/R2QK2R b KQ -` | Bf6 | Fehlervariante | 161 | f6 | ok |
+| `rnbq1rk1/ppp3bp/3p1pp1/4p3/2PPP1nB/2N2N2/PP2BPPP/R2QK2R b KQ -` | Nc6 | Repertoire | 7 | g5 | ok |
+| `rnbq1rk1/ppp3bp/3p1pp1/4p3/2PPP1nB/2N2N2/PP2BPPP/R2QK2R b KQ -` | c5 | Fehlervariante | 85 | g5 | ok |
+| `rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR b KQkq -` | O-O | Repertoire | 0 | O-O | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ -` | Nc6 | Repertoire | 16 | c5 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N1BP2/PP4PP/R2QKBNR b KQ -` | Nh5 | Fehlervariante | 42 | c5 | ok |
+| `r1bq1rk1/ppp1ppbp/2np1np1/8/2PPP3/2N1BP2/PP2N1PP/R2QKB1R b KQ -` | a6 | Repertoire | 2 | Rb8 | ok |
+| `r1bq1rk1/1pp1ppbp/p1np1np1/8/2PPP3/2N1BP2/PP1QN1PP/R3KB1R b KQ -` | Rb8 | Repertoire | -6 | Rb8 | ok |
+| `rnbqk2r/ppp1ppbp/3p1np1/8/2PPPP2/2N5/PP4PP/R1BQKBNR b KQkq -` | O-O | Repertoire | 3 | c5 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/2PPPP2/2N2N2/PP4PP/R1BQKB1R b KQ -` | c5 | Repertoire | 0 | c5 | ok |
+| `rnbq1rk1/pp2ppbp/3p1np1/2pP4/2P1PP2/2N2N2/PP4PP/R1BQKB1R b KQ -` | e6 | Repertoire | -5 | e6 | ok |
+| `rnbq1rk1/pp2ppbp/3p1np1/2pP4/2P1PP2/2N2N2/PP4PP/R1BQKB1R b KQ -` | e5 | Fehlervariante | 105 | e6 | ok |
+| `rnbq1rk1/pp3pbp/3ppnp1/2pP4/2P1PP2/2N2N2/PP2B1PP/R1BQK2R b KQ -` | exd5 | Repertoire | -5 | exd5 | ok |
+| `rnbq1rk1/pp3pbp/3p1np1/2pP4/4PP2/2N2N2/PP2B1PP/R1BQK2R b KQ -` | Re8 | Repertoire | 2 | Re8 | ok |
+| `rnbq1rk1/pp3pbp/3p1np1/2pP4/4PP2/2N2N2/PP2B1PP/R1BQK2R b KQ -` | Nxe4 | Fehlervariante | 465 | Re8 | ok |
+| `rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP2BPPP/R1BQK1NR b KQkq -` | O-O | Repertoire | -8 | e5 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N5/PP2BPPP/R2QK1NR b KQ -` | c5 | Repertoire | -9 | c5 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/6B1/2PPP3/2N5/PP2BPPP/R2QK1NR b KQ -` | e5 | Fehlervariante | 65 | c5 | ok |
+| `rnbq1rk1/pp2ppbp/3p1np1/2pP2B1/2P1P3/2N5/PP2BPPP/R2QK1NR b KQ -` | e6 | Repertoire | -3 | e6 | ok |
+| `rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N4P/PP3PP1/R1BQKBNR b KQkq -` | O-O | Repertoire | 5 | O-O | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N1P/PP3PP1/R1BQKB1R b KQ -` | e5 | Repertoire | 8 | e5 | ok |
+| `rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N1P/PP3PP1/R1BQKB1R b KQ -` | a5 | Repertoire | 21 | Nh5 | ok |
+| `rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N1P/PP3PP1/R1BQKB1R b KQ -` | Nxe4 | Fehlervariante | 290 | Nh5 | ok |
+| `rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq -` | d6 | Repertoire | 15 | d5 | ok |
+| `rnbqk2r/ppp1ppbp/3p1np1/6B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq -` | h6 | Repertoire | 13 | h6 | ok |
+| `rnbqk2r/ppp1ppb1/3p1npp/8/2PP3B/2N2N2/PP2PPPP/R2QKB1R b KQkq -` | O-O | Repertoire | 15 | c5 | ok |
+| `rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -` | Bg7 | Repertoire | 3 | Bg7 | ok |
+| `rnbqk2r/ppppppbp/5np1/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq -` | O-O | Repertoire | 7 | c6 | ok |
+| `rnbq1rk1/ppppppbp/5np1/8/2PP4/5NP1/PP2PPBP/RNBQK2R b KQ -` | d6 | Repertoire | 31 | c6 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - -` | Nbd7 | Repertoire | 9 | c5 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - -` | e5 | Fehlervariante | 37 | c5 | ok |
+| `r1bq1rk1/pppnppbp/3p1np1/8/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - -` | e5 | Repertoire | 7 | e5 | ok |
+| `r1bq1rk1/pppn1pbp/3p1np1/4p3/2PPP3/2N2NP1/PP3PBP/R1BQ1RK1 b - -` | c6 | Repertoire | 6 | c6 | ok |
+| `rnbqkb1r/pppppppp/5n2/8/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq -` | g6 | Repertoire | 15 | e6 | ok |
+| `rnbqkb1r/pppppp1p/5np1/8/3P1B2/5N2/PPP1PPPP/RN1QKB1R b KQkq -` | Bg7 | Repertoire | 0 | Bg7 | ok |
+| `rnbqk2r/ppppppbp/5np1/8/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -` | d6 | Repertoire | 13 | O-O | ok |
+| `rnbqk2r/ppp1ppbp/3p1np1/8/3P1B2/4PN1P/PPP2PP1/RN1QKB1R b KQkq -` | O-O | Repertoire | 11 | c5 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/3P1B2/4PN1P/PPP1BPP1/RN1QK2R b KQ -` | c5 | Repertoire | -4 | c5 | ok |
+| `rnbq1rk1/pp2ppbp/3p1np1/2p5/3P1B2/2P1PN1P/PP2BPP1/RN1QK2R b KQ -` | Qb6 | Repertoire | -4 | Qb6 | ok |
+| `rnbqkb1r/pppppp1p/5np1/8/3P4/4PN2/PPP2PPP/RNBQKB1R b KQkq -` | Bg7 | Repertoire | 3 | Bg7 | ok |
+| `rnbqk2r/ppppppbp/5np1/8/3P4/3BPN2/PPP2PPP/RNBQK2R b KQkq -` | O-O | Repertoire | 17 | d5 | ok |
+| `rnbq1rk1/ppppppbp/5np1/8/3P4/3BPN2/PPP2PPP/RNBQ1RK1 b - -` | d6 | Repertoire | 48 | d5 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/3BPN2/PP3PPP/RNBQ1RK1 b - -` | Nbd7 | Repertoire | -1 | e5 | ok |
+| `r1bq1rk1/pppnppbp/3p1np1/8/2PP4/2NBPN2/PP3PPP/R1BQ1RK1 b - -` | e5 | Repertoire | -3 | e5 | ok |
+| `rnbqkb1r/pppppp1p/5np1/6B1/3P4/5N2/PPP1PPPP/RN1QKB1R b KQkq -` | Bg7 | Repertoire | 0 | Bg7 | ok |
+| `rnbqk2r/ppppppbp/5np1/6B1/3P4/5N2/PPPNPPPP/R2QKB1R b KQkq -` | O-O | Repertoire | -5 | c5 | ok |
+| `rnbq1rk1/ppppppbp/5np1/6B1/3P4/4PN2/PPPN1PPP/R2QKB1R b KQ -` | d6 | Repertoire | 0 | d6 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/6B1/3P4/4PN2/PPPNBPPP/R2QK2R b KQ -` | Nbd7 | Repertoire | 10 | Qe8 | ok |
+| `rnbq1rk1/ppp1ppbp/3p1np1/6B1/3P4/4PN2/PPPNBPPP/R2QK2R b KQ -` | e5 | Fehlervariante | 41 | Qe8 | ok |
+| `r1bq1rk1/pppnppbp/3p1np1/6B1/3P4/4PN2/PPPNBPPP/R2Q1RK1 b - -` | e5 | Repertoire | 0 | h6 | ok |
+| `rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq -` | g6 | Repertoire | 3 | d5 | ok |
+| `rnbqkb1r/pppppp1p/5Bp1/8/3P4/8/PPP1PPPP/RN1QKBNR b KQkq -` | exf6 | Repertoire | 1 | exf6 | ok |
+| `rnbqkb1r/pppp1p1p/5pp1/8/3P4/4P3/PPP2PPP/RN1QKBNR b KQkq -` | Bg7 | Repertoire | 14 | d5 | ok |
+| `rnbqk2r/pppp1pbp/5pp1/8/3P4/4P1P1/PPP2P1P/RN1QKBNR b KQkq -` | O-O | Repertoire | 13 | d5 | ok |
+| `rnbq1rk1/pppp1pbp/5pp1/8/3P4/4P1P1/PPP2PBP/RN1QK1NR b KQ -` | f5 | Repertoire | 14 | d5 | ok |
+| `rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq -` | Nf6 | Repertoire | 1 | e5 | ok |
+| `rnbqkb1r/pppppppp/5n2/8/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -` | g6 | Repertoire | 16 | e5 | ok |
+| `rnbqkb1r/pppppp1p/5np1/8/2P1P3/2N5/PP1P1PPP/R1BQKBNR b KQkq -` | d6 | Repertoire | 9 | c5 | ok |
+| `rnbqkb1r/ppp1pp1p/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR b KQkq -` | Bg7 | Repertoire | -1 | Bg7 | ok |
+| `rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq -` | Nf6 | Repertoire | -1 | d5 | ok |
+| `rnbqkb1r/pppppppp/5n2/8/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq -` | g6 | Repertoire | 5 | d5 | ok |
+| `rnbqkb1r/pppppp1p/5np1/8/8/5NP1/PPPPPPBP/RNBQK2R b KQkq -` | Bg7 | Repertoire | 4 | d5 | ok |
+| `rnbqk2r/ppppppbp/5np1/8/8/5NP1/PPPPPPBP/RNBQ1RK1 b kq -` | O-O | Repertoire | 2 | d5 | ok |
+| `rnbq1rk1/ppppppbp/5np1/8/2P5/5NP1/PP1PPPBP/RNBQ1RK1 b - -` | d6 | Repertoire | 14 | c5 | ok |
+
