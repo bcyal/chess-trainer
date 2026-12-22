@@ -6,6 +6,7 @@ import { cardId, Rating } from '../core/scheduler';
 import { knownMistake, ruleHints } from '../core/analysis';
 import { shortName } from '../core/openings';
 import { Board, uciToArrow } from './board';
+import { bindCaps, withCaps } from './caps';
 import { esc, sleep } from './dom';
 import { icon } from './icons';
 import { sound, buzz } from './sound';
@@ -50,7 +51,7 @@ export class Trainer {
 
   private render() {
     this.root.innerHTML = `
-      <div class="train">
+      <div class="train with-caps text-first">
         <header class="t-top">
           <button class="icon-btn" id="t-back" aria-label="Zurück">${icon('back')}</button>
           <div class="t-title"><b id="t-name">…</b><span id="t-sub"></span></div>
@@ -59,7 +60,7 @@ export class Trainer {
         </header>
         <div class="t-progress"><i id="t-bar"></i></div>
         <div class="t-main">
-          <div class="board-frame"><div class="board cg-wrap-host" id="t-board"></div></div>
+          ${withCaps('<div class="board-frame"><div class="board cg-wrap-host" id="t-board"></div></div>')}
           <aside class="t-side">
             <div class="t-row">
               <div class="moves scroll" id="t-moves"></div>
@@ -77,6 +78,7 @@ export class Trainer {
     this.$('#t-help').onclick = () => notationHelp();
     this.$('#t-hint').onclick = () => this.hint?.();
     C.bindPeek(this.$('#t-moves'), this.board, () => this.lineStart);
+    bindCaps(this.root, this.board);
   }
   private lineStart = '';
 

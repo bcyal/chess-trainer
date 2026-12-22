@@ -3,7 +3,6 @@ import { app } from '../../app';
 import { pickOpponentMove, type SparringMode } from '../../core/opponent';
 import { fullFen, normFen } from '../../core/fen';
 import { cardId } from '../../core/scheduler';
-import { material } from '../../core/material';
 import { knownMistake, ruleHints, threats } from '../../core/analysis';
 import { detectStructure, GENERAL_RULE } from '../../core/structures';
 import { weaknessMap } from '../../core/stats';
@@ -11,11 +10,12 @@ import { movesFor } from '../../core/explorer';
 import { shortName } from '../../core/openings';
 import { engine } from '../../engine/engine';
 import { Board, uciToArrow } from '../board';
+import { bindCaps, withCaps } from '../caps';
 import { esc, sheet, sleep, toast } from '../dom';
 import { icon } from '../icons';
 import { sound, buzz } from '../sound';
 import * as C from '../coach';
-import { Chess, type PieceSymbol } from 'chess.js';
+import { Chess } from 'chess.js';
 
 const MODES: { id: SparringMode; name: string; text: string }[] = [
   { id: 'rep', name: 'Nur meine Linien', text: 'Empfohlen. Weiß bleibt in deinen Linien, zuerst in denen, die du schon gelernt hast. Neue Stellungen probierst du erst selbst.' },
@@ -23,12 +23,6 @@ const MODES: { id: SparringMode; name: string; text: string }[] = [
   { id: 'broad', name: 'Breit', text: 'Jeder Zug, den mindestens 1 % spielen, kommt gleich oft. Auch Seltenes.' },
   { id: 'weak', name: 'Schwächen', text: 'Weiß steuert die Stellungen an, in denen du oft danebenliegst.' },
 ];
-
-/** Figuren in der Leiste: CSS-Klasse der Brettfiguren, Einzahl, Mehrzahl */
-const PIECES: Record<PieceSymbol, [string, string, string]> = {
-  q: ['queen', 'Dame', 'Damen'], r: ['rook', 'Turm', 'Türme'], b: ['bishop', 'Läufer', 'Läufer'],
-  n: ['knight', 'Springer', 'Springer'], p: ['pawn', 'Bauer', 'Bauern'], k: ['king', 'König', 'Könige'],
-};
 
 /** Bewertung in Worten aus deiner Sicht; cp aus Sicht von Weiß. */
 function evalSentence(cpWhite: number): string {
@@ -142,12 +136,8 @@ export class Sparring {
         </header>
         <div class="t-progress book"><i id="s-bar"></i></div>
         <div class="t-main">
-          <div class="board-col">
-          <div class="caps cg-wrap" id="s-caps-opp" role="img"></div>
-          <div class="board-frame${app.settings.evalBar ? ' has-eval' : ''}">${app.settings.evalBar
-            ? `<button class="evalbar${app.rep.color === 'w' ? ' flip' : ''}" id="s-eval" type="button" aria-label="Bewertung"><i style="height:50%"></i><span></span></button>` : ''}<div class="board" id="s-board"></div></div>
-          <div class="caps cg-wrap" id="s-caps-me" role="img"></div>
-          </div>
+          ${withCaps(`<div class="board-frame${app.settings.evalBar ? ' has-eval' : ''}">${app.settings.evalBar
+            ? `<button class="evalbar${app.rep.color === 'w' ? ' flip' : ''}" id="s-eval" type="button" aria-label="Bewertung"><i style="height:50%"></i><span></span></button>` : ''}<div class="board" id="s-board"></div></div>`)}
           <aside class="t-side">
             <div class="moves scroll" id="s-moves"></div>
             <div class="coach" id="s-coach" aria-live="polite"></div>
@@ -165,32 +155,14 @@ export class Sparring {
     this.$('#s-end').onclick = () => this.finish('Partie beendet');
     const ev = this.root.querySelector<HTMLElement>('#s-eval');
     if (ev) ev.onclick = () => toast(`Computer: ${this.evalWords}`, 'info', 3500);
-    this.board.onChange = () => this.renderCaps(this.board.fen);
     this.board.set(app.rep.rootFen);
     this.fens = [normFen(this.board.fen)];
     C.bindPeek(this.$('#s-moves'), this.board, () => app.rep.rootFen);
-    // Balken und geschlagene Figuren zeigen beim Ansehen die angesehene Stellung, danach wieder die aktuelle
+    // Balken zeigt beim Ansehen die angesehene Stellung, danach wieder die aktuelle
     const clearChips = this.board.onUnpeek;
-    this.board.onUnpeek = () => { clearChips?.(); this.renderCaps(this.board.fen); this.root.querySelector('#s-eval')?.classList.remove('busy'); if (this.liveCp !== null) this.renderBar(this.liveCp); };
-    this.board.onPeek = (fen) => { this.renderCaps(fen); this.peekEval(fen); };
-  }
-
-  /** Leisten am Brett: was jede Seite bis zu dieser Stellung geschlagen hat und wer nach Punkten vorne liegt. */
-  private renderCaps(fen: string) {
-    const mat = material(this.board.chess.history({ verbose: true }), fen);
-    const me = app.rep.color;
-    for (const side of ['w', 'b'] as const) {
-      const el = this.$(side === me ? '#s-caps-me' : '#s-caps-opp');
-      const lead = side === 'w' ? mat.lead : -mat.lead;
-      const groups = [...new Set(mat[side])].map((t) => ({ t, n: mat[side].filter((x) => x === t).length }));
-      const taken = side === 'w' ? 'black' : 'white';
-      el.innerHTML = (groups.length ? `<span class="caps-p">${groups.map((g) => `<i>${`<piece class="${PIECES[g.t][0]} ${taken}"></piece>`.repeat(g.n)}</i>`).join('')}</span>` : '')
-        + (lead > 0 ? `<b>+${lead}</b>` : '');
-      const name = side === 'w' ? 'Weiß' : 'Schwarz';
-      const list = groups.map((g) => `${g.n} ${PIECES[g.t][g.n === 1 ? 1 : 2]}`).join(', ') || 'noch nichts';
-      el.setAttribute('aria-label', `${side === me ? 'Du hast' : `${name} hat`} geschlagen: ${list}.`
-        + (lead > 0 ? ` ${side === me ? 'Du liegst' : `${name} liegt`} ${lead} ${lead === 1 ? 'Punkt' : 'Punkte'} vorne.` : ''));
-    }
+    this.board.onUnpeek = () => { clearChips?.(); this.root.querySelector('#s-eval')?.classList.remove('busy'); if (this.liveCp !== null) this.renderBar(this.liveCp); };
+    this.board.onPeek = (fen) => this.peekEval(fen);
+    bindCaps(this.root, this.board);
   }
 
   private coach(h: string) { const c = this.$('#s-coach'); c.innerHTML = h; c.scrollTop = 0; }
