@@ -497,9 +497,7 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 @media (max-height: 760px) and (max-width: 879px) {
   .train.with-caps { --caps: 20px; }
   .caps.cg-wrap piece { width: 18px; height: 18px; }
-}
-/* Sehr niedrige Handys, Lernen/Wiederholen: Die Leisten gehen vom Brett ab, nicht vom Erklärungstext */
-@media (max-height: 620px) and (max-width: 879px) {
+  /* Lernen/Wiederholen: Die Leisten gehen vom Brett ab, nicht vom Erklärungstext */
   .text-first .board-frame { min-width: calc(300px - 2 * var(--caps)); }
 }
 @media (min-width: 880px) and (min-aspect-ratio: 1/1) {

@@ -216,7 +216,7 @@ export class Trainer {
           if (phase !== 'show') this.results.push({ cardFen: fen, ok, ms });
           await this.record(phase, fen, ok, ms, isNew);
           // Alternative richtige Züge: zurück auf die Linie
-          if (hit.uci !== repMove.uci) { await sleep(700); this.board.undo(); this.board.play(s); }
+          if (hit.uci !== repMove.uci) { await sleep(700); if (!this.alive) return { errors }; this.board.undo(); this.board.play(s); }
           await sleep(phase === 'show' ? 900 : 550);
           break;
         }
