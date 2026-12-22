@@ -197,7 +197,7 @@ input[type=range] { width: 100%; accent-color: var(--jade); height: 32px; }
 .t-progress i { display: block; height: 100%; width: 0; background: var(--jade); border-radius: 3px; transition: width .5s ease; }
 .t-progress.book i { background: linear-gradient(90deg, var(--jade), var(--sky)); }
 .t-main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.board-frame { position: relative; width: min(100vw, calc(100dvh - 300px - var(--safe-t) - var(--safe-b))); min-width: min(100vw, 300px); margin: 0 auto; border-radius: 6px; transition: box-shadow .25s ease; }
+.board-frame { position: relative; width: min(100vw, calc(100dvh - 300px - 2 * var(--caps, 0px) - var(--safe-t) - var(--safe-b))); min-width: min(100vw, 300px); margin: 0 auto; border-radius: 6px; transition: box-shadow .25s ease; }
 .board { width: 100%; aspect-ratio: 1; }
 .t-side { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 8px 12px 10px; gap: 8px; }
 .t-row { display: flex; align-items: center; gap: 6px; flex: none; }
@@ -284,7 +284,7 @@ input[type=range] { width: 100%; accent-color: var(--jade); height: 32px; }
 @media (min-width: 880px) and (min-aspect-ratio: 1/1) {
   .t-main { flex-direction: row; gap: 20px; padding: 0 20px 16px; align-items: flex-start; }
   /* Brett so groß wie möglich, aber rechts bleiben immer mindestens 380 px für die Erklärungen */
-  .train .board-frame { width: min(calc(100dvh - 110px), calc(var(--train-w) - 460px)); margin: 0; flex: none; }
+  .train .board-frame { width: min(calc(100dvh - 110px - 2 * var(--caps, 0px)), calc(var(--train-w) - 460px)); margin: 0; flex: none; }
   .t-side { padding: 0; height: min(calc(100dvh - 110px), calc(var(--train-w) - 460px)); flex: 1 1 380px; min-width: 380px; max-width: 480px; }
   .coach .cc p { font-size: 16px; }
 }
@@ -433,7 +433,7 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .sheet .btn.primary.xl { position: sticky; bottom: calc(-18px - var(--safe-b)); z-index: 20; box-shadow: 0 -16px 24px var(--panel), 0 28px 0 14px var(--panel); }
 /* Safari mit Leisten (wenig Höhe): Brett etwas kleiner, Zusatzinfos ausblenden */
 @media (max-height: 760px) and (max-width: 879px) {
-  .board-frame { width: min(100vw, calc(100dvh - 330px - var(--safe-t) - var(--safe-b))); }
+  .board-frame { width: min(100vw, calc(100dvh - 330px - 2 * var(--caps, 0px) - var(--safe-t) - var(--safe-b))); }
   .freq, .badge.share { display: none; }
 }
 
@@ -480,3 +480,25 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .rv-item b { color: var(--ink); }
 .rv-item.on { border-color: var(--sky); background: #7cc4ff1a; }
 .try-hint { margin-top: 8px; }
+
+/* --- Sparring: geschlagene Figuren über und unter dem Brett --- */
+/* --caps = Höhe einer Leiste; die Brettgröße oben zieht beide Leisten ab. Fest, damit beim ersten Schlagen nichts springt. */
+.train.with-caps { --caps: 24px; }
+.board-col { width: fit-content; margin: 0 auto; flex: none; }
+/* width 0 + min-width 100 %: so breit wie das Brett, ohne es zu verbreitern */
+.caps.cg-wrap { container-type: normal; display: flex; align-items: center; gap: 6px; width: 0; min-width: 100%; height: var(--caps); padding: 0 4px; overflow: hidden; box-sizing: border-box; }
+.caps:has(+ .has-eval), .has-eval + .caps { padding-left: 17px; }
+/* Mittelheller Grund: darauf sind weiße und schwarze Figuren gleich gut zu sehen */
+.caps-p { display: flex; gap: 4px; padding: 0 5px; border-radius: 6px; background: #a3907d; }
+.caps-p i { display: flex; }
+.caps.cg-wrap piece { position: static; width: 20px; height: 20px; will-change: auto; }
+.caps.cg-wrap piece + piece { margin-left: -8px; }
+.caps b { font-size: 14px; line-height: 1; color: var(--ink); }
+@media (max-height: 760px) and (max-width: 879px) {
+  .train.with-caps { --caps: 20px; }
+  .caps.cg-wrap piece { width: 18px; height: 18px; }
+}
+@media (min-width: 880px) and (min-aspect-ratio: 1/1) {
+  .board-col { margin: 0; }
+  .with-caps .t-side { height: calc(min(100dvh - 110px - 2 * var(--caps), var(--train-w) - 460px) + 2 * var(--caps)); }
+}

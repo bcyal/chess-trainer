@@ -400,3 +400,47 @@ describe('Plantext', () => {
     expect(planItems('Druck auf e4, z. B. mit ...Te8.')).toHaveLength(1);
   });
 });
+
+import { material } from '../src/core/material';
+describe('Geschlagene Figuren', () => {
+  /** Partie spielen und die Leiste für die Endstellung (oder nach `ply` Halbzügen) berechnen */
+  const after = (moves: string, ply?: number, start = START_FEN) => {
+    const c = new Chess(start);
+    for (const m of moves.split(' ').filter(Boolean)) c.move(m);
+    const hist = c.history({ verbose: true });
+    return material(hist, ply === undefined ? c.fen() : ply ? hist[ply - 1].after : start);
+  };
+  it('Grundstellung: nichts geschlagen, kein Vorsprung', () => {
+    expect(after('')).toEqual({ w: [], b: [], lead: 0 });
+  });
+  it('gleicher Tausch: beide haben etwas, kein Vorsprung', () => {
+    expect(after('e4 d5 exd5 Qxd5')).toEqual({ w: ['p'], b: ['p'], lead: 0 });
+  });
+  it('ungleicher Tausch: Vorsprung für die richtige Seite, wertvollste Figur zuerst', () => {
+    // Weiß gibt den Läufer für zwei Bauern
+    expect(after('e4 e5 Bc4 Nf6 Bxf7+ Kxf7 Nf3 h6 Nxe5+')).toEqual({ w: ['p', 'p'], b: ['b'], lead: -1 });
+    // Schwarz verliert Bauer und Dame
+    expect(after('e4 d5 exd5 Qxd5 Nc3 a6 Nxd5')).toEqual({ w: ['q', 'p'], b: ['p'], lead: 9 });
+  });
+  it('en passant zählt als geschlagener Bauer', () => {
+    expect(after('e4 a6 e5 d5 exd6')).toEqual({ w: ['p'], b: [], lead: 1 });
+  });
+  it('Umwandlung ohne Schlagen: kein „geschlagener Bauer“, aber Vorsprung', () => {
+    const start = '4k3/P7/8/8/8/8/7p/4K3 w - - 0 1';
+    expect(after('a8=Q+', undefined, start)).toEqual({ w: [], b: [], lead: 8 });
+  });
+  it('Umwandlung mit Schlagen, dann wird die neue Dame geschlagen', () => {
+    const start = '1n2k3/P2r4/8/8/8/8/8/4K3 w - - 0 1';
+    expect(after('axb8=Q+', undefined, start)).toEqual({ w: ['n'], b: [], lead: 4 });
+    expect(after('axb8=Q+ Rd8 Kf2 Rxb8', undefined, start)).toEqual({ w: ['n'], b: ['q'], lead: -5 });
+  });
+  it('Zurücknehmen und frühere Stellung', () => {
+    const c = new Chess();
+    for (const m of ['e4', 'd5', 'exd5', 'Qxd5']) c.move(m);
+    c.undo();
+    expect(material(c.history({ verbose: true }), c.fen())).toEqual({ w: ['p'], b: [], lead: 1 });
+    expect(after('e4 d5 exd5 Qxd5', 3)).toEqual({ w: ['p'], b: [], lead: 1 });
+    expect(after('e4 d5 exd5 Qxd5', 2)).toEqual({ w: [], b: [], lead: 0 });
+    expect(after('e4 d5 exd5 Qxd5', 0)).toEqual({ w: [], b: [], lead: 0 });
+  });
+});

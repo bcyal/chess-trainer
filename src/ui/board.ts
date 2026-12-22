@@ -21,6 +21,8 @@ export class Board {
   onUnpeek: (() => void) | null = null;
   /** Wird mit der angesehenen Stellung aufgerufen (z. B. für den Bewertungsbalken). */
   onPeek: ((fen: string) => void) | null = null;
+  /** Wird nach jeder Änderung der echten Stellung aufgerufen (Zug, Zurücknehmen, neue Stellung). */
+  onChange: (() => void) | null = null;
 
   constructor(el: HTMLElement, opts: { orientation?: 'white' | 'black'; viewOnly?: boolean; coords?: 'all' | 'edge' | 'off' } = {}) {
     this.wrap = el;
@@ -136,6 +138,7 @@ export class Board {
       movable: { dests: new Map(), color: undefined },
     });
     this.arrows([]);
+    this.onChange?.();
   }
 
   /** Zug auf dem Brett ausführen (Gegner oder vorgespielt), mit Animation und Holzklang. */
@@ -187,6 +190,7 @@ export class Board {
       check: this.chess.inCheck(),
       lastMove: [m.from as Key, m.to as Key],
     });
+    this.onChange?.();
   }
 
   private sfx(m: Move) {
@@ -204,6 +208,7 @@ export class Board {
     const hist = this.chess.history({ verbose: true });
     const last = hist[hist.length - 1];
     this.cg.set({ lastMove: last ? [last.from as Key, last.to as Key] : undefined });
+    this.onChange?.();
   }
 
   arrows(a: Arrow[], marks: { sq: string; brush: Arrow['brush'] }[] = []) {

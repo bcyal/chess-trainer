@@ -2,7 +2,7 @@ import { Chess, type Square } from 'chess.js';
 import { fullFen } from './fen';
 import type { Mistake, RepPosition } from './repertoire';
 
-const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+export const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 const NAMES: Record<string, string> = { p: 'Bauer', n: 'Springer', b: 'Läufer', r: 'Turm', q: 'Dame', k: 'König' };
 
 /** Bekannte Fehlervariante aus dem PGN? */
