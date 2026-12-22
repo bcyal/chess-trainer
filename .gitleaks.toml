@@ -1,0 +1,12 @@
+# Regeln für die Secret-Prüfung (gitleaks) in .github/workflows/pages.yml
+title = "chess-trainer"
+
+[extend]
+useDefault = true
+
+# Lichess-Token kennt gitleaks nicht von selbst
+[[rules]]
+id = "lichess-token"
+description = "Lichess-Token"
+regex = '''\bli[po]_[A-Za-z0-9]{16,}'''
+keywords = ["lip_", "lio_"]
