@@ -432,7 +432,7 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 /* Primärknopf in Sheets bleibt sichtbar */
 .sheet .btn.primary.xl { position: sticky; bottom: calc(-18px - var(--safe-b)); z-index: 20; box-shadow: 0 -16px 24px var(--panel), 0 28px 0 14px var(--panel); }
 /* Safari mit Leisten (wenig Höhe): Brett etwas kleiner, Zusatzinfos ausblenden */
-@media (max-height: 760px) and (max-width: 879px) {
+@media (max-height: 760px) and (max-width: 879px), (max-height: 500px) and (min-aspect-ratio: 1/1) {
   .board-frame { width: min(100vw, calc(100dvh - 330px - 2 * var(--caps, 0px) - var(--safe-t) - var(--safe-b))); }
   .freq, .badge.share { display: none; }
 }
@@ -494,7 +494,7 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .caps.cg-wrap piece { position: static; width: 20px; height: 20px; will-change: auto; }
 .caps.cg-wrap piece + piece { margin-left: -8px; }
 .caps b { font-size: 14px; line-height: 1; color: var(--ink); }
-@media (max-height: 760px) and (max-width: 879px) {
+@media (max-height: 760px) and (max-width: 879px), (max-height: 500px) and (min-aspect-ratio: 1/1) {
   .train.with-caps { --caps: 20px; }
   .caps.cg-wrap piece { width: 18px; height: 18px; }
   /* Lernen/Wiederholen: Die Leisten gehen vom Brett ab, nicht vom Erklärungstext */
@@ -503,4 +503,17 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 @media (min-width: 880px) and (min-aspect-ratio: 1/1) {
   .board-col { margin: 0; }
   .with-caps .t-side { height: calc(min(100dvh - 110px - 2 * var(--caps), var(--train-w) - 460px) + 2 * var(--caps)); }
+}
+
+/* --- Handy quer: Brett links über die ganze Höhe, rechts Kopfzeile, Züge, Text und Knöpfe --- */
+/* Gilt auch über 880 px Breite (große Handys) und überschreibt dort die Laptop-Anordnung */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .train { display: grid; grid-template: "brett kopf" auto "brett balken" auto "brett text" minmax(0, 1fr) / auto minmax(0, 1fr); column-gap: 12px;
+    padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .train .t-main { display: contents; }
+  .train .t-top { grid-area: kopf; padding: 0; }
+  .train .t-progress { grid-area: balken; margin: 0 0 4px; }
+  .train .board-col { grid-area: brett; align-self: center; margin: 0; }
+  .train .board-frame { width: min(100dvh - 2 * var(--caps) - 8px - var(--safe-t) - var(--safe-b), 50vw); min-width: 0; }
+  .train .t-side { grid-area: text; height: auto; min-width: 0; max-width: none; padding: 0 0 6px; gap: 6px; }
 }
