@@ -63,7 +63,7 @@ export function sparringSetup(root: HTMLElement, go: (to: string) => void) {
       </section>
       <button class="btn primary xl" id="sp-go">${icon('play')}<span>Partie starten</span></button>
       <section class="card row-card">
-        <div><h2>Deine Stufe</h2><p class="big-num">${esc(bandText(s.rating))}</p><p class="muted">${esc(s.ratingNote || 'Startwert. Trag hier deine echte Elo ein.')}</p></div>
+        <div><h2>Deine Stufe</h2><p class="big-num">${esc(bandText(s.rating))}</p><p class="muted">${esc(s.ratingNote || 'Nur ein Startwert. Tippe auf „Ändern“ und trag deine echte Elo ein.')}</p></div>
         <button class="btn ghost" id="sp-set">Ändern</button>
       </section>
       ${hasData ? '' : `<section class="card warn"><p><b>Noch keine Lichess-Statistik.</b> Weiß spielt dann nur Züge aus deinem Repertoire.</p></section>`}
