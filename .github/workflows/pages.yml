@@ -40,7 +40,14 @@ jobs:
           echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
       - name: Nach Tokens und Secrets suchen
-        run: '"$RUNNER_TEMP/gitleaks" detect --source . --config .gitleaks.toml --redact --verbose'
+        run: |
+          funde="$RUNNER_TEMP/funde.json"
+          if ! "$RUNNER_TEMP/gitleaks" detect --source . --config .gitleaks.toml --redact --report-format json --report-path "$funde"; then
+            # Das Log ist evtl. öffentlich: nur den Fundort zeigen, nie den Inhalt
+            jq -r '.[] | "\(.RuleID): \(.File), Zeile \(.StartLine), Commit \(.Commit)"' "$funde"
+            echo "::error::Mögliches Token oder Secret gefunden. Es wird nichts veröffentlicht."
+            exit 1
+          fi
 
   build:
     needs: secrets
