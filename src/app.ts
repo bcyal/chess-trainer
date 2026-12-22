@@ -5,7 +5,7 @@ import { bucketFor } from './core/explorer';
 import { introduce, newCardState, rate, autoGrade, isDue, cardId, type CardState, type Grade } from './core/scheduler';
 import type { CustomLine, ReviewLog, ExportFile } from './core/sync';
 import { mergeData } from './core/sync';
-import { applyGrowth, DEFAULT_RATING } from './core/rating';
+import { DEFAULT_RATING, dropAutoRating } from './core/rating';
 import type { SparringMode } from './core/opponent';
 import type { Notation } from './core/notation';
 import * as store from './storage/db';
@@ -24,7 +24,6 @@ export interface Settings {
   sparringLength: 'opening' | 'full';
   sound: boolean;
   repId: string;
-  sparringWindow: boolean[];
   /** Feldnamen: auf jedem Feld, nur am Rand oder aus */
   coords: CoordMode;
   /** Züge zusätzlich in Worten erklären ("Bauer nach e5") */
@@ -51,12 +50,11 @@ export const DEFAULTS: Settings = {
   sparringLength: 'opening',
   sound: true,
   repId: 'kid-black',
-  sparringWindow: [],
   coords: 'all',
   moveWords: true,
   ignoreMute: true,
   evalBar: true,
-  v: 3,
+  v: 4,
 };
 
 interface RepIndexEntry { id: string; name: string; color: string; file: string }
@@ -94,6 +92,8 @@ class App {
     if (!stored.v) { this.settings.sparringMode = 'rep'; this.settings.v = 2; }
     // v3: englische Abkürzungen (N B R Q K) als Standard, auf Wunsch des Nutzers
     if ((stored.v ?? 0) < 3) { this.settings.notation = 'en'; this.settings.v = 3; await store.setKv('settings', this.settings); }
+    // v4: Die Stufe ist deine echte Elo und wächst nicht mehr mit den Eröffnungszügen
+    if ((stored.v ?? 0) < 4) { Object.assign(this.settings, dropAutoRating(this.settings.rating, this.settings.ratingNote), { v: 4 }); await store.setKv('settings', this.settings); }
     if (/Duolingo/.test(this.settings.ratingNote)) this.settings.ratingNote = '';
     if (!this.reps.has(this.settings.repId)) this.settings.repId = this.index[0]?.id;
     this.customLines = await store.getKv<CustomLine[]>('customLines', []);
@@ -154,17 +154,6 @@ class App {
   async log(l: ReviewLog) {
     this.logs.push(l);
     await store.addLog(l);
-  }
-
-  /** Sparring-Treffer zählen und Stufe mitwachsen lassen. */
-  async sparringResult(correct: boolean): Promise<0 | 1 | -1> {
-    const r = applyGrowth(this.settings.rating, this.settings.sparringWindow, correct);
-    await this.saveSettings({
-      rating: r.rating,
-      sparringWindow: r.window,
-      ratingNote: r.changed ? `Automatisch angepasst nach Sparring (${Math.round(r.accuracy * 100)} % Treffer).` : this.settings.ratingNote,
-    });
-    return r.changed;
   }
 
   dueIds(now = new Date()): Set<string> {

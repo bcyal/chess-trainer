@@ -94,8 +94,8 @@ export function settingsScreen(root: HTMLElement) {
       <section class="card">
         <h2>Deine Stufe</h2>
         <label class="field"><span>Deine Elo (ungefähr)</span><input id="set-rating" type="number" inputmode="numeric" min="600" max="2800" step="50" value="${s.rating}"></label>
-        <p class="muted">Weiß spielt wie Lichess-Spieler mit <b id="set-band">${esc(bandText(s.rating))}</b>. ${esc(s.ratingNote)}</p>
-        <p class="muted">Triffst du im Sparring 90 % deiner Züge, steigt die Stufe um 200, unter 60 % sinkt sie.</p>
+        <p class="muted">Weiß spielt wie Lichess-Spieler mit <b id="set-band">${esc(bandText(s.rating))}</b>. <span id="set-rnote">${esc(s.ratingNote || 'Das ist nur ein Startwert.')}</span></p>
+        <p class="muted">Die Stufe ändert sich nur, wenn du hier etwas einträgst oder deine Wertung holst. Gelernte Eröffnungszüge zählen nicht dazu.</p>
         <div class="row">
           <label class="field grow"><span>Lichess-Name (optional)</span><input id="set-li" autocomplete="off" value="${esc(s.lichessName)}"></label>
           <button class="btn ghost" id="get-li">Wertung holen</button>
@@ -141,8 +141,9 @@ export function settingsScreen(root: HTMLElement) {
   const q = (id: string) => root.querySelector('#' + id) as HTMLInputElement;
   q('set-rating').onchange = async () => {
     const v = Math.max(600, Math.min(2800, Number(q('set-rating').value) || DEFAULTS.rating));
-    await app.saveSettings({ rating: v, ratingNote: 'Von dir eingetragen.', sparringWindow: [] });
+    await app.saveSettings({ rating: v, ratingNote: 'Von dir eingetragen.' });
     q('set-band').textContent = bandText(v);
+    q('set-rnote').textContent = app.settings.ratingNote;
   };
   const fetchR = async (kind: 'li' | 'cc') => {
     const name = q(kind === 'li' ? 'set-li' : 'set-cc').value.trim();
@@ -150,9 +151,10 @@ export function settingsScreen(root: HTMLElement) {
     try {
       const r = kind === 'li' ? await fetchLichessRating(name) : await fetchChesscomRating(name);
       if (!r) return toast('Keine Wertung gefunden.', 'bad');
-      await app.saveSettings({ rating: r.rating, ratingNote: r.detail, sparringWindow: [], ...(kind === 'li' ? { lichessName: name } : { chesscomName: name }) });
+      await app.saveSettings({ rating: r.rating, ratingNote: r.detail, ...(kind === 'li' ? { lichessName: name } : { chesscomName: name }) });
       q('set-rating').value = String(r.rating);
       q('set-band').textContent = bandText(r.rating);
+      q('set-rnote').textContent = r.detail;
       toast(r.detail, 'good');
     } catch { toast('Keine Verbindung. Später noch einmal versuchen.', 'bad'); }
   };

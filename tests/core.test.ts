@@ -11,7 +11,7 @@ import { pickOpponentMove, weightedIndex } from '../src/core/opponent';
 import { movesFor, bucketFor, type ExplorerData } from '../src/core/explorer';
 import { coverage, gameCoverage } from '../src/core/coverage';
 import { STRUCTURES, detectStructure, exampleFen } from '../src/core/structures';
-import { applyGrowth, chesscomToLichess } from '../src/core/rating';
+import { chesscomToLichess, DEFAULT_RATING, dropAutoRating } from '../src/core/rating';
 import { mergeData, type ExportFile } from '../src/core/sync';
 import { ruleHints, knownMistake, lossVerdict, threats } from '../src/core/analysis';
 import { streak } from '../src/core/stats';
@@ -296,22 +296,12 @@ describe('Bauernstrukturen', () => {
   });
 });
 
-describe('Mitwachsen der Stufe', () => {
-  it('≥ 90 % über 30 Stellungen → +200', () => {
-    let w: boolean[] = []; let res;
-    for (let i = 0; i < 30; i++) { res = applyGrowth(1200, w, i !== 0); w = res.window; }
-    expect(res!.changed).toBe(1);
-    expect(res!.rating).toBe(1400);
+describe('Stufe', () => {
+  it('automatisch gestiegene Werte gehen auf den Startwert zurück', () => {
+    expect(dropAutoRating(2000, 'Automatisch angepasst nach Sparring (93 % Treffer).')).toEqual({ rating: DEFAULT_RATING, ratingNote: '' });
   });
-  it('< 60 % → −200', () => {
-    let w: boolean[] = []; let res;
-    for (let i = 0; i < 30; i++) { res = applyGrowth(1400, w, i % 2 === 0); w = res.window; }
-    expect(res!.rating).toBe(1200);
-  });
-  it('dazwischen bleibt alles', () => {
-    let w: boolean[] = []; let res;
-    for (let i = 0; i < 30; i++) { res = applyGrowth(1200, w, i % 4 !== 0); w = res.window; }
-    expect(res!.changed).toBe(0);
+  it('eingetragene und geholte Werte bleiben', () => {
+    for (const note of ['Von dir eingetragen.', 'Lichess Rapid 1540', '']) expect(dropAutoRating(1540, note)).toEqual({ rating: 1540, ratingNote: note });
   });
   it('Chess.com-Umrechnung ist eine grobe Schätzung nach oben', () => {
     expect(chesscomToLichess(1000)).toBe(1300);

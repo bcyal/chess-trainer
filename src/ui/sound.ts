@@ -132,7 +132,6 @@ export const sound = {
   bad() { const c = ac(); if (!c) return; const t = c.currentTime + 0.06; tone(c, t, 233, 0.16, 0.2, 'triangle'); tone(c, t + 0.11, 175, 0.24, 0.2, 'triangle'); },
   /** Linie geschafft: kleines Arpeggio */
   done() { const c = ac(); if (!c) return; const t = c.currentTime + 0.05; [523, 659, 784, 1046].forEach((f, i) => tone(c, t + i * 0.085, f, 0.3, 0.1)); },
-  levelUp() { const c = ac(); if (!c) return; const t = c.currentTime + 0.05; [392, 523, 659, 784, 1046, 1318].forEach((f, i) => tone(c, t + i * 0.07, f, 0.35, 0.09)); },
 };
 
 /** Kurzes Vibrieren (Android); iOS-Safari unterstützt die Vibrations-API nicht. */

@@ -1,22 +1,12 @@
-import { bucketFor } from './explorer';
-
 export const DEFAULT_RATING = 1200;
-export const WINDOW = 30;
-
-export interface GrowthResult { rating: number; window: boolean[]; changed: 0 | 1 | -1; accuracy: number }
 
 /**
- * Mitwachsen: Trefferquote im Sparring über die letzten 30 Stellungen.
- * ≥ 90 % → Stufe +200, < 60 % → Stufe −200. Danach beginnt das Fenster neu.
+ * Früher stieg die Stufe automatisch, wenn die Eröffnungszüge im Sparring saßen (bis 2200).
+ * Gelernte Züge sagen aber nichts über die Spielstärke. So entstandene Werte gehen zurück auf den Startwert;
+ * selbst eingetragene oder von Lichess/Chess.com geholte bleiben.
  */
-export function applyGrowth(rating: number, window: boolean[], correct: boolean): GrowthResult {
-  const w = [...window, correct].slice(-WINDOW);
-  const acc = w.filter(Boolean).length / w.length;
-  if (w.length >= WINDOW) {
-    if (acc >= 0.9 && rating < 2200) return { rating: Math.min(2200, bucketFor(rating) + 200), window: [], changed: 1, accuracy: acc };
-    if (acc < 0.6 && rating > 1000) return { rating: Math.max(1000, bucketFor(rating) - 200), window: [], changed: -1, accuracy: acc };
-  }
-  return { rating, window: w, changed: 0, accuracy: acc };
+export function dropAutoRating(rating: number, note: string): { rating: number; ratingNote: string } {
+  return /^Automatisch angepasst/.test(note) ? { rating: DEFAULT_RATING, ratingNote: '' } : { rating, ratingNote: note };
 }
 
 /** Chess.com-Zahl grob auf Lichess-Niveau umrechnen (Schätzung; Lichess liegt meist höher). */

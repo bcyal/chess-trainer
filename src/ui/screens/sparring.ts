@@ -63,7 +63,7 @@ export function sparringSetup(root: HTMLElement, go: (to: string) => void) {
       </section>
       <button class="btn primary xl" id="sp-go">${icon('play')}<span>Partie starten</span></button>
       <section class="card row-card">
-        <div><h2>Deine Stufe</h2><p class="big-num">${esc(bandText(s.rating))}</p><p class="muted">${esc(s.ratingNote || 'Passt sich nach Sparring-Partien selbst an.')}</p></div>
+        <div><h2>Deine Stufe</h2><p class="big-num">${esc(bandText(s.rating))}</p><p class="muted">${esc(s.ratingNote || 'Startwert. Trag hier deine echte Elo ein.')}</p></div>
         <button class="btn ghost" id="sp-set">Ändern</button>
       </section>
       ${hasData ? '' : `<section class="card warn"><p><b>Noch keine Lichess-Statistik.</b> Weiß spielt dann nur Züge aus deinem Repertoire.</p></section>`}
@@ -109,7 +109,6 @@ export class Sparring {
   private deviation: Deviation | null = null;
   private suggestion: Promise<string | undefined> | null = null;
   private weak = weaknessMap(app.logs);
-  private levelMsg = '';
   private finished = false;
   /** Hinweis „Ab hier freies Spiel“: bleibt bis zu meinem nächsten Zug stehen. */
   private bookNote = '';
@@ -306,7 +305,6 @@ export class Sparring {
             this.hits++; this.tries++;
             this.board.flash('good'); sound.good(); buzz(15);
             await app.grade(fen, true, ms, 'sparring');
-            await this.growth(true);
           }
           this.coach(C.goodCard(ply, mv.san, hit.expl, selfFound ? 'Selbst gefunden' : fresh ? 'Neu für dich' : first ? 'Richtig' : 'Jetzt richtig') + lastOppSlim);
           this.score();
@@ -315,7 +313,6 @@ export class Sparring {
         if (first && !fresh) {
           this.tries++;
           await app.grade(fen, false, performance.now() - t0, 'sparring');
-          await this.growth(false);
           this.score();
         }
         first = false;
@@ -495,15 +492,6 @@ export class Sparring {
     (this.$('#s-bar') as HTMLElement).style.width = `${Math.min(100, (bookPlies / 24) * 100)}%`;
   }
 
-  private async growth(ok: boolean) {
-    const ch = await app.sparringResult(ok);
-    if (ch) {
-      this.levelMsg = ch > 0 ? `Stark! Deine Stufe steigt auf ${bandText(app.settings.rating)}.` : `Deine Stufe sinkt auf ${bandText(app.settings.rating)}, damit die Gegner besser passen.`;
-      toast(this.levelMsg, ch > 0 ? 'good' : 'info', 4000);
-      if (ch > 0) sound.levelUp();
-    }
-  }
-
   /** Ab hier keine Theorie mehr: sagen, benennen, Plan zeigen, Vorschlag rechnen. */
   private leaveBook(reason: 'white' | 'end', oppHtml = '') {
     this.inBook = false;
@@ -597,7 +585,6 @@ export class Sparring {
       ${this.bookUntil !== null ? `<p>Danach: ${[this.after.good ? `${this.after.good}× gut` : '', this.after.inacc ? `${this.after.inacc}× ungenau` : '', this.after.mistake ? `${this.after.mistake}× Fehler` : '', this.after.blunder ? `${this.after.blunder}× grober Fehler` : ''].filter(Boolean).join(', ') || 'keine Züge bewertet'}.</p>` : ''}
       ${this.liveCp !== null && this.bookUntil !== null ? `<p>Stellung am Ende: <b>${esc(evalSentence(this.liveCp))}</b></p>` : ''}
       ${this.reviewList()}
-      ${this.levelMsg ? `<p class="note good">${esc(this.levelMsg)}</p>` : ''}
       ${dev ? `<div class="card inset" id="dev">
         <p>Weiß spielte <b>${esc(C.moveLabel(devPly, dev.san))}</b>${dev.share ? ` (${Math.round(dev.share * 100)} % deiner Stufe)` : ''}. Darauf hast du noch keine Antwort.</p>
         <p id="sug"><span class="shimmer">Der Computer sucht die beste Antwort …</span></p>
