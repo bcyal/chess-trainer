@@ -276,7 +276,9 @@ export class Sparring {
       };
       if (fresh) {
         const known = this.knownElsewhere(expected[0].san, fen);
-        this.coach(lastOppSlim + C.slimLine('soft', 'bulb', `<b>Neue Stellung: versuch's selbst.</b> ${known ? `Den passenden Zug hast du schon in ${known === 1 ? 'einer anderen Stellung' : `${known} anderen Stellungen`} gelernt. ` : ''}Findest du den Zug, gilt er als gelernt.`) + this.last);
+        this.coach(lastOppSlim + C.slimLine('soft', 'bulb', known
+          ? `<b>Neue Stellung:</b> Den Zug kennst du aus ${known === 1 ? 'einer anderen' : `${known} anderen`}.`
+          : `<b>Neue Stellung: versuch's selbst.</b> Findest du den Zug, gilt er als gelernt.`) + this.last);
         hint.classList.remove('hidden');
         C.centerChip(this.$('#s-moves')); // der Knopf macht die Zugleiste schmaler
         hint.onclick = () => reveal();
