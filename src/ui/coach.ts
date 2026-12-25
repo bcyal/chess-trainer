@@ -56,6 +56,12 @@ export function oppLine(ply: number, s: string, e?: Explanation): string {
   return `<div class="cc opp slim"><div class="cc-ic">${icon('pawnW')}</div><div class="cc-b"><p><span class="lbl">Weiß:</span> <b>${esc(moveLabel(ply, s))}</b>${w}${e?.short ? ` · <span class="lbl">will</span> ${txt(e.short)}` : ''}</p></div></div>`;
 }
 
+/** Erklärung zu meinem letzten Zug, kompakt unter dem Zug von Weiß: bleibt bis zu meinem nächsten Zug lesbar. */
+export function lastCard(ply: number, s: string, e?: Explanation): string {
+  const w = !e?.short && app.settings.moveWords ? ` · ${esc(moveWords(s))}` : '';
+  return `<div class="cc slim last"><div class="cc-ic">${icon('check')}</div><div class="cc-b"><p><span class="lbl">Zuletzt:</span> <b>${esc(moveLabel(ply, s))}</b>${w}${e?.short ? ` · ${txt(e.short)}` : ''}</p>${more(e)}</div></div>`;
+}
+
 export function promptCard(text: string, sub = ''): string {
   return `<div class="cc prompt"><div class="cc-ic pulse">${icon('target')}</div><div class="cc-b"><div class="cc-h"><b>${esc(text)}</b></div>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
 }

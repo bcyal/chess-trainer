@@ -436,6 +436,36 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
   .board-frame { width: min(100vw, calc(100dvh - 330px - 2 * var(--caps, 0px) - var(--safe-t) - var(--safe-b))); }
   .freq, .badge.share { display: none; }
 }
+/* Handy hoch mit wenig Höhe: Zug von Weiß kompakt, damit auch „Dein Zug“ und die letzte Erklärung Platz haben */
+@media (max-height: 700px) and (max-width: 879px) and (max-aspect-ratio: 1/1) {
+  .coach:has(.your-move) { gap: 6px; }
+  .coach .your-move { padding: 4px 12px; }
+  .coach:has(.your-move) .cc.opp:not(.slim) { grid-template-columns: minmax(0, 1fr); padding: 5px 12px 6px; }
+  .coach:has(.your-move) .cc.opp:not(.slim) > .cc-ic { display: none; }
+  .coach:has(.your-move) .cc.opp:not(.slim) .cc-b { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+  .coach:has(.your-move) .cc.opp:not(.slim) .cc-b > p { flex: 0 0 100%; margin-top: 0; font-size: 14px; line-height: 1.35; }
+  /* nur „Bauer nach e4“ neben dem Zug, ohne „Weiß, 4. Zug:“ */
+  .coach:has(.your-move) .cc.opp:not(.slim) .mw { margin: 0; font-size: 0; }
+  .coach:has(.your-move) .cc.opp:not(.slim) .mw b { font-size: 14px; }
+  /* Sparring: „Partie beenden“ als Fahne neben der Zugleiste statt als eigene Zeile */
+  .t-side:has(.end-t):not(:has(#s-end.hidden)) { display: grid; grid-template: "zuege ende" auto "text text" minmax(0, 1fr) / minmax(0, 1fr) auto; column-gap: 6px; }
+  .t-side:has(.end-t):not(:has(#s-end.hidden)) .coach { grid-area: text; }
+  .t-side:has(.end-t):not(:has(#s-end.hidden)) .t-actions .btn { min-height: 44px; padding: 0 10px; border-radius: 22px; }
+  .t-side:has(.end-t):not(:has(#s-end.hidden)) .end-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Sehr wenig Höhe (kleines iPhone in Safari): Abstände rund um den Text noch enger */
+@media (max-height: 620px) and (max-width: 879px) and (max-aspect-ratio: 1/1) {
+  .train .t-side { padding: 4px 12px; gap: 4px; }
+  /* Sparring: Brett so groß wie beim Lernen (260 px plus Balken), der Rest geht an den Text */
+  .train:not(.text-first) .board-frame { min-width: 277px; }
+  .coach .cc.slim { padding: 3px 10px; }
+  .coach .cc.slim p { font-size: 14px; line-height: 1.3; }
+  .coach:has(.your-move), .coach:has(.slim.soft) { gap: 4px; }
+  .coach .your-move { padding: 0 12px; line-height: 20px; }
+  .coach:has(.your-move) .cc.opp:not(.slim) { padding: 2px 12px 3px; }
+  .coach:has(.your-move) .cc.opp:not(.slim) .cc-h { min-height: 20px; }
+  .coach:has(.your-move) .cc.opp:not(.slim) .cc-h b { line-height: 20px; }
+}
 
 .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cta-t { display: grid; text-align: left; flex: 1; }
@@ -461,6 +491,10 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .cc.slim .cc-ic { width: 22px; height: 22px; border-radius: 7px; }
 .cc.slim .cc-ic .ic { width: 15px; height: 15px; }
 .cc.slim p { margin: 0; font-size: 14px; line-height: 1.4; }
+/* Erklärung zu meinem letzten Zug, bleibt unter dem Zug von Weiß stehen */
+.cc.slim.last { border-color: #6ee7b755; align-items: start; }
+.cc.slim.last .cc-ic { color: var(--jade); background: #6ee7b71a; }
+.cc.slim.last p { font-size: 14.5px; }
 .plan-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
 .plan-list li::marker { color: var(--gold); }
 .plan-more { padding: 2px 4px; }
@@ -479,7 +513,6 @@ details[open] > summary .tn-moves::before { content: "▾ "; }
 .rv-item { display: block; width: 100%; min-height: 44px; padding: 10px 14px; text-align: left; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; }
 .rv-item b { color: var(--ink); }
 .rv-item.on { border-color: var(--sky); background: #7cc4ff1a; }
-.try-hint { margin-top: 8px; }
 
 /* --- Trainer und Sparring: geschlagene Figuren über und unter dem Brett --- */
 /* --caps = Höhe einer Leiste; die Brettgröße oben zieht beide Leisten ab. Fest, damit beim ersten Schlagen nichts springt. */

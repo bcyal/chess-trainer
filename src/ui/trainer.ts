@@ -81,6 +81,8 @@ export class Trainer {
     bindCaps(this.root, this.board);
   }
   private lineStart = '';
+  /** Erklärung zu meinem letzten Zug: steht unter dem Zug von Weiß bis zu meinem nächsten Zug (nicht beim Zuschauen und im Drill) */
+  private last = '';
 
   private $(s: string) { return this.root.querySelector(s) as HTMLElement; }
   private hint: (() => void) | null = null;
@@ -139,6 +141,8 @@ export class Trainer {
     const { line, stopAt, phase } = item;
     const mine = new Set(cardIndices(rep, line));
     this.lineStart = line.fens[0];
+    this.last = '';
+    const keepLast = phase !== 'show' && phase !== 'drill';
     this.board.set(line.fens[0]);
     this.coach(C.promptCard(phase === 'show' ? 'Neue Linie' : 'Los geht’s', phase === 'show' ? 'Der grüne Pfeil zeigt deinen Zug. Lies, warum, und spiel ihn nach.' : 'Jetzt ohne Pfeil: Spiel deine Züge aus dem Kopf. Weiß zieht von selbst.'));
     let errors = 0;
@@ -160,7 +164,7 @@ export class Trainer {
         this.board.play(s);
         oppHtml = C.oppCard(i, s, repMove.expl);
         oppSlim = C.oppLine(i, s, repMove.expl);
-        this.coach(oppHtml);
+        this.coach(oppHtml + this.last);
         continue;
       }
 
@@ -173,7 +177,7 @@ export class Trainer {
         this.board.arrows([uciToArrow(repMove.uci, 'good')]);
         this.coach(oppSlim + C.learnCard(i, s, repMove.expl));
       } else {
-        this.coach(oppHtml + `<p class="your-move">${icon('target')}<span>Dein Zug: Was spielst du?</span></p>`);
+        this.coach(oppHtml + `<p class="your-move">${icon('target')}<span>Dein Zug: Was spielst du?</span></p>` + this.last);
       }
 
       let firstTry = true;
@@ -186,11 +190,11 @@ export class Trainer {
         hintStage++;
         if (hintStage === 1) {
           this.board.arrows([], [{ sq: repMove.uci.slice(0, 2), brush: 'hint' }]);
-          this.coach(oppSlim + `<div class="cc soft"><div class="cc-ic">${icon('bulb')}</div><div class="cc-b"><div class="cc-h"><b>Welche Figur?</b></div><p>${esc(pieceHint(s))} Noch ein Tipp zeigt den ganzen Zug.</p></div></div>`);
+          this.coach(oppSlim + `<div class="cc soft"><div class="cc-ic">${icon('bulb')}</div><div class="cc-b"><div class="cc-h"><b>Welche Figur?</b></div><p>${esc(pieceHint(s))} Noch ein Tipp zeigt den ganzen Zug.</p></div></div>` + this.last);
           return;
         }
         this.board.arrows([uciToArrow(repMove.uci, 'hint')]);
-        this.coach(oppSlim + C.learnCard(i, s, repMove.expl));
+        this.coach(oppSlim + C.learnCard(i, s, repMove.expl) + this.last);
       };
       this.$('#t-hint').classList.toggle('hidden', showArrow);
 
@@ -200,6 +204,7 @@ export class Trainer {
         if (!this.alive) return { errors };
         const uci = mv.from + mv.to + (mv.promotion ?? '');
         const hit = expected.find((m) => m.uci === uci);
+        this.last = hit && keepLast ? C.lastCard(i, hit.san, hit.expl) : '';
         if (hit) {
           const ms = performance.now() - t0;
           const ok = firstTry && !this.hintUsed;
@@ -265,13 +270,13 @@ export class Trainer {
       ? `<p class="done-line warn">${icon('repeat')}<span><b>${errors === 1 ? '1 Fehler' : `${errors} Fehler`}.</b> ${item.phase === 'review' || item.phase === 'quiz' ? 'Die Linie kommt gleich noch einmal.' : 'Gleich noch mal.'}</span></p>`
       : `<p class="done-line ok pop">${icon('check')}<span><b>${item.phase === 'show' ? 'Linie gesehen.' : 'Fehlerfrei!'}</b> ${item.phase === 'show' ? 'Gleich spielst du sie aus dem Gedächtnis.' : item.phase === 'drill' && this.drillClean > 1 ? `${this.drillClean}× in Folge.` : 'Wiederholung ist eingeplant.'}</span></p>`;
     if (!errors) { sound.done(); this.board.flash('good'); }
-    this.coach(status + C.planCard(plan));
+    this.coach(status + this.last + C.planCard(plan));
     const next = this.$('#t-next');
     next.classList.remove('hidden');
     await new Promise<void>((res) => {
       next.onclick = () => res();
-      // nach einer Phase ohne Plan geht es automatisch weiter
-      if (!plan && !errors && item.phase !== 'drill') setTimeout(res, 1100);
+      // nach dem Zuschauen ohne Plan geht es automatisch weiter; sonst bleibt die letzte Erklärung stehen
+      if (!plan && !errors && item.phase === 'show') setTimeout(res, 1100);
     });
     next.classList.add('hidden');
     next.onclick = null;
