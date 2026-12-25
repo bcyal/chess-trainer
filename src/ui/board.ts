@@ -13,8 +13,6 @@ export class Board {
   cg: Api;
   chess = new Chess();
   private onUserMove: ((m: Move) => void) | null = null;
-  /** Bricht das Warten auf „Weiter“ ab */
-  private cancelTap: (() => void) | null = null;
   private wrap: HTMLElement;
   /** Früheren Zug ansehen: gespeicherter Zustand der echten Stellung */
   private peekSaved: { shapes: DrawShape[]; lastMove?: Key[] } | null = null;
@@ -160,39 +158,7 @@ export class Board {
     return new Promise((res) => { this.onUserMove = res; });
   }
 
-  /**
-   * Warten, bis der Nutzer weitertippt: Knopf oder Brett (Enter und Leertaste drücken den Knopf, siehe main.ts).
-   * Gibt false zurück, wenn das Warten abgebrochen wurde (`stopWaiting`, `destroy`).
-   */
-  waitForTap(btn: HTMLElement): Promise<boolean> {
-    this.cancelTap?.();
-    const el = this.wrap, since = performance.now();
-    return new Promise((res) => {
-      const stop = new AbortController(), on = { signal: stop.signal };
-      const done = (go: boolean) => {
-        stop.abort();
-        this.cancelTap = null;
-        btn.classList.add('hidden');
-        if (go) swallowClicks(btn.closest<HTMLElement>('.t-side'));
-        res(go);
-      };
-      this.cancelTap = () => done(false);
-      btn.addEventListener('click', () => done(true), on);
-      // Aufs Brett zählt nur ein ganzer neuer Tipp (Drücken und Loslassen): nicht das Loslassen des eigenen Zugs,
-      // nicht der zweite Tipp eines Doppeltipps, nicht Wischen. Beim Ansehen früherer Züge kommt pointerdown hier nicht an.
-      let down: PointerEvent | null = null;
-      el.addEventListener('pointerdown', (e) => { down = e.isPrimary && e.button === 0 && performance.now() - since > 350 ? e : null; }, on);
-      el.addEventListener('pointercancel', () => { down = null; }, on);
-      el.addEventListener('pointerup', (e) => {
-        if (down?.pointerId === e.pointerId && Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) < 15) done(true);
-        down = null;
-      }, on);
-      btn.classList.remove('hidden');
-    });
-  }
-
   stopWaiting() {
-    this.cancelTap?.();
     this.onUserMove = null;
     delete this.wrap.dataset.waiting;
     this.cg.set({ movable: { color: undefined, dests: new Map() } });
@@ -268,13 +234,6 @@ export class Board {
   }
 
   destroy() { this.cg.destroy(); }
-}
-
-/** Nach „Weiter“ kurz keine Klicks annehmen: Ein Doppeltipp soll nicht den Knopf treffen, der danach dort steht. */
-function swallowClicks(el: HTMLElement | null) {
-  const stop = (e: Event) => { e.stopPropagation(); e.preventDefault(); };
-  el?.addEventListener('click', stop, { capture: true });
-  setTimeout(() => el?.removeEventListener('click', stop, { capture: true }), 500);
 }
 
 export function uciToArrow(uci: string, brush: Arrow['brush']): Arrow {

@@ -235,13 +235,7 @@ function keys() {
   window.addEventListener('keydown', (e) => {
     if ((e.target as HTMLElement).closest('input, textarea, select')) return;
     const click = (sel: string) => { const b = document.querySelector<HTMLElement>(sel); if (b && !b.classList.contains('hidden') && b.offsetParent) { e.preventDefault(); b.click(); } };
-    if (e.key === 'Enter' || e.key === ' ') {
-      if (e.repeat) return;
-      // Erklärung nach dem eigenen Zug: weiter, außer ein Bedienelement hat den Fokus oder ein früherer Zug wird angesehen
-      const go = '#t-go:not(.hidden), #s-go:not(.hidden)';
-      if (!document.querySelector(go) || document.querySelector('.sheet')) click('.sheet #close, #t-next');
-      else if (!(e.target as HTMLElement).closest('button, a, summary')) click(document.querySelector('.peek-back') ? '.peek-back' : go);
-    }
+    if (e.key === 'Enter' || e.key === ' ') click('.sheet #close, #t-next');
     else if (e.key === 'h' || e.key === 'H') click('#t-hint');
     else if (e.key === 'Escape') { const bg = document.querySelector<HTMLElement>('.sheet-bg'); if (bg) bg.click(); else click('#t-back, #s-back'); }
   });

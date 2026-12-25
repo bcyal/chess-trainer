@@ -111,7 +111,6 @@ export function settingsScreen(root: HTMLElement) {
         <div class="field"><span>Neue Züge pro Tag</span>
           <div class="stepper"><button class="icon-btn" id="nl-m" aria-label="weniger">−</button><b id="nl-v">${s.dailyNewLimit}</b><button class="icon-btn" id="nl-p" aria-label="mehr">+</button></div></div>
         <div class="field"><span>Wie schnell Weiß zieht</span><div class="seg" id="set-ap">${([[900, 'Langsam'], [400, 'Normal'], [200, 'Schnell']] as const).map(([v, l]) => `<button data-v="${v}" aria-checked="${apPick(s.autoplayMs) === v}">${l}</button>`).join('')}</div></div>
-        <label class="switch"><input type="checkbox" id="set-wait" ${s.waitAfterMove ? 'checked' : ''}><span>Nach meinem Zug warten, bis ich weitertippe (Knopf, Brett oder Enter)</span></label>
         <div class="field"><span>Notation</span><div class="seg" id="set-not"><button data-v="de" aria-checked="${s.notation === 'de'}">Deutsch (S L T D)</button><button data-v="en" aria-checked="${s.notation === 'en'}">Englisch (N B R Q)</button></div></div>
         <div class="field"><span>Feldnamen (a1 bis h8)</span><div class="seg" id="set-coords">${([['all', 'Auf jedem Feld'], ['edge', 'Nur am Rand'], ['off', 'Aus']] as const).map(([v, l]) => `<button data-v="${v}" aria-checked="${s.coords === v}">${l}</button>`).join('')}</div></div>
         <label class="switch"><input type="checkbox" id="set-words" ${s.moveWords ? 'checked' : ''}><span>Züge in Worten erklären („Bauer nach e5“)</span></label>
@@ -179,7 +178,6 @@ export function settingsScreen(root: HTMLElement) {
     root.querySelectorAll('#set-coords button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
   }));
   q('set-words').onchange = () => app.saveSettings({ moveWords: q('set-words').checked });
-  q('set-wait').onchange = () => app.saveSettings({ waitAfterMove: q('set-wait').checked });
   q('set-eval').onchange = () => app.saveSettings({ evalBar: q('set-eval').checked });
   q('snd-test').onclick = () => testSound();
   q('notation-help').onclick = () => notationHelp();

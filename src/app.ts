@@ -32,8 +32,6 @@ export interface Settings {
   ignoreMute: boolean;
   /** Sparring: Balken neben dem Brett, wie du laut Computer stehst */
   evalBar: boolean;
-  /** Nach dem eigenen richtigen Zug bleibt die Erklärung stehen, bis man weitertippt (nicht im Drill) */
-  waitAfterMove: boolean;
   /** Stand der Einstellungen (für einmalige Umstellungen) */
   v: number;
 }
@@ -56,7 +54,6 @@ export const DEFAULTS: Settings = {
   moveWords: true,
   ignoreMute: true,
   evalBar: true,
-  waitAfterMove: true,
   v: 4,
 };
 

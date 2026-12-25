@@ -138,10 +138,7 @@ export class Sparring {
           ${withCaps(`<div class="board-frame${app.settings.evalBar ? ' has-eval' : ''}">${app.settings.evalBar
             ? `<button class="evalbar${app.rep.color === 'w' ? ' flip' : ''}" id="s-eval" type="button" aria-label="Bewertung"><i style="height:50%"></i><span></span></button>` : ''}<div class="board" id="s-board"></div></div>`)}
           <aside class="t-side">
-            <div class="t-row">
-              <div class="moves scroll" id="s-moves"></div>
-              <button class="btn primary go-btn hidden" id="s-go">Weiter${icon('chev')}</button>
-            </div>
+            <div class="moves scroll" id="s-moves"></div>
             <div class="coach" id="s-coach" aria-live="polite"></div>
             <div class="t-actions">
               <button class="btn ghost" id="s-end">${icon('flag')}<span>Partie beenden</span></button>
@@ -195,8 +192,6 @@ export class Sparring {
     const my = rep.color;
     let oppHtml = '';
     let lastOppSlim = '';
-    // Nach meinem Zug weitergetippt: Weiß zieht ohne weitere Pause
-    let tapped = false;
     await sleep(400);
     while (this.alive) {
       const chess = this.board.chess;
@@ -215,8 +210,7 @@ export class Sparring {
 
       if (chess.turn() !== my) {
         // ---- Weiß am Zug ----
-        await sleep(tapped ? 150 : app.settings.autoplayMs + 150);
-        tapped = false;
+        await sleep(app.settings.autoplayMs + 150);
         if (!this.alive) return;
         if (this.inBook) {
           const choice = pickOpponentMove(fen, rep, app.explorer, app.bucket, app.settings.sparringMode, (f) => this.weak.get(cardId(rep.id, f)) ?? 0, Math.random, (f) => !!app.card(f));
@@ -341,14 +335,6 @@ export class Sparring {
         this.board.arrows([uciToArrow(expected[0].uci, 'good')]);
       }
       this.bar();
-      // Im Repertoire: Erklärung stehen lassen, bis weitergetippt wird
-      if (this.inBook && app.settings.waitAfterMove) {
-        if (!this.alive || this.finished) return;
-        const go = this.board.waitForTap(this.$('#s-go'));
-        C.centerChip(this.$('#s-moves')); // der Knopf macht die Zugleiste schmaler
-        if (!(await go)) return;
-        tapped = true;
-      }
     }
   }
 
