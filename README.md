@@ -5,7 +5,7 @@ Läuft im Browser auf dem Laptop und als App auf dem iPhone, auch offline.
 
 ## Was die App kann
 
-- **Lernen**: Neue Linie Zug für Zug. Ein grüner Pfeil zeigt deinen Zug, die Erklärung sagt warum. Danach spielst du die Linie aus dem Gedächtnis.
+- **Lernen**: Neue Linie Zug für Zug. Ein grüner Pfeil zeigt deinen Zug, die Erklärung sagt warum. Danach spielst du die Linie aus dem Gedächtnis. Nach deinem Zug bleibt die Erklärung stehen, bis du auf „Weiter“ oder aufs Brett tippst (abschaltbar in den Einstellungen, auch beim Wiederholen und im Sparring).
 - **Wiederholen**: Spaced Repetition mit FSRS (wie Anki). Eine Karte ist eine Stellung, nicht eine ganze Linie. Die Bewertung läuft automatisch: falsch → nochmal, langsam → schwer, schnell → leicht.
 - **Drill**: Eine Variante oder einen ganzen Ast ohne Zeitplan so oft spielen, bis er sitzt.
 - **Sparring**: Partie ab Zug 1. Weiß zieht so, wie Spieler deiner Stufe auf Lichess wirklich ziehen (realistisch, breit oder gezielt auf deine Schwachstellen). Verlässt Weiß dein Repertoire, sagt die App es dir, nennt die Variante und zeigt den Plan für die Bauernstruktur. Danach spielst du gegen Stockfish auf deiner Stufe weiter. Hinterher kannst du die neue Linie mit einem Stockfish-Vorschlag aufnehmen.

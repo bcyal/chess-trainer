@@ -65,6 +65,7 @@ export class Trainer {
             <div class="t-row">
               <div class="moves scroll" id="t-moves"></div>
               <button class="hint-btn" id="t-hint" aria-label="Tipp: Zug zeigen" title="Tipp: Zug zeigen">${icon('bulb')}<span>Tipp</span></button>
+              <button class="btn primary go-btn hidden" id="t-go">Weiter${icon('chev')}</button>
             </div>
             <div class="coach" id="t-coach" aria-live="polite"></div>
             <div class="t-actions">
@@ -145,6 +146,8 @@ export class Trainer {
     await sleep(phase === 'show' ? 650 : 350);
     let oppHtml = '';
     let oppSlim = '';
+    // Nach meinem Zug weitergetippt: Weiß zieht ohne weitere Pause
+    let tapped = false;
 
     for (let i = 0; i <= stopAt && this.alive; i++) {
       const fen = line.fens[i];
@@ -155,7 +158,8 @@ export class Trainer {
 
       if (!mine.has(i)) {
         // Gegnerzug
-        await sleep(i === 0 ? 150 : app.settings.autoplayMs);
+        await sleep(i === 0 || tapped ? 150 : app.settings.autoplayMs);
+        tapped = false;
         if (!this.alive) return { errors };
         this.board.play(s);
         oppHtml = C.oppCard(i, s, repMove.expl);
@@ -215,9 +219,21 @@ export class Trainer {
           this.coach(C.goodCard(i, hit.san, hit.expl ?? repMove.expl, note) + oppSlim);
           if (phase !== 'show') this.results.push({ cardFen: fen, ok, ms });
           await this.record(phase, fen, ok, ms, isNew);
+          if (!this.alive) return { errors };
+          // Erklärung stehen lassen, bis weitergetippt wird
+          const wait = app.settings.waitAfterMove && phase !== 'drill';
+          if (wait) {
+            this.$('#t-hint').classList.add('hidden');
+            const go = this.board.waitForTap(this.$('#t-go'));
+            C.centerChip(this.$('#t-moves')); // der Knopf macht die Zugleiste schmaler
+            if (!(await go)) return { errors };
+            this.$('#t-hint').classList.toggle('hidden', showArrow);
+          }
           // Alternative richtige Züge: zurück auf die Linie
-          if (hit.uci !== repMove.uci) { await sleep(700); if (!this.alive) return { errors }; this.board.undo(); this.board.play(s); }
-          await sleep(phase === 'show' ? 900 : 550);
+          const alt = hit.uci !== repMove.uci;
+          if (alt) { if (!wait) await sleep(700); if (!this.alive) return { errors }; this.board.undo(); this.board.play(s); }
+          tapped = wait && !alt;
+          if (!wait) await sleep(phase === 'show' ? 900 : 550);
           break;
         }
         // Falscher Zug
